@@ -36,14 +36,17 @@ def extract_frozen_embeddings(
     sizes = np.asarray([Path(path).stat().st_size for path in paths], dtype=np.int64)
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     if cache_path.is_file():
-        with np.load(cache_path, allow_pickle=False) as cache:
-            if (
-                np.array_equal(cache["paths"], paths)
-                and np.array_equal(cache["sizes"], sizes)
-                and int(cache["img_size"]) == img_size
-            ):
-                print(f"Using frozen embedding cache: {cache_path}")
-                return cache["embeddings"]
+        try:
+            with np.load(cache_path, allow_pickle=False) as cache:
+                if (
+                    np.array_equal(cache["paths"], paths)
+                    and np.array_equal(cache["sizes"], sizes)
+                    and int(cache["img_size"]) == img_size
+                ):
+                    print(f"Using frozen embedding cache: {cache_path}")
+                    return cache["embeddings"]
+        except ValueError as error:  # legacy cache stored paths as an object array
+            print(f"Ignoring unreadable frozen embedding cache ({error}); re-extracting")
 
     model = tf.keras.applications.ConvNeXtTiny(
         include_top=False,
@@ -69,7 +72,7 @@ def extract_frozen_embeddings(
     if len(embeddings) != len(manifest):
         raise RuntimeError("embedding count does not match manifest row count")
     np.savez_compressed(
-        cache_path, paths=paths, sizes=sizes, img_size=np.asarray(img_size),
+        cache_path, paths=np.array(paths, dtype=str), sizes=sizes, img_size=np.asarray(img_size),
         embeddings=embeddings,
     )
     print(f"Wrote frozen embedding cache: {cache_path}")
