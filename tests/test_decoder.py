@@ -100,6 +100,22 @@ def test_sample_threshold_uses_validation_group_aggregation():
     assert wb.metrics(y_group, p_group, threshold)["acc"] == 1.0
 
 
+def test_sample_threshold_uses_midpoint_between_separated_validation_scores():
+    groups = np.array(["real", "real", "fake", "fake"])
+    y = np.array([0, 0, 1, 1])
+    probabilities = np.array([.1, .2, .75, .8])
+
+    threshold = wb.select_group_threshold(y, probabilities, groups)
+    p_group, y_group = wb.aggregate_by_group(probabilities, y, groups)
+    expected = 1 / (1 + np.exp(-(
+        np.log(p_group[0] / (1 - p_group[0]))
+        + np.log(p_group[1] / (1 - p_group[1]))
+    ) / 2))
+
+    assert threshold == pytest.approx(expected)
+    assert wb.metrics(y_group, p_group, threshold)["acc"] == 1.0
+
+
 def test_evaluate_all_returns_group_bootstrap_intervals(monkeypatch):
     val = wb.Cache.synthetic(N=48, V=3, H=3, seed=21, sep=.5)
     test = wb.Cache.synthetic(N=48, V=3, H=3, seed=22, sep=.5)
@@ -118,4 +134,12 @@ def test_evaluate_all_returns_group_bootstrap_intervals(monkeypatch):
     assert isinstance(info["params_random"], dict)
     assert {"a", "tau", "beta", "gamma", "alpha", "beam", "depth", "kappa", "theta"} <= set(
         info["params_random"]
+    )
+    assert "single view, cnn (validation-tuned threshold)" in table.index
+    assert "TTA mean-logit, hafm (validation-tuned threshold)" in table.index
+    assert info["thr"]["single view, cnn (validation-tuned threshold)"] == pytest.approx(
+        wb._select_threshold(val.y, wb.b_single(val, "cnn"))
+    )
+    assert info["thr"]["TTA mean-logit, hafm (validation-tuned threshold)"] == pytest.approx(
+        wb._select_threshold(val.y, wb.b_tta_mean_logit(val, "hafm"))
     )

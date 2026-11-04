@@ -19,7 +19,7 @@ N images, V test-time views, H heads (cnn, gnn, hafm).  Positive class = 1 = FAK
 from __future__ import annotations
 import numpy as np
 from dataclasses import dataclass
-from scipy.special import expit, logsumexp
+from scipy.special import expit, logit, logsumexp
 from sklearn.metrics import roc_auc_score
 
 
@@ -374,19 +374,25 @@ def bootstrap_ci(y, p, thr=0.5, key="acc", n=1000, seed=0, groups=None):
     return intervals[key]
 
 
-def select_group_threshold(y, p, groups):
-    """Choose a sample-level threshold by macro-F1 on validation groups only."""
-    p_group, y_group = aggregate_by_group(p, y, groups)
-    candidates = np.unique(np.concatenate(([0.0], p_group, [1.0])))
+def _select_threshold(y, p, eps=1e-6):
+    z = logit(np.clip(np.asarray(p, dtype=float), eps, 1 - eps))
+    zs = np.unique(z)
+    candidates = np.concatenate(([zs[0] - 1.0], (zs[:-1] + zs[1:]) / 2, [zs[-1] + 1.0]))
     scored = [
-        (_macro_f1_fast(y_group, (p_group >= threshold).astype(int)), threshold)
+        (_macro_f1_fast(y, (z >= threshold).astype(int)), threshold)
         for threshold in candidates
     ]
     best_score = max(score for score, _ in scored)
-    return float(min(
+    return float(expit(min(
         (threshold for score, threshold in scored if score == best_score),
-        key=lambda threshold: (abs(threshold - 0.5), threshold),
-    ))
+        key=abs,
+    )))
+
+
+def select_group_threshold(y, p, groups, eps=1e-6):
+    """Choose a sample-level threshold by validation macro-F1, breaking ties toward 0.5."""
+    p_group, y_group = aggregate_by_group(p, y, groups, eps=eps)
+    return _select_threshold(y_group, p_group, eps=eps)
 
 
 # =====================================================================================
@@ -482,12 +488,23 @@ def evaluate_all(
     N, V, H = test.shape
     rows, val_probs = {}, {}
     for h in test.head_names:
-        rows[f"single view, {h}"] = (b_single(test, h), 0.5)
-        val_probs[f"single view, {h}"] = b_single(val, h)
+        single_name = f"single view, {h}"
+        single_test, single_val = b_single(test, h), b_single(val, h)
+        rows[single_name] = (single_test, 0.5)
+        val_probs[single_name] = single_val
+        tuned_name = f"{single_name} (validation-tuned threshold)"
+        rows[tuned_name] = (single_test, _select_threshold(val.y, single_val))
+        val_probs[tuned_name] = single_val
     rows["late fusion (prob avg), identity view"] = (b_late_fusion_identity(test), 0.5)
     val_probs["late fusion (prob avg), identity view"] = b_late_fusion_identity(val)
-    rows["TTA mean-logit, hafm"] = (b_tta_mean_logit(test, test.head_names[-1]), 0.5)
-    val_probs["TTA mean-logit, hafm"] = b_tta_mean_logit(val, val.head_names[-1])
+    tta_name = "TTA mean-logit, hafm"
+    tta_test = b_tta_mean_logit(test, test.head_names[-1])
+    tta_val = b_tta_mean_logit(val, val.head_names[-1])
+    rows[tta_name] = (tta_test, 0.5)
+    val_probs[tta_name] = tta_val
+    tuned_tta_name = f"{tta_name} (validation-tuned threshold)"
+    rows[tuned_tta_name] = (tta_test, _select_threshold(val.y, tta_val))
+    val_probs[tuned_tta_name] = tta_val
     rows["TTA top-k confidence (old), hafm"] = (b_tta_topk_conf(test, test.head_names[-1]), 0.5)
     val_probs["TTA top-k confidence (old), hafm"] = b_tta_topk_conf(val, val.head_names[-1])
     rows["log-prob fusion, equal weights, no beam"] = (b_logprob_fusion_no_beam(test), 0.5)
