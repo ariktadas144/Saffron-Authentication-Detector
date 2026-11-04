@@ -9,6 +9,7 @@ runs/audit/*
 !runs/audit/shortcut_baselines.csv
 data/*.zip
 data/manifest*.csv
+!data/manifest_folds.csv
 data/extracted/
 data/images/
 data/train/
@@ -22,3 +23,5 @@ data/raw/*
 
 .claude/settings.local.json
 graphify-out/
+data/audit_exif.csv
+saffron_project.zip

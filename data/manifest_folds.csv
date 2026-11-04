@@ -1,0 +1,312 @@
+path,group,fold
+data\images\fake\G001__10_4.jpg,G001,0
+data\images\fake\G001__10_5.jpg,G001,0
+data\images\fake\G002__11_4.jpg,G002,3
+data\images\fake\G002__11_5.jpg,G002,3
+data\images\fake\G003__12_4.jpg,G003,2
+data\images\fake\G003__12_5.jpg,G003,2
+data\images\fake\G004__13_4.jpg,G004,0
+data\images\fake\G004__13_5.jpg,G004,0
+data\images\fake\G005__14_4.jpg,G005,0
+data\images\fake\G005__14_5.jpg,G005,0
+data\images\fake\G006__15_4.jpg,G006,4
+data\images\fake\G006__15_5.jpg,G006,4
+data\images\fake\G016__17 C_4.jpg,G016,1
+data\images\fake\G016__17 C_5.jpg,G016,1
+data\images\fake\G017__18 C_4.jpg,G017,1
+data\images\fake\G017__18 C_5.jpg,G017,1
+data\images\fake\G018__19 C_4.jpg,G018,0
+data\images\fake\G018__19 C_5.jpg,G018,0
+data\images\fake\G000__1_4.jpg,G000,2
+data\images\fake\G000__1_5.jpg,G000,2
+data\images\fake\G026__21 S_4.jpg,G026,0
+data\images\fake\G026__21 S_5.jpg,G026,0
+data\images\fake\G027__22 S_4.jpg,G027,2
+data\images\fake\G027__22 S_5.jpg,G027,2
+data\images\fake\G019__23 M_4.jpg,G019,1
+data\images\fake\G019__23 M_5.jpg,G019,1
+data\images\fake\G020__24 M_4.jpg,G020,4
+data\images\fake\G020__24 M_5.jpg,G020,4
+data\images\fake\G021__25 M_4.jpg,G021,4
+data\images\fake\G021__25 M_5.jpg,G021,4
+data\images\fake\G022__26 M_4.jpg,G022,2
+data\images\fake\G022__26 M_5.jpg,G022,2
+data\images\fake\G024__28 M_4.jpg,G024,3
+data\images\fake\G024__28 M_5.jpg,G024,3
+data\images\fake\G008__2_4.jpg,G008,3
+data\images\fake\G008__2_5.jpg,G008,3
+data\images\fake\G009__3_4.jpg,G009,4
+data\images\fake\G009__3_5.jpg,G009,4
+data\images\fake\G010__4_4.jpg,G010,4
+data\images\fake\G010__4_5.jpg,G010,4
+data\images\fake\G011__5_4.jpg,G011,2
+data\images\fake\G011__5_5.jpg,G011,2
+data\images\fake\G012__6_4.jpg,G012,4
+data\images\fake\G012__6_5.jpg,G012,4
+data\images\fake\G013__7_4.jpg,G013,1
+data\images\fake\G013__7_5.jpg,G013,1
+data\images\fake\G014__8_4.jpg,G014,2
+data\images\fake\G014__8_5.jpg,G014,2
+data\images\fake\G015__9_4.jpg,G015,3
+data\images\fake\G015__9_5.jpg,G015,3
+data\images\real\G028__10_4.jpg,G028,4
+data\images\real\G028__10_5.jpg,G028,4
+data\images\real\G030__12_4.jpg,G030,4
+data\images\real\G030__12_5.jpg,G030,4
+data\images\real\G031__13_4.jpg,G031,0
+data\images\real\G031__13_5.jpg,G031,0
+data\images\real\G032__14_4.jpg,G032,3
+data\images\real\G032__14_5.jpg,G032,3
+data\images\real\G033__15_4.jpg,G033,4
+data\images\real\G033__15_5.jpg,G033,4
+data\images\real\G034__16_4.jpg,G034,2
+data\images\real\G034__16_5.jpg,G034,2
+data\images\real\G035__17_4.jpg,G035,0
+data\images\real\G035__17_5.jpg,G035,0
+data\images\real\G036__18_4.jpg,G036,2
+data\images\real\G036__18_5.jpg,G036,2
+data\images\real\G037__19_4.jpg,G037,0
+data\images\real\G037__19_5.jpg,G037,0
+data\images\real\G048__1_4.jpg,G048,1
+data\images\real\G048__1_5.jpg,G048,1
+data\images\real\G038__20_4.jpg,G038,3
+data\images\real\G038__20_5.jpg,G038,3
+data\images\real\G039__21_4.jpg,G039,2
+data\images\real\G039__21_5.jpg,G039,2
+data\images\real\G040__22_4.jpg,G040,4
+data\images\real\G040__22_5.jpg,G040,4
+data\images\real\G041__23_4.jpg,G041,0
+data\images\real\G041__23_5.jpg,G041,0
+data\images\real\G042__24_4.jpg,G042,1
+data\images\real\G042__24_5.jpg,G042,1
+data\images\real\G044__26_4.jpg,G044,2
+data\images\real\G044__26_5.jpg,G044,2
+data\images\real\G045__27_4.jpg,G045,2
+data\images\real\G045__27_5.jpg,G045,2
+data\images\real\G046__28_4.jpg,G046,3
+data\images\real\G046__28_5.jpg,G046,3
+data\images\real\G047__29_4.jpg,G047,0
+data\images\real\G047__29_5.jpg,G047,0
+data\images\real\G040__2_4.jpg,G040,4
+data\images\real\G040__2_5.jpg,G040,4
+data\images\real\G049__30_4.jpg,G049,1
+data\images\real\G049__30_5.jpg,G049,1
+data\images\real\G050__31_4.jpg,G050,1
+data\images\real\G050__31_5.jpg,G050,1
+data\images\real\G052__33_4.jpg,G052,2
+data\images\real\G052__33_5.jpg,G052,2
+data\images\real\G053__34_4.jpg,G053,3
+data\images\real\G053__34_5.jpg,G053,3
+data\images\real\G054__35_4.jpg,G054,3
+data\images\real\G054__35_5.jpg,G054,3
+data\images\real\G048__3_4.jpg,G048,1
+data\images\real\G048__3_5.jpg,G048,1
+data\images\real\G038__4_4.jpg,G038,3
+data\images\real\G038__4_5.jpg,G038,3
+data\images\real\G041__5_4.jpg,G041,0
+data\images\real\G041__5_5.jpg,G041,0
+data\images\real\G055__6_4.jpg,G055,0
+data\images\real\G055__6_5.jpg,G055,0
+data\images\real\G056__7_4.jpg,G056,1
+data\images\real\G056__7_5.jpg,G056,1
+data\images\real\G057__8_4.jpg,G057,4
+data\images\real\G057__8_5.jpg,G057,4
+data\images\real\G058__9_4.jpg,G058,3
+data\images\real\G058__9_5.jpg,G058,3
+data\images\fake\G001__10_1.jpg,G001,0
+data\images\fake\G001__10_2.jpg,G001,0
+data\images\fake\G001__10_3.jpg,G001,0
+data\images\fake\G002__11_1.jpg,G002,3
+data\images\fake\G002__11_2.jpg,G002,3
+data\images\fake\G002__11_3.jpg,G002,3
+data\images\fake\G003__12_1.jpg,G003,2
+data\images\fake\G003__12_2.jpg,G003,2
+data\images\fake\G003__12_3.jpg,G003,2
+data\images\fake\G004__13_1.jpg,G004,0
+data\images\fake\G004__13_2.jpg,G004,0
+data\images\fake\G004__13_3.jpg,G004,0
+data\images\fake\G005__14_1.jpg,G005,0
+data\images\fake\G005__14_2.jpg,G005,0
+data\images\fake\G005__14_3.jpg,G005,0
+data\images\fake\G006__15_1.jpg,G006,4
+data\images\fake\G006__15_2.jpg,G006,4
+data\images\fake\G006__15_3.jpg,G006,4
+data\images\fake\G007__16_1.jpg,G007,1
+data\images\fake\G007__16_2.jpg,G007,1
+data\images\fake\G007__16_3.jpg,G007,1
+data\images\fake\G007__16_4.jpg,G007,1
+data\images\fake\G007__16_5.jpg,G007,1
+data\images\fake\G016__17 C_1.jpg,G016,1
+data\images\fake\G016__17 C_2.jpg,G016,1
+data\images\fake\G016__17 C_3.jpg,G016,1
+data\images\fake\G017__18 C_1.jpg,G017,1
+data\images\fake\G017__18 C_2.jpg,G017,1
+data\images\fake\G017__18 C_3.jpg,G017,1
+data\images\fake\G018__19 C_1.jpg,G018,0
+data\images\fake\G018__19 C_2.jpg,G018,0
+data\images\fake\G018__19 C_3.jpg,G018,0
+data\images\fake\G000__1_1.jpg,G000,2
+data\images\fake\G000__1_2.jpg,G000,2
+data\images\fake\G000__1_3.jpg,G000,2
+data\images\fake\G025__20 S_1.jpg,G025,3
+data\images\fake\G025__20 S_2.jpg,G025,3
+data\images\fake\G025__20 S_3.jpg,G025,3
+data\images\fake\G025__20 S_4.jpg,G025,3
+data\images\fake\G025__20 S_5.jpg,G025,3
+data\images\fake\G026__21 S_1.jpg,G026,0
+data\images\fake\G026__21 S_2.jpg,G026,0
+data\images\fake\G026__21 S_3.jpg,G026,0
+data\images\fake\G027__22 S_1.jpg,G027,2
+data\images\fake\G027__22 S_2.jpg,G027,2
+data\images\fake\G027__22 S_3.jpg,G027,2
+data\images\fake\G019__23 M_1.jpg,G019,1
+data\images\fake\G019__23 M_2.jpg,G019,1
+data\images\fake\G019__23 M_3.jpg,G019,1
+data\images\fake\G020__24 M_1.jpg,G020,4
+data\images\fake\G020__24 M_2.jpg,G020,4
+data\images\fake\G020__24 M_3.jpg,G020,4
+data\images\fake\G021__25 M_1.jpg,G021,4
+data\images\fake\G021__25 M_2.jpg,G021,4
+data\images\fake\G021__25 M_3.jpg,G021,4
+data\images\fake\G022__26 M_1.jpg,G022,2
+data\images\fake\G022__26 M_2.jpg,G022,2
+data\images\fake\G022__26 M_3.jpg,G022,2
+data\images\fake\G023__27 M_1.jpg,G023,1
+data\images\fake\G023__27 M_2.jpg,G023,1
+data\images\fake\G023__27 M_3.jpg,G023,1
+data\images\fake\G023__27 M_4.jpg,G023,1
+data\images\fake\G023__27 M_5.jpg,G023,1
+data\images\fake\G024__28 M_1.jpg,G024,3
+data\images\fake\G024__28 M_2.jpg,G024,3
+data\images\fake\G024__28 M_3.jpg,G024,3
+data\images\fake\G008__2_1.jpg,G008,3
+data\images\fake\G008__2_2.jpg,G008,3
+data\images\fake\G008__2_3.jpg,G008,3
+data\images\fake\G009__3_1.jpg,G009,4
+data\images\fake\G009__3_2.jpg,G009,4
+data\images\fake\G009__3_3.jpg,G009,4
+data\images\fake\G010__4_1.jpg,G010,4
+data\images\fake\G010__4_2.jpg,G010,4
+data\images\fake\G010__4_3.jpg,G010,4
+data\images\fake\G011__5_1.jpg,G011,2
+data\images\fake\G011__5_2.jpg,G011,2
+data\images\fake\G011__5_3.jpg,G011,2
+data\images\fake\G012__6_1.jpg,G012,4
+data\images\fake\G012__6_2.jpg,G012,4
+data\images\fake\G012__6_3.jpg,G012,4
+data\images\fake\G013__7_1.jpg,G013,1
+data\images\fake\G013__7_2.jpg,G013,1
+data\images\fake\G013__7_3.jpg,G013,1
+data\images\fake\G014__8_1.jpg,G014,2
+data\images\fake\G014__8_2.jpg,G014,2
+data\images\fake\G014__8_3.jpg,G014,2
+data\images\fake\G015__9_1.jpg,G015,3
+data\images\fake\G015__9_2.jpg,G015,3
+data\images\fake\G015__9_3.jpg,G015,3
+data\images\real\G028__10_1.jpg,G028,4
+data\images\real\G028__10_2.jpg,G028,4
+data\images\real\G028__10_3.jpg,G028,4
+data\images\real\G029__11_1.jpg,G029,4
+data\images\real\G029__11_2.jpg,G029,4
+data\images\real\G029__11_3.jpg,G029,4
+data\images\real\G029__11_4.jpg,G029,4
+data\images\real\G029__11_5.jpg,G029,4
+data\images\real\G030__12_1.jpg,G030,4
+data\images\real\G030__12_2.jpg,G030,4
+data\images\real\G030__12_3.jpg,G030,4
+data\images\real\G031__13_1.jpg,G031,0
+data\images\real\G031__13_2.jpg,G031,0
+data\images\real\G031__13_3.jpg,G031,0
+data\images\real\G032__14_1.jpg,G032,3
+data\images\real\G032__14_2.jpg,G032,3
+data\images\real\G032__14_3.jpg,G032,3
+data\images\real\G033__15_1.jpg,G033,4
+data\images\real\G033__15_2.jpg,G033,4
+data\images\real\G033__15_3.jpg,G033,4
+data\images\real\G034__16_1.jpg,G034,2
+data\images\real\G034__16_2.jpg,G034,2
+data\images\real\G034__16_3.jpg,G034,2
+data\images\real\G035__17_1.jpg,G035,0
+data\images\real\G035__17_2.jpg,G035,0
+data\images\real\G035__17_3.jpg,G035,0
+data\images\real\G036__18_1.jpg,G036,2
+data\images\real\G036__18_2.jpg,G036,2
+data\images\real\G036__18_3.jpg,G036,2
+data\images\real\G037__19_1.jpg,G037,0
+data\images\real\G037__19_2.jpg,G037,0
+data\images\real\G037__19_3.jpg,G037,0
+data\images\real\G048__1_1.jpg,G048,1
+data\images\real\G048__1_3.jpg,G048,1
+data\images\real\G038__20_1.jpg,G038,3
+data\images\real\G038__20_2.jpg,G038,3
+data\images\real\G038__20_3.jpg,G038,3
+data\images\real\G039__21_1.jpg,G039,2
+data\images\real\G039__21_2.jpg,G039,2
+data\images\real\G039__21_3.jpg,G039,2
+data\images\real\G040__22_1.jpg,G040,4
+data\images\real\G040__22_2.jpg,G040,4
+data\images\real\G040__22_3.jpg,G040,4
+data\images\real\G041__23_1.jpg,G041,0
+data\images\real\G041__23_2.jpg,G041,0
+data\images\real\G041__23_3.jpg,G041,0
+data\images\real\G042__24_1.jpg,G042,1
+data\images\real\G042__24_2.jpg,G042,1
+data\images\real\G042__24_3.jpg,G042,1
+data\images\real\G043__25_1.jpg,G043,1
+data\images\real\G043__25_2.jpg,G043,1
+data\images\real\G043__25_3.jpg,G043,1
+data\images\real\G043__25_4.jpg,G043,1
+data\images\real\G043__25_5.jpg,G043,1
+data\images\real\G044__26_1.jpg,G044,2
+data\images\real\G044__26_2.jpg,G044,2
+data\images\real\G044__26_3.jpg,G044,2
+data\images\real\G045__27_1.jpg,G045,2
+data\images\real\G045__27_2.jpg,G045,2
+data\images\real\G045__27_3.jpg,G045,2
+data\images\real\G046__28_1.jpg,G046,3
+data\images\real\G046__28_2.jpg,G046,3
+data\images\real\G046__28_3.jpg,G046,3
+data\images\real\G047__29_1.jpg,G047,0
+data\images\real\G047__29_2.jpg,G047,0
+data\images\real\G047__29_3.jpg,G047,0
+data\images\real\G040__2_2.jpg,G040,4
+data\images\real\G040__2_3.jpg,G040,4
+data\images\real\G049__30_1.jpg,G049,1
+data\images\real\G049__30_2.jpg,G049,1
+data\images\real\G049__30_3.jpg,G049,1
+data\images\real\G050__31_1.jpg,G050,1
+data\images\real\G050__31_2.jpg,G050,1
+data\images\real\G050__31_3.jpg,G050,1
+data\images\real\G051__32_1.jpg,G051,2
+data\images\real\G051__32_2.jpg,G051,2
+data\images\real\G051__32_3.jpg,G051,2
+data\images\real\G051__32_4.jpg,G051,2
+data\images\real\G051__32_5.jpg,G051,2
+data\images\real\G052__33_1.jpg,G052,2
+data\images\real\G052__33_2.jpg,G052,2
+data\images\real\G052__33_3.jpg,G052,2
+data\images\real\G053__34_1.jpg,G053,3
+data\images\real\G053__34_2.jpg,G053,3
+data\images\real\G053__34_3.jpg,G053,3
+data\images\real\G054__35_1.jpg,G054,3
+data\images\real\G054__35_2.jpg,G054,3
+data\images\real\G054__35_3.jpg,G054,3
+data\images\real\G048__3_1.jpg,G048,1
+data\images\real\G048__3_2.jpg,G048,1
+data\images\real\G048__3_3.jpg,G048,1
+data\images\real\G038__4_2.jpg,G038,3
+data\images\real\G038__4_3.jpg,G038,3
+data\images\real\G041__5_2.jpg,G041,0
+data\images\real\G041__5_3.jpg,G041,0
+data\images\real\G055__6_1.jpg,G055,0
+data\images\real\G055__6_2.jpg,G055,0
+data\images\real\G055__6_3.jpg,G055,0
+data\images\real\G056__7_1.jpg,G056,1
+data\images\real\G056__7_2.jpg,G056,1
+data\images\real\G056__7_3.jpg,G056,1
+data\images\real\G057__8_1.jpg,G057,4
+data\images\real\G057__8_2.jpg,G057,4
+data\images\real\G057__8_3.jpg,G057,4
+data\images\real\G058__9_1.jpg,G058,3
+data\images\real\G058__9_2.jpg,G058,3
+data\images\real\G058__9_3.jpg,G058,3
