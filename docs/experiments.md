@@ -84,9 +84,11 @@ Frozen-embedding probe in `runs/frozen_embed_v2`: AUC 1.0 in all 5 folds (`froze
 
 **Audit (runs/audit_v1/, rebuilt harness, `probe_table_rebuilt.csv`):** SM-G973F-only pooled OOF AUC over 25 samples (8 fake): proposed 1.000, frozen probe 1.000, colour RF 0.985, EXIF RF 0.710, size RF 0.640. Both SM-G973F sessions (2021-04-05 h15, 2021-04-06 h10) give AUC 1.0 for proposed and hafm (`g973f_session_auc.csv`). The rebuilt RF rows differ from the logged phase 2 values (colour 0.904 vs 0.909, size 0.862 vs 0.879; EXIF 0.939 matches exactly), so rebuilt-harness numbers are not interchangeable with the table above.
 
-**Discrepancy with the user's notes:** the notes quoted colour 0.904, EXIF 0.941, size 0.827 and G973F EXIF 0.74. Those do not match any file in `runs/cv_imagenet_v1` or `runs/audit_v1`; the values in this entry are copied from the files. The 0.904 matches only my rebuilt colour row.
+Matched G973F subset (ISO 100/125/160, flash off; 8 real/8 fake): proposed AUC 1.0, EXIF-only 0.703. Per-session G973F AUC 1.0 in both sessions. Cross-session transfer untested.
 
-**Not run:** `scripts/matched_subset_eval.py --run runs/cv_imagenet_v1` fails with `AttributeError: 'DataFrame' object has no attribute 'camera'` (line 79; `preds_test.csv` already holds camera columns, so the merge in `load_oof` suffixes them). No `matched_subset_results.csv` exists.
+**Discrepancy with the user's notes:** the notes quoted colour 0.904, EXIF 0.941 and size 0.827, which match no file in `runs/cv_imagenet_v1` or `runs/audit_v1`; the values in this entry are copied from the files. The 0.904 matches only the rebuilt colour row. The quoted G973F EXIF 0.74 is close to 0.739 in `matched_subset_results.csv` (EXIF-only baseline, all 25 G973F samples), whereas the 0.710 above comes from the rebuilt harness. Both are kept, and they are different computations.
+
+**Matched-subset script:** `scripts/matched_subset_eval.py --run runs/cv_imagenet_v1 --out runs/audit_v1/matched_subset_results.csv` first failed with `AttributeError: 'DataFrame' object has no attribute 'camera'` because `preds_test.csv` already holds camera columns. `load_oof` was then fixed to drop the duplicate columns before the merge (test in `tests/test_matched_subset_load_oof.py`, not yet committed), and the run wrote `runs/audit_v1/matched_subset_results.csv`.
 
 ### Verdict vs the colour baseline
 Proposed AUC 1.0 +/- 0.0 exceeds the colour baseline 0.909 +/- 0.056, but under rule 5 this is treated as a shortcut, not authenticity signal. Test folds hold 11 to 13 groups, the G973F sessions each have a single capture batch, and capture features alone reach 0.88 to 0.95. Status: capture-confounded, do not cite as an authenticity signal.
