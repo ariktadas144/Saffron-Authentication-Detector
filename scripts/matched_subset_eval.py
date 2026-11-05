@@ -49,6 +49,8 @@ def load_oof(run_dir: Path, manifest_path: Path, audit_path: Path) -> pd.DataFra
         audit[["path", "camera", "flash_status", "iso", "capture_date"]],
         on="path", how="left", validate="one_to_one",
     )
+    # Newer runs already store camera/EXIF columns in preds_test.csv; the manifest/audit copy wins.
+    result = result.drop(columns=[c for c in meta.columns if c != "path" and c in result.columns])
     result = result.merge(meta, on="path", how="left", validate="one_to_one")
     if result.groupby("group").fold.nunique().gt(1).any():
         raise ValueError("an OOF sample is present in multiple held-out folds")
