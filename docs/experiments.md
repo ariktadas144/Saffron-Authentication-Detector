@@ -57,3 +57,38 @@ The embedding's 1.000 exceeds the colour baseline (0.862 to 0.909), but the resu
 **Caveats:** one seed for the head; 11 to 13 groups per test fold; 25 groups and 2 sessions for the SM-G973F tests; the main run's own colour row is missing, so the colour comparison uses two different harnesses.
 
 Fold pinning: manifest sha256 347b74549aa5b0663df55a0e5402d4148bf4a654bbad74386f003c9b54e5db4c (311 rows, 59 groups); audit_exif.csv fold column is stale and unused; pinned copy at data/manifest_folds.csv.
+
+
+## 2026-11-05: cv_imagenet_v1 (5-fold deep run, imagenet=True)
+
+**Commit:** 4eaa086 (branch fix-eval). Folds are the pinned `data/manifest_folds.csv` (311 images, 59 groups); the audit confirmed that every fold's test groups and paths in `runs/cv_imagenet_v1/fold*/preds_test.csv` match `data/manifest.csv`, with no duplicate paths and no group in more than one fold.
+
+**Command (reconstructed from the CLAUDE.md template and `fold0/config.json`; the exact Colab cell was not saved in the repo):** `python scripts/run_cv.py --manifest data/manifest.csv --out runs/cv_imagenet_v1 --img-size 256` with `imagenet: true`, seed 42, 3 warm + 25 fine-tune epochs, batch 16, mc_samples 16. Run on Colab. Library versions as reported by the user, not recorded in `runs/`: TF 2.21.0, Keras 3.13.2, numpy 2.4.6, scikit-learn 1.6.1 (local: Keras 3.15.1, scikit-learn 1.9.1).
+
+**Hypothesis:** the Wombat-OA + weighted beam + log-prob fusion model with ImageNet initialisation beats the colour baseline under group-level folds.
+
+**Results, sample level, mean +/- std over 5 folds (`summary_sample.csv`):**
+
+| Model | AUC | Accuracy |
+|---|---|---|
+| PROPOSED: Wombat-OA + weighted beam + log-prob fusion | 1.0 +/- 0.0 | 1.0 +/- 0.0 |
+| single view, cnn / hafm | 1.0 +/- 0.0 | 1.0 +/- 0.0 |
+| single view, gnn | 1.0 +/- 0.0 | 0.985 +/- 0.031 |
+| colour-statistics random forest (baseline) | 0.909 +/- 0.056 | 0.831 +/- 0.051 |
+| exposure iso flash random forest (shortcut) | 0.945 +/- 0.036 | 0.849 +/- 0.093 |
+| size file bpp random forest (shortcut) | 0.882 +/- 0.098 | 0.746 +/- 0.093 |
+
+Image level (`summary_image.csv`): PROPOSED AUC 1.0 +/- 0.0 (acc 0.997 +/- 0.006); colour baseline AUC 0.924 +/- 0.052; EXIF 0.95 +/- 0.032; size 0.842 +/- 0.092.
+
+Frozen-embedding probe in `runs/frozen_embed_v2`: AUC 1.0 in all 5 folds (`frozen_embedding_cv.csv`). Group-label shuffle control (`frozen_embedding_cv_shuffle.csv`): mean AUC 0.466 +/- 0.214 over 15 runs.
+
+**Audit (runs/audit_v1/, rebuilt harness, `probe_table_rebuilt.csv`):** SM-G973F-only pooled OOF AUC over 25 samples (8 fake): proposed 1.000, frozen probe 1.000, colour RF 0.985, EXIF RF 0.710, size RF 0.640. Both SM-G973F sessions (2021-04-05 h15, 2021-04-06 h10) give AUC 1.0 for proposed and hafm (`g973f_session_auc.csv`). The rebuilt RF rows differ from the logged phase 2 values (colour 0.904 vs 0.909, size 0.862 vs 0.879; EXIF 0.939 matches exactly), so rebuilt-harness numbers are not interchangeable with the table above.
+
+**Discrepancy with the user's notes:** the notes quoted colour 0.904, EXIF 0.941, size 0.827 and G973F EXIF 0.74. Those do not match any file in `runs/cv_imagenet_v1` or `runs/audit_v1`; the values in this entry are copied from the files. The 0.904 matches only my rebuilt colour row.
+
+**Not run:** `scripts/matched_subset_eval.py --run runs/cv_imagenet_v1` fails with `AttributeError: 'DataFrame' object has no attribute 'camera'` (line 79; `preds_test.csv` already holds camera columns, so the merge in `load_oof` suffixes them). No `matched_subset_results.csv` exists.
+
+### Verdict vs the colour baseline
+Proposed AUC 1.0 +/- 0.0 exceeds the colour baseline 0.909 +/- 0.056, but under rule 5 this is treated as a shortcut, not authenticity signal. Test folds hold 11 to 13 groups, the G973F sessions each have a single capture batch, and capture features alone reach 0.88 to 0.95. Status: capture-confounded, do not cite as an authenticity signal.
+
+**Caveats:** one seed; no per-seed variance; AUC 1.0 in every fold of the deep model, frozen probe, and both G973F sessions.
