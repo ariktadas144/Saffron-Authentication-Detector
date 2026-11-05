@@ -128,3 +128,33 @@ In the 04-06 -> 04-05 direction the proposed model has specificity 0.0 and recal
 The proposed model does not beat the colour baseline in either direction (0.8 vs 1.0 and 0.7 vs 1.0). The colour random forest separates the classes perfectly in both directions, so colour statistics transfer across these two sessions. This does not show whether the signal is saffron colour or a capture/batch difference; there are only 8 and 17 groups. The deep model's 1.0 in the within-session folds is therefore not evidence of authenticity signal that transfers across sessions. The exposure/ISO/flash baseline is at chance (0.5), so EXIF does not transfer here. The proposed model's cross-session AUC (0.7 to 0.8) is above chance but is based on 8 and 17 test samples.
 
 **Caveats:** one seed per direction; tiny training sets (6 and 14 groups) and validation sets (2 and 3 groups) make the tuned thresholds and beam parameters unreliable; test AUCs rest on 5 and 3 fake samples, so a single sample changes AUC by 0.07 to 0.2; single-view hafm without the beam/random-search stage scores 0.95 and 1.0 across sessions, so the beam stage, tuned on 2-3 validation groups, is what lowered the proposed model's AUC here. This is indicative only (5 and 3 fake test groups); sessions differ in date and hour as well as in sample composition, and only two exist.
+
+
+## 2026-11-06: session_holdout_v1 probes (frozen, colour, EXIF, shuffle on the same splits)
+
+**Commit:** f365fdf (HEAD when this entry was written; `scripts/session_holdout_probes.py` is tracked at this commit).
+
+**Command:** `python scripts/session_holdout_probes.py` (defaults: `runs/session_holdout_v1` role manifests, `runs/frozen_embed_v2/frozen_embeddings.npz`, `data/audit_exif.csv`). CPU only, no training. Colour/EXIF seed 42; frozen head StandardScaler + LogisticRegression(class_weight="balanced", max_iter=2000, random_state=42), fit on train only.
+
+**Hypothesis:** a frozen ImageNet embedding probe carries more cross-session signal than the deep model's beam stage, and a group-label shuffle control stays near 0.5.
+
+**Files:** the run has no `summary_sample.csv` or `summary_image.csv` (one split per direction, no folds). Values are from `runs/session_holdout_v1/probes_results.csv`; no std or CI exists (one seed per direction, except the three shuffle seeds). Test groups: 12 real / 5 fake for 04-05 -> 04-06, 5 real / 3 fake for 04-06 -> 04-05.
+
+**Results, sample-level AUC:**
+
+| Method | 04-05 -> 04-06 | 04-06 -> 04-05 |
+|---|---|---|
+| frozen probe | 0.85 | 0.80 |
+| colour-statistics RF (baseline) | 1.0 | 1.0 |
+| colour mean only RF (RGB+HSV means) | 0.933333 | 1.0 |
+| exposure iso flash RF | 0.5 | 0.5 |
+| frozen probe, shuffle seed 101 | 0.616667 | 0.333333 |
+| frozen probe, shuffle seed 202 | 0.033333 | 0.0 |
+| frozen probe, shuffle seed 303 | 0.8 | 1.0 |
+
+For comparison, from the same run's `session_holdout_results.csv`: proposed model 0.8 and 0.7. The colour and EXIF rows reproduce `session_holdout_results.csv` with a gap of 0.0 in both directions.
+
+### Verdict vs the colour baseline
+The frozen probe (0.85, 0.80) is above the proposed model (0.8, 0.7) but below the colour baseline (1.0 in both directions), so neither beats colour. The shuffle control does not stay near 0.5: with 5 and 3 fake test groups it ranges from 0.0 to 1.0, so this control cannot separate signal from noise on these two splits. The colour-mean-only variant also reaches 0.933 and 1.0, so simple colour averages already transfer across these two sessions. Whether that is saffron colour or a capture/batch difference cannot be told from 8 and 17 test groups.
+
+**Caveats:** one seed for the real heads; 6 and 14 training groups; AUC steps of about 0.07 to 0.2 per test group; the shuffle AUCs of 0.0 and 1.0 show how unstable AUC is at this size.
