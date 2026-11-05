@@ -94,3 +94,37 @@ Matched G973F subset (ISO 100/125/160, flash off; 8 real/8 fake): proposed AUC 1
 Proposed AUC 1.0 +/- 0.0 exceeds the colour baseline 0.909 +/- 0.056, but under rule 5 this is treated as a shortcut, not authenticity signal. Test folds hold 11 to 13 groups, the G973F sessions each have a single capture batch, and capture features alone reach 0.88 to 0.95. Status: capture-confounded, do not cite as an authenticity signal.
 
 **Caveats:** one seed; no per-seed variance; AUC 1.0 in every fold of the deep model, frozen probe, and both G973F sessions.
+
+
+## 2026-11-05: session_holdout_v1 (SM-G973F cross-session transfer, Colab)
+
+**Commit:** 2a1a087 (HEAD of fix-eval when this entry was written, the commit that added `scripts/session_holdout_cv.py`). The run directory does not record the commit it ran at.
+
+**Command:** `python scripts/session_holdout_cv.py --out runs/session_holdout_v1 --img-size 256` (settings in `session_holdout_run.json`: seed 42, batch 16, 3 warm + 25 fine-tune epochs, mc_samples 16, pop 20, iters 25, imagenet true, `--date-a 2021:04:05 --date-b 2021:04:06`). Colab versions from `pip_freeze.txt`: tensorflow 2.21.0, keras 3.13.2, numpy 2.4.6, scikit-learn 1.6.1.
+
+**Hypothesis:** if the deep model carries authenticity signal beyond capture conditions, it should still separate real from fake when trained on one SM-G973F capture session and tested on the other, and it should beat the colour baseline there.
+
+**Files:** this run has no `summary_sample.csv` or `summary_image.csv`, because each direction is a single train/val/test split with no folds to average. Values below are from `session_holdout_results.csv` and `<direction>/ablation_sample_level.csv`. There is no std or CI: one run, one seed per direction.
+
+**Splits (`split_counts.csv`; validation = random 20% of train groups, stratified, seed 42):**
+
+| Direction | Train real/fake groups | Val real/fake groups | Test real/fake groups |
+|---|---|---|---|
+| 04-05 -> 04-06 | 4 / 2 | 1 / 1 | 12 / 5 |
+| 04-06 -> 04-05 | 10 / 4 | 2 / 1 | 5 / 3 |
+
+**Results, sample level (AUC; accuracy at the validation-tuned threshold in brackets):**
+
+| Method | 04-05 -> 04-06 | 04-06 -> 04-05 |
+|---|---|---|
+| PROPOSED: Wombat-OA + weighted beam + log-prob fusion | 0.8 (acc 0.882) | 0.7 (acc 0.375) |
+| single view, hafm (no beam) | 0.95 | 1.0 |
+| colour-statistics random forest (baseline) | 1.0 (acc 0.294) | 1.0 (acc 1.0) |
+| exposure iso flash random forest (shortcut) | 0.5 (acc 0.294) | 0.5 (acc 0.625) |
+
+In the 04-06 -> 04-05 direction the proposed model has specificity 0.0 and recall 1.0, so it labels all 8 test samples fake at the tuned threshold. In the 04-05 -> 04-06 direction it has specificity 1.0 and recall 0.6. The beam random search lowered AUC relative to the earlier ablation rows (0.933 to 0.8, and 1.0 to 0.7), and it was tuned on a validation set of 2 and 3 groups.
+
+### Verdict vs the colour baseline
+The proposed model does not beat the colour baseline in either direction (0.8 vs 1.0 and 0.7 vs 1.0). The colour random forest separates the classes perfectly in both directions, so colour statistics transfer across these two sessions. This does not show whether the signal is saffron colour or a capture/batch difference; there are only 8 and 17 groups. The deep model's 1.0 in the within-session folds is therefore not evidence of authenticity signal that transfers across sessions. The exposure/ISO/flash baseline is at chance (0.5), so EXIF does not transfer here. The proposed model's cross-session AUC (0.7 to 0.8) is above chance but is based on 8 and 17 test samples.
+
+**Caveats:** one seed per direction; tiny training sets (6 and 14 groups) and validation sets (2 and 3 groups) make the tuned thresholds and beam parameters unreliable; test AUCs rest on 5 and 3 fake samples, so a single sample changes AUC by 0.07 to 0.2; sessions differ in date and hour as well as in sample composition, and only two exist.
