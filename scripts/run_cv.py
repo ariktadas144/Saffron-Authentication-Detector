@@ -16,6 +16,7 @@ from manifest_paths import normalize_manifest_paths
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--manifest", default="data/manifest.csv"); ap.add_argument("--out", default="runs/cv1")
+ap.add_argument("--audit", default="data/audit_exif.csv", help="audit table row-aligned with --manifest")
 ap.add_argument("--folds", type=int, nargs="*", default=None)
 ap.add_argument("--img-size", type=int, default=256); ap.add_argument("--batch", type=int, default=16)
 ap.add_argument("--epochs-warm", type=int, default=3); ap.add_argument("--epochs-ft", type=int, default=25)
@@ -298,7 +299,7 @@ if not a.aggregate_only:
         with open(run_metadata_path, "w", encoding="utf-8") as stream:
             json.dump(run_metadata, stream, indent=2)
     X = cb.features(man.path.tolist(), cache=f"{a.out}/colour_features.npz")
-    audit_path = "data/audit_exif.csv"
+    audit_path = a.audit
     if not os.path.exists(audit_path):
         raise FileNotFoundError(
             f"{audit_path} is required for exposure/size shortcuts; run "
