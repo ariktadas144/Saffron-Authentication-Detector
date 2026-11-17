@@ -31,6 +31,17 @@ def test_lookalike_pairs_share_a_group_and_never_straddle_the_holdout():
     assert set(frame.region[held]) == {"MEKNES", "AZILAL", "TALIOUINE"}
 
 
+def test_region_holdout_takes_the_whole_region_and_nothing_else():
+    from scripts.make_sdb_manifests import assign_groups, holdout_mask
+
+    frame = _originals()
+    frame["group"] = assign_groups(frame, pd.DataFrame({"a": [], "b": []}))
+    held = holdout_mask(frame, seed=42, region="TALIOUINE")
+    assert held.sum() == 30 and set(frame.region[held]) == {"TALIOUINE"}
+    assert not set(frame.group[held]) & set(frame.group[~held])
+    assert holdout_mask(frame, seed=42).equals(holdout_mask(frame, seed=42, region=None))
+
+
 def test_train_only_fold_never_reaches_validation_or_test():
     from scripts.make_sdb_manifests import TRAIN_ONLY_FOLD
 

@@ -2,6 +2,7 @@
 
 Run from the repository root:
     python scripts/make_sdb_manifests.py
+    python scripts/make_sdb_manifests.py --holdout-region TALIOUINE   # leave-one-region-out: files named sdb_loro_<region>
 
 Writes (all under external_data/, which is not tracked):
     saffron_db_768/<REGION>/<stem>.jpg   originals, EXIF rotation applied, short side 768 px, EXIF kept
@@ -68,6 +69,11 @@ def split_holdout(frame: pd.DataFrame, seed: int) -> pd.Series:
     return mask
 
 
+def holdout_mask(frame: pd.DataFrame, seed: int, region: str | None = None) -> pd.Series:
+    """Held-out rows: one whole region (leave-one-region-out) or a random 20% of groups."""
+    return frame.region.eq(region) if region else split_holdout(frame, seed)
+
+
 def save_resized(src: Path, dst: Path, short_side: int) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(src) as image:
@@ -94,7 +100,10 @@ def main() -> None:
     ap.add_argument("--out", default="external_data/manifests")
     ap.add_argument("--short-side", type=int, default=768)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--holdout-region", choices=REGIONS, default=None,
+                    help="hold out this whole region instead of a random 20%% of groups")
     a = ap.parse_args()
+    tag = f"sdb_loro_{a.holdout_region.lower()}" if a.holdout_region else "sdb"
 
     from scripts.audit_shortcuts import add_feature_columns, audit_manifest
 
@@ -112,7 +121,7 @@ def main() -> None:
     pairs = pairs[pairs["corr"] >= a.pair_corr]
     to_key = lambda s: s.map(lambda p: next(r for r in REGIONS if r in p.upper()) + "/" + Path(p).stem)  # noqa: E731
     sdb["group"] = assign_groups(sdb, pd.DataFrame({"a": to_key(pairs.a), "b": to_key(pairs.b)}))
-    sdb["held_out"] = split_holdout(sdb, a.seed)
+    sdb["held_out"] = holdout_mask(sdb, a.seed, a.holdout_region)
 
     images_out = Path(a.images_out)
     rel = []
@@ -134,15 +143,15 @@ def main() -> None:
     combined = pd.concat([ours, train], ignore_index=True)
     combined_audit = pd.concat([audit, add_feature_columns(audit_manifest(train, ROOT))], ignore_index=True)
     assert combined_audit[["path", "group"]].equals(combined[["path", "group"]])
-    files = {"manifest_sdb_trainonly.csv": combined, "audit_sdb_trainonly.csv": combined_audit,
-             "manifest_sdb_holdout.csv": held}
+    files = {f"manifest_{tag}_trainonly.csv": combined, f"audit_{tag}_trainonly.csv": combined_audit,
+             f"manifest_{tag}_holdout.csv": held}
     for name, frame in files.items():
         frame.to_csv(out / name, index=False)
 
     for name, part in (("train-only", train), ("held-out", held)):
         regions = part.orig_split.str.replace("saffron_db_", "").value_counts().sort_index().to_dict()
         print(f"Saffron-DB {name}: {len(part)} images / {part.group.nunique()} groups {regions}")
-    written = pd.read_csv(out / "manifest_sdb_trainonly.csv").iloc[:len(ours)]  # re-read: concat changes dtypes in memory
+    written = pd.read_csv(out / f"manifest_{tag}_trainonly.csv").iloc[:len(ours)]  # re-read: concat changes dtypes in memory
     print(f"combined manifest: {len(combined)} rows; project rows unchanged: {written.equals(ours)}")
     for name in files:
         print(f"sha256 {name}: {sha256_file(out / name)}")
