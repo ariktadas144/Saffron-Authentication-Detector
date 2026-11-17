@@ -158,3 +158,89 @@ For comparison, from the same run's `session_holdout_results.csv`: proposed mode
 The frozen probe (0.85, 0.80) is above the proposed model (0.8, 0.7) but below the colour baseline (1.0 in both directions), so neither beats colour. The shuffle control does not stay near 0.5: with 5 and 3 fake test groups it ranges from 0.0 to 1.0, so this control cannot separate signal from noise on these two splits. The colour-mean-only variant also reaches 0.933 and 1.0, so simple colour averages already transfer across these two sessions. Whether that is saffron colour or a capture/batch difference cannot be told from 8 and 17 test groups.
 
 **Caveats:** one seed for the real heads; 6 and 14 training groups; AUC steps of about 0.07 to 0.2 per test group; the shuffle AUCs of 0.0 and 1.0 show how unstable AUC is at this size.
+
+
+## 2026-11-11: hf_saffron_verify_inspect_v1 (inspection of the Hugging Face saffron-verify dataset)
+
+**Status: inspection only, nothing trained. The dataset is not used in any experiment.**
+
+**Commit:** 2b0d557 (HEAD at the time). The inspection script lives in the session scratchpad (`inspect_hf.py`), not in the repository, so the numbers below cannot be reproduced from a commit alone. Data: `Arko007/saffron-verify` at revision `b41e9b19a57538da56a812a164596290f468547b`, 208 images, downloaded to `data/external/saffron_verify/` (git-ignored). Outputs: `runs/hf_saffron_verify_inspect_v1/`.
+
+**Findings:**
+- Classes: mogra 80, lacha 80, adulterated 48; provided split 167 train / 41 val.
+- No exact duplicates. Near-duplicate clustering (dHash distance <= 30 of 256 bits, or 32x32 thumbnail correlation >= 0.95, hand-set thresholds) gives 177 groups; 10 of 41 validation images have a near-duplicate in train. No group spans two classes.
+- No image has EXIF. 193 of 208 images have sizes typical of image generators (for example 1024x1024, 1024x559, 1376x752); only 11 mogra images have irregular sizes.
+- The user inspected the images visually and reported Gemini and Grok logos in the bottom-right corner.
+- Shortcut baselines, grouped 5-fold x 3 seeds (`shortcut_baselines_summary.csv`): adulterated vs rest AUC 0.751 +/- 0.100 (colour) and 0.707 +/- 0.076 (size).
+
+The faculty advisor was informed; the dataset was not adopted.
+
+
+## 2026-11-12: saffron_db_inspect_v1 (inspection of Mendeley Saffron-DB v3)
+
+**Status: inspection only.**
+
+**Commit:** 2b0d557. Scratchpad scripts (`remote_zip.py`, `inspect_sdb.py`), not in the repository. Data: Mendeley dataset hm6jfgvwsm version 3 (CC BY 4.0), all 2,117 files downloaded to `external_data/saffron_db/real/` (git-ignored), every file size matching the zip listing. Outputs: `runs/saffron_db_inspect_v1/`.
+
+**Findings:**
+- 318 originals (Meknes 107, Azilal 107, Taliouine 104), 1,590 augmented (exactly 5 per original), 209 NEF. The description states 214 NEF; 5 Meknes originals have none. No metadata file is in the zip.
+- All 1,908 JPGs decode. No exact duplicates among originals or with our 311 images; 13 augmented files are byte-identical to another augmentation of the same specimen.
+- Region is tied to camera and session: Meknes and Azilal on a Nikon D3100 (2026-02-02 and 2026-02-04, ISO 100, 1/60 s, f/8), Taliouine on an iPhone 15 Pro Max (2024-12-19, hour 14).
+- Grouped CV (5-fold x 3 seeds, `shortcut_baselines_summary.csv`): region from colour alone, accuracy 0.883 +/- 0.026 (chance 0.336); Meknes vs Azilal from colour, AUC 0.920 +/- 0.050; Saffron-DB vs our real images, AUC 1.000 +/- 0.000 from colour, background or size alone.
+- Image-level colour forest on our images (exploratory harness, not the run_cv baseline): AUC 0.958 +/- 0.040 trained on ours only, 0.940 +/- 0.059 with Saffron-DB added as real.
+
+The faculty advisor chose to add Saffron-DB to training only, keep our test folds unchanged and report the false-alarm rate on held-out Saffron-DB separately.
+
+
+## 2026-11-13: cv_imagenet_v1 external false-alarm test on held-out Saffron-DB
+
+**Commit:** e3511be (`scripts/score_external.py`, `scripts/make_sdb_manifests.py`). Run locally on CPU, inference only, with the saved `cv_imagenet_v1` fold weights.
+
+**Command:** `python scripts/make_sdb_manifests.py` (manifest sha256: trainonly `109e60d5...`, audit `7a9f8b62...`, holdout `ee59bec0...`), then `python scripts/score_external.py --run runs/cv_imagenet_v1 --manifest external_data/manifests/manifest_sdb_holdout.csv`. Outputs: `runs/cv_imagenet_v1/external_sdb_holdout/`.
+
+**Held-out set:** 64 Saffron-DB originals in 56 groups (Azilal 21, Meknes 22, Taliouine 21), downscaled to 768 px on the short side with EXIF rotation applied. 20 look-alike Taliouine pairs (thumbnail correlation >= 0.98) were merged into shared groups before the split. All images are genuine, so the false-alarm rate is the fraction called fake at each fold's own validation-tuned threshold.
+
+**Results (`false_alarm_summary.csv`, mean +/- std over the 5 fold models):**
+
+| Method | Sample level | Image level |
+|---|---|---|
+| PROPOSED | 0.089 +/- 0.147 | 0.225 +/- 0.336 |
+| single view, hafm | 0.300 +/- 0.426 | 0.184 +/- 0.330 |
+| single view, gnn | 0.361 +/- 0.449 | 0.166 +/- 0.227 |
+| single view, cnn | 0.482 +/- 0.502 | 0.234 +/- 0.329 |
+
+Per fold, PROPOSED sample level (`false_alarm_by_fold.csv`): 0.000, 0.107, 0.339, 0.000, 0.000. Image level: 0.000, 0.766, 0.344, 0.000, 0.016.
+
+**Interpretation:** five models that each score AUC 1.0 on our test folds disagree strongly on genuine saffron from another source, which fits the earlier finding that the 5-fold 1.0 is capture-confounded. Saffron-DB images also differ in style (a single stigma on a plain background), so part of the false-alarm rate may reflect the style change rather than authenticity.
+
+
+## 2026-11-17: cv_sdb_trainonly_v1 (Saffron-DB as train-only real images, Colab T4)
+
+**Commit:** e3511be (`git_commit.txt` in the run folder). Versions (`pip_freeze.txt`): tensorflow 2.21.0, keras 3.13.2, numpy 2.4.6, scikit-learn 1.6.1.
+
+**Command:** `python scripts/run_cv.py --manifest external_data/manifests/manifest_sdb_trainonly.csv --audit external_data/manifests/audit_sdb_trainonly.csv --out runs/cv_sdb_trainonly_v1 --img-size 256 --batch 16 --epochs-warm 3 --epochs-ft 25 --mc-samples 16 --pop 20 --iters 25 --seed 42`, then `python scripts/score_external.py --run runs/cv_sdb_trainonly_v1 --manifest external_data/manifests/manifest_sdb_holdout.csv`. Notebook: `notebooks/colab_sdb_trainonly_v1.ipynb`.
+
+**Single change against cv_imagenet_v1:** 254 Saffron-DB originals (251 groups, label real, `fold = -1`) added to the training side of every fold. Our 311 images and the pinned folds are unchanged; validation and test folds hold only our images (checked: each fold's `preds_test.csv` equals our fold, with no Saffron-DB path). Training per fold has 356 to 357 real and 80 to 85 fake images; the pipeline's class weights were about 0.62 (real) and 2.6 (fake), against 0.91 and 1.11 in cv_imagenet_v1.
+
+**Hypothesis:** extra genuine images from another source lower the false-alarm rate on unseen genuine saffron without hurting fake recall on our test folds.
+
+**Results, sample level, mean +/- std over 5 folds (`summary_sample.csv`):**
+
+| Model | AUC | Fake recall | Specificity | Accuracy |
+|---|---|---|---|---|
+| PROPOSED: Wombat-OA + weighted beam + log-prob fusion | 1.0 +/- 0.0 | 0.967 +/- 0.067 | 1.0 +/- 0.0 | 0.985 +/- 0.031 |
+| single view, hafm | 1.0 +/- 0.0 | 1.0 +/- 0.0 | 1.0 +/- 0.0 | 1.0 +/- 0.0 |
+| colour-statistics random forest (baseline) | 0.927 +/- 0.066 | 0.82 +/- 0.107 | 0.771 +/- 0.228 | 0.797 +/- 0.066 |
+| exposure iso flash random forest (shortcut) | 0.939 +/- 0.037 | 0.893 +/- 0.088 | 0.81 +/- 0.116 | 0.848 +/- 0.098 |
+| size file bpp random forest (shortcut) | 0.907 +/- 0.056 | 0.647 +/- 0.178 | 0.867 +/- 0.194 | 0.763 +/- 0.082 |
+
+For comparison, cv_imagenet_v1: PROPOSED 1.0 on all four; colour baseline AUC 0.909 +/- 0.056, fake recall 0.86 +/- 0.127, specificity 0.805 +/- 0.07. The PROPOSED drop in fake recall is one missed fake sample in fold 2 (fold recall 0.833; pooled out-of-fold fn = 1). Image level (`summary_image.csv`): PROPOSED AUC 1.0 +/- 0.0, fake recall 0.98 +/- 0.04; colour baseline AUC 0.93 +/- 0.064.
+
+**False-alarm rate on the 64 held-out Saffron-DB images (`external_sdb_holdout/false_alarm_summary.csv`):** 0.0 +/- 0.0 for every method, at image and sample level, in all 5 folds (cv_imagenet_v1: PROPOSED 0.089 +/- 0.147 at sample level).
+
+**Audit of the 0.0 (rule 5):** the held-out scores are saturated, not near the threshold. The largest PROPOSED fake probability on any held-out image is below 0.0001 in every fold (median about 1e-130), and the single HAFM head's maximum is 0.0002 (`probs_fold*.csv`). The held-out images come from the same three capture sessions, cameras and white background as the 254 training images, and the inspection showed Saffron-DB is separable from our images at AUC 1.0 by colour alone. The most likely explanation is that the model learned to recognise the Saffron-DB style as real. The 0.0 is therefore an in-distribution result: it does not show that the model recognises genuine saffron from an unseen source.
+
+### Verdict vs the colour baseline
+PROPOSED (AUC 1.0) stays above the colour baseline (0.927 +/- 0.066) on our test folds, with the same capture-confound caveat as cv_imagenet_v1. Adding Saffron-DB as train-only real data removed the false alarms on held-out Saffron-DB and cost one missed fake sample on our test folds. The false-alarm result does not support a generalisation claim, because the held-out images share sessions and style with the added training images. Status: supported as an in-distribution effect only.
+
+**Caveats:** one seed; 11 to 13 groups per test fold; held-out Saffron-DB is not independent of the training Saffron-DB (same sessions, cameras and background); the inspection scripts are not in the repository; the AUC 1.0 in every fold remains capture-confounded.
