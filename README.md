@@ -13,6 +13,7 @@ baselines, dataset auditing tools, and a Streamlit research interface.
 ## Contents
 
 - [Project status and evaluation cautions](#project-status-and-evaluation-cautions)
+- [Saffron-DB as external real images](#saffron-db-as-external-real-images)
 - [How it works](#how-it-works)
 - [Repository layout](#repository-layout)
 - [Requirements and setup](#requirements-and-setup)
@@ -21,7 +22,6 @@ baselines, dataset auditing tools, and a Streamlit research interface.
 - [Run the research app](#run-the-research-app)
 - [Tests](#tests)
 - [Documentation](#documentation)
-- [Limitations and responsible use](#limitations-and-responsible-use)
 
 ## Project status and evaluation cautions
 
@@ -40,6 +40,68 @@ No deep-model performance claim should be made unless a complete run passes
 the provenance checks in `scripts/build_report.py`. Smoke tests, incomplete
 folds, and interrupted runs are not evaluation results. See the
 [model card](docs/MODEL_CARD.md) for the current evidence status.
+
+## Saffron-DB as external real images
+
+[Saffron-DB](https://data.mendeley.com/datasets/hm6jfgvwsm/3) (Mendeley Data,
+version 3, CC BY 4.0) contains genuine saffron only: 318 original images from
+Meknes, Azilal, and Taliouine. Please cite it as its dataset page asks. Its
+images are not stored in this repository.
+
+The experiment `cv_sdb_trainonly_v1` changes one thing against the earlier
+run `cv_imagenet_v1`:
+
+- 254 Saffron-DB originals (251 groups) are added to the training side of every
+  fold as real images, with `fold = -1`.
+- The project's 311 images and their pinned folds are unchanged, so validation
+  and test folds contain project images only.
+- 64 other Saffron-DB originals (56 groups) are never trained on. They are
+  scored separately to measure the false-alarm rate, meaning the share of
+  genuine saffron called fake at each fold's validation-tuned threshold.
+
+Results are the mean ± standard deviation over 5 folds, for one seed (42):
+
+| Measure | `cv_imagenet_v1` | `cv_sdb_trainonly_v1` |
+| --- | --- | --- |
+| Proposed model, sample AUC | 1.0 ± 0.0 | 1.0 ± 0.0 |
+| Proposed model, sample fake recall | 1.0 ± 0.0 | 0.967 ± 0.067 |
+| Proposed model, sample specificity | 1.0 ± 0.0 | 1.0 ± 0.0 |
+| Colour baseline, sample AUC | 0.909 ± 0.056 | 0.927 ± 0.066 |
+| False-alarm rate on held-out Saffron-DB, samples | 0.089 ± 0.147 | 0.0 ± 0.0 |
+| False-alarm rate on held-out Saffron-DB, images | 0.225 ± 0.336 | 0.0 ± 0.0 |
+
+**These numbers do not show that the model generalizes.** The AUC of 1.0 remains
+confounded with capture conditions. The held-out Saffron-DB images share their
+cameras, sessions, and background with the Saffron-DB training images, and
+their fake scores are saturated near zero, so the model has most likely learned
+to recognize the Saffron-DB image style as real. Saffron-DB can also be
+separated from the project's real images by colour alone. Details and the audit
+are in [`docs/experiments.md`](docs/experiments.md).
+
+A stricter leave-one-region-out test is prepared but has **no results yet**. It
+holds out all 104 Taliouine images, whose camera and session never appear in
+training. Manifests can also be built for holding out Meknes or Azilal.
+
+### Reproducing the Saffron-DB experiments
+
+Download the dataset to `external_data/saffron_db/real/` and keep
+`external_data/` out of Git. The manifest script also needs
+`data/manifest.csv`, `data/manifest_folds.csv`, `data/audit_exif.csv`, and a
+look-alike pair list at `runs/saffron_db_inspect_v1/near_duplicate_originals.csv`.
+These are local inputs and may be missing from a given copy of this repository.
+
+```powershell
+python scripts/make_sdb_manifests.py
+python scripts/run_cv.py --manifest external_data/manifests/manifest_sdb_trainonly.csv --audit external_data/manifests/audit_sdb_trainonly.csv --out runs/cv_sdb_trainonly_v1 --img-size 256 --batch 16 --epochs-warm 3 --epochs-ft 25 --mc-samples 16 --pop 20 --iters 25 --seed 42
+python scripts/score_external.py --run runs/cv_sdb_trainonly_v1 --manifest external_data/manifests/manifest_sdb_holdout.csv
+```
+
+For a region hold-out, run the manifest script with
+`--holdout-region TALIOUINE`, `MEKNES`, or `AZILAL`. It writes files named
+`manifest_sdb_loro_<region>_trainonly.csv`,
+`audit_sdb_loro_<region>_trainonly.csv`, and
+`manifest_sdb_loro_<region>_holdout.csv`. Scoring needs the trained fold
+weights, so run it where those weights are available.
 
 ## How it works
 
@@ -78,6 +140,7 @@ that the model has learned diagnostic saffron cues.
 | `docs/` | Model card, capture guidance, evaluation walkthrough, and preregistration |
 | `data/` | Local dataset inputs and generated manifests (not committed) |
 | `runs/` | Local checkpoints and evaluation outputs (not committed) |
+| `external_data/` | Local Saffron-DB images and generated manifests (not committed) |
 
 ## Requirements and setup
 
@@ -164,6 +227,12 @@ Consult `python scripts/run_cv.py --help` for available options.
 - `scripts/make_loco_manifests.py` creates leave-one-camera-out manifests.
 - `scripts/stress_test.py` evaluates saved models against image perturbations;
   it requires the trained fold weights.
+- `scripts/make_sdb_manifests.py` adds Saffron-DB to a manifest as train-only
+  real images and writes a held-out set.
+- `scripts/score_external.py` measures the false-alarm rate of a finished run
+  on held-out genuine images.
+- `scripts/run_cv.py --audit` selects the audit table that matches a custom
+  manifest row for row.
 - `scripts/build_report.py` builds reports from complete runs that satisfy
   provenance checks.
 
@@ -225,16 +294,3 @@ pytest -m slow -q
 - [Preregistration](docs/preregistration.md): hash-locked prospective
   evaluation procedure.
 - [Model glossary](docs/model_glossary.md): terminology used in the project.
-
-## Limitations and responsible use
-
-- The dataset has only 59 independent physical-sample groups; model estimates
-  and validation-based decoder tuning can be unstable.
-- Camera, flash, ISO, exposure, colour, background, and image processing may
-  act as shortcuts. Report relevant strata and baseline comparisons.
-- The meaning of the dataset's adulterant-type labels should be confirmed
-  before interpreting per-type results.
-- Generalization to new cameras, sessions, locations, saffron sources, or
-  adulterant types has not been established.
-- Use chemical analysis or independent authentication for real-world
-  decisions; this prototype is not a substitute.
