@@ -244,3 +244,36 @@ For comparison, cv_imagenet_v1: PROPOSED 1.0 on all four; colour baseline AUC 0.
 PROPOSED (AUC 1.0) stays above the colour baseline (0.927 +/- 0.066) on our test folds, with the same capture-confound caveat as cv_imagenet_v1. Adding Saffron-DB as train-only real data removed the false alarms on held-out Saffron-DB and cost one missed fake sample on our test folds. The false-alarm result does not support a generalisation claim, because the held-out images share sessions and style with the added training images. Status: supported as an in-distribution effect only.
 
 **Caveats:** one seed; 11 to 13 groups per test fold; held-out Saffron-DB is not independent of the training Saffron-DB (same sessions, cameras and background); the inspection scripts are not in the repository; the AUC 1.0 in every fold remains capture-confounded.
+
+
+## 2026-11-20: cv_sdb_loro_taliouine_v1 (leave-one-region-out: Taliouine held out, Colab T4)
+
+**Commit:** f3d6f2f (`git_commit.txt`; the manifests come from 68360c4, and f3d6f2f differs from it only in `README.md`). Versions (`pip_freeze.txt`): tensorflow 2.21.0, keras 3.13.2, numpy 2.4.6, scikit-learn 1.6.1.
+
+**Command:** `python scripts/run_cv.py --manifest external_data/manifests/manifest_sdb_loro_taliouine_trainonly.csv --audit external_data/manifests/audit_sdb_loro_taliouine_trainonly.csv --out runs/cv_sdb_loro_taliouine_v1 --img-size 256 --batch 16 --epochs-warm 3 --epochs-ft 25 --mc-samples 16 --pop 20 --iters 25 --seed 42`, then `python scripts/score_external.py --run runs/cv_sdb_loro_taliouine_v1 --manifest external_data/manifests/manifest_sdb_loro_taliouine_holdout.csv`. Notebook: `notebooks/colab_sdb_loro_taliouine_v1.ipynb`.
+
+**Single change against cv_sdb_trainonly_v1:** the Saffron-DB images split by region instead of at random. 214 Meknes and Azilal originals (Nikon D3100) are added to the training side of every fold as real images (`fold = -1`); all 104 Taliouine originals (93 groups; iPhone 15 Pro Max, a camera and session absent from training) are held out. Our 311 images and the pinned folds are unchanged. Checked: each fold's `preds_test.csv` holds exactly our images of that fold and no Saffron-DB path; no held-out group appears in the training manifest; the `probs_fold*.csv` rows match the holdout manifest. Training per fold has 316 to 317 real and 80 to 85 fake images (class weights 0.63 and 2.36 to 2.48, `run_log.txt`).
+
+**Two attempts with the same code and configuration.** The first Colab session (attempt 1) finished training, but the false-alarm scoring was interrupted after fold 3, and the session was lost before it could be rerun. The run was then repeated from scratch in a new session (attempt 2). `cv_run.json` and every `fold*/config.json` are identical between the two. Attempt 2 is complete and is the main result, in `runs/cv_sdb_loro_taliouine_v1/`. Attempt 1 is kept unchanged in `runs/cv_sdb_loro_taliouine_v1_attempt1/`.
+
+**Hypothesis:** if the low false-alarm rate in cv_sdb_trainonly_v1 came from sharing sessions with the training Saffron-DB images, holding out a whole region with its own camera and session will raise the false-alarm rate.
+
+**Results, sample level, mean +/- std over 5 folds (`summary_sample.csv`):**
+
+| Model | Attempt 2 AUC | Attempt 2 fake recall | Attempt 2 specificity | Attempt 1 AUC | Attempt 1 fake recall |
+|---|---|---|---|---|---|
+| PROPOSED: Wombat-OA + weighted beam + log-prob fusion | 1.0 +/- 0.0 | 1.0 +/- 0.0 | 1.0 +/- 0.0 | 0.983 +/- 0.033 | 0.967 +/- 0.067 |
+| colour-statistics random forest (baseline) | 0.932 +/- 0.067 | 0.82 +/- 0.107 | 0.838 +/- 0.183 | 0.932 +/- 0.067 | 0.82 +/- 0.107 |
+| exposure iso flash random forest (shortcut) | 0.937 +/- 0.037 | 0.9 +/- 0.133 | 0.743 +/- 0.224 | same | same |
+| size file bpp random forest (shortcut) | 0.887 +/- 0.085 | 0.92 +/- 0.098 | 0.667 +/- 0.316 | same | same |
+
+The two attempts differ only in fold 2 (`fold2/ablation_sample_level.csv`): PROPOSED AUC 1.0 and fake recall 1.0 in attempt 2, 0.917 and 0.833 in attempt 1 (one missed fake sample). The baselines are identical in both. Image level, attempt 2 (`summary_image.csv`): PROPOSED AUC 1.0 +/- 0.0; colour baseline AUC 0.931 +/- 0.06.
+
+**False-alarm rate on the 104 held-out Taliouine images (`external_sdb_holdout/false_alarm_summary.csv`, attempt 2):** 0.0 +/- 0.0 for every method (PROPOSED and the cnn, gnn and hafm single views), at image level (104 images) and sample level (93 groups), in all 5 folds. Attempt 1's partial scoring (folds 0 to 3, `probs_fold0-3.csv` with that attempt's thresholds) also gives 0 false alarms in every fold.
+
+**Audit of the 0.0 (rule 5):** the scores are saturated, not near the thresholds (image thresholds 0.2 to 0.303153, sample thresholds 0.5, `false_alarm_by_fold.csv`). The largest PROPOSED fake probability on any Taliouine image is 1.3e-61 (fold 2), and the medians range from 3.1e-146 to 7.5e-83 (`probs_fold*.csv`). The largest single-head value is 0.098 (cnn, fold 1). The camera and session are new, but Taliouine shares the Saffron-DB setup: a single stigma on a plain light background. No fake training image is in that style, so "Saffron-DB style means real" fits these scores as well as "genuine saffron is recognised". This run cannot separate the two explanations, because Saffron-DB has no fake images.
+
+### Verdict vs the colour baseline
+PROPOSED (sample AUC 1.0 +/- 0.0 in attempt 2, 0.983 +/- 0.033 in attempt 1) stays above the colour baseline (0.932 +/- 0.067) on our test folds, with the same capture-confound caveat as cv_imagenet_v1. The hypothesis is not supported: holding out a whole region with an unseen camera and session did not raise the false-alarm rate, which stayed at 0.0. Status: the low false-alarm rate holds across a camera and session change within Saffron-DB, but it is not evidence of authenticity recognition, because image style is still shared and no fakes in that style exist.
+
+**Caveats:** one seed, and two attempts with that seed differ by one fake sample in fold 2, so differences of one sample between runs are within run-to-run variation; 11 to 13 groups per test fold; the notebook's input checks (cell 4) were not saved into the run folder; the Meknes and Azilal hold-outs were not run; the AUC 1.0 remains capture-confounded.
