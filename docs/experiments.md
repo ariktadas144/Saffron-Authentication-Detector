@@ -312,3 +312,36 @@ PROPOSED (sample AUC 1.0 +/- 0.0 in attempt 2, 0.983 +/- 0.033 in attempt 1) sta
 **Discrepancy found (std definition):** `run_cv.py` reports std with ddof=0, while `score_external.py` writes `false_alarm_summary.csv` with the pandas default ddof=1. `build_paper_tables.py` uses ddof=0 throughout. The earlier entries that quote false-alarm std (cv_imagenet_v1 external test, cv_sdb_trainonly_v1) use ddof=1: for cv_imagenet_v1 PROPOSED the ddof=1 values are 0.336 (image) and 0.147 (sample), and the ddof=0 values in `paper/tables/v1/false_alarm.csv` are 0.300488 and 0.131708. Means are unaffected. The paper must use one definition; the README also quotes the ddof=1 values.
 
 **Caveats:** one seed per setup (seed repeats are prepared in `notebooks/colab_seed_repeats_v1.ipynb`); 8 to 32 samples per subset; the matched-subset bootstrap uses 5000 group resamples with seed 42; `cv_imagenet_v1` has no `git_commit.txt`.
+
+## 2026-11-21: permutation_v1 (permutation tests on saved out-of-fold predictions; no training)
+
+**Question:** Is each method's sample-level AUC above chance, and is the proposed model's AUC different from the colour and EXIF baselines, pooled and within each camera?
+
+**Command:** `python scripts/permutation_tests.py --run runs/cv_imagenet_v1 --run runs/cv_sdb_trainonly_v1 --run runs/cv_sdb_loro_taliouine_v1 --out-dir runs/permutation_v1` (10000 permutations, seed 42, defaults `data/manifest.csv` and `data/audit_exif.csv`). Run on top of commit 8c234ae with `scripts/permutation_tests.py` not yet committed; it is committed together with this entry. Output: `runs/permutation_v1/permutation_tests.csv`.
+
+**Method:** Sample-level scores are the fold-calibrated, logit-averaged OOF predictions from `matched_subset_eval.sample_predictions` (each sample's shots are combined, so one row is one physical sample). Label test: shuffle the real/fake labels across samples, one-sided, AUC at least as large as observed. Paired test: swap the two methods' scores per sample at random, two-sided, on the AUC difference. p = (1 + count) / (1 + 10000), so the smallest possible p is 0.0001. The tests are conditional on the trained models and do not include seed variance.
+
+**Results (cv_imagenet_v1; the other two runs give the same pattern, see the CSV):**
+
+| Scope | Samples (fake/real) | PROPOSED AUC | Colour AUC | EXIF AUC | PROPOSED minus colour, p | PROPOSED minus EXIF, p |
+|---|---|---|---|---|---|---|
+| All samples | 59 (28/31) | 1.0 | 0.904378 | 0.940668 | 0.095622, p = 0.0001 | 0.059332, p = 0.0044 |
+| SM-G973F | 25 (8/17) | 1.0 | 0.992647 | 0.738971 | 0.007353, p = 0.50105 | 0.261029, p = 0.0001 |
+| SM-J600G | 32 (20/12) | 1.0 | 0.85 | 1.0 | 0.15, p = 0.0001 | 0.0, p = 1.0 |
+
+Label-test p-values: 0.0001 for PROPOSED and colour in every scope and run; EXIF on SM-G973F is 0.028497 (cv_imagenet_v1), 0.023198 (cv_sdb_trainonly_v1) and 0.078392 (cv_sdb_loro_taliouine_v1).
+
+**Findings:**
+- Pooled over both cameras, PROPOSED is significantly better than each single shortcut baseline in all three runs (largest p = 0.0044).
+- Within each camera, PROPOSED is not distinguishable from the stronger shortcut there: colour on SM-G973F (p = 0.50105, and 1.0 in the two Saffron-DB runs, where colour also reaches 1.0) and EXIF on SM-J600G (p = 1.0, both at 1.0). It only beats the weaker shortcut of each camera.
+- So the pooled advantage is consistent with the model combining the camera-specific shortcuts, and these tests cannot show that it uses anything beyond them.
+
+**Caveats:** one seed per run; 25 and 32 samples per camera; ties at AUC 1.0 make the paired test uninformative where both methods are perfect.
+
+## 2026-11-21: cv_capinv_v1 prepared (capture-invariant training; not yet run)
+
+**Notebook:** `notebooks/colab_capinv_v1.ipynb`, derived from `notebooks/colab_seed_repeats_v1.ipynb`. One change from `cv_imagenet_v1`: `--capture-invariant`. Same manifest (`data/manifest.csv`), seed 42, 256 px, batch 16, 3 + 25 epochs, 16 MC samples, pop 20, 25 iterations (checked against `runs/cv_imagenet_v1/cv_run.json`), and the same Saffron-DB false-alarm scoring.
+
+**What the option does** (`src/saffron_cnn_gnn.py`, `capture_invariant_augment`, training images only): normalises each image's mean luminance to 127.5 with a uniform RGB scale, then applies a random exposure factor (0.6 to 1.5), a random gamma (0.7 to 1.4) and Gaussian noise (std 4 to 16). Chromaticity (colour ratios) is preserved. The earlier plan described it as colour and brightness normalisation; that was wrong. It weakens exposure and ISO cues (the SM-J600G shortcut) and does not target the colour shortcut (the SM-G973F shortcut). Validation and test images are unchanged.
+
+**Hypothesis:** if the model relies on exposure cues, sample AUC on SM-J600G drops; if it does not, results stay at the cv_imagenet_v1 level. Either outcome is reported.

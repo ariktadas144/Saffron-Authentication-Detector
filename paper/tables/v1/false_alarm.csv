@@ -1,0 +1,25 @@
+setup,method,level,n_runs,n_values,n_images_or_samples,false_alarms_total,rate_mean,rate_std,rate_max
+ours_only,"single view, cnn",image,1,5,64,75,0.234375,0.29448047473474365,0.71875
+ours_only,"single view, cnn",sample,1,5,56,135,0.4821428571428571,0.448637392784063,1.0
+ours_only,"single view, gnn",image,1,5,64,53,0.165625,0.2029085385093491,0.421875
+ours_only,"single view, gnn",sample,1,5,56,101,0.36071428571428565,0.40159122276773135,1.0
+ours_only,"single view, hafm",image,1,5,64,59,0.184375,0.2953744974604274,0.765625
+ours_only,"single view, hafm",sample,1,5,56,84,0.3,0.38122386159979704,1.0
+ours_only,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,1,5,64,72,0.225,0.30048788453114045,0.765625
+ours_only,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,1,5,56,25,0.08928571428571429,0.13170777796132696,0.3392857142857143
+sdb_trainonly,"single view, cnn",image,1,5,64,0,0.0,0.0,0.0
+sdb_trainonly,"single view, cnn",sample,1,5,56,0,0.0,0.0,0.0
+sdb_trainonly,"single view, gnn",image,1,5,64,0,0.0,0.0,0.0
+sdb_trainonly,"single view, gnn",sample,1,5,56,0,0.0,0.0,0.0
+sdb_trainonly,"single view, hafm",image,1,5,64,0,0.0,0.0,0.0
+sdb_trainonly,"single view, hafm",sample,1,5,56,0,0.0,0.0,0.0
+sdb_trainonly,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,1,5,64,0,0.0,0.0,0.0
+sdb_trainonly,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,1,5,56,0,0.0,0.0,0.0
+sdb_loro_taliouine,"single view, cnn",image,1,5,104,0,0.0,0.0,0.0
+sdb_loro_taliouine,"single view, cnn",sample,1,5,93,0,0.0,0.0,0.0
+sdb_loro_taliouine,"single view, gnn",image,1,5,104,0,0.0,0.0,0.0
+sdb_loro_taliouine,"single view, gnn",sample,1,5,93,0,0.0,0.0,0.0
+sdb_loro_taliouine,"single view, hafm",image,1,5,104,0,0.0,0.0,0.0
+sdb_loro_taliouine,"single view, hafm",sample,1,5,93,0,0.0,0.0,0.0
+sdb_loro_taliouine,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,1,5,104,0,0.0,0.0,0.0
+sdb_loro_taliouine,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,1,5,93,0,0.0,0.0,0.0
