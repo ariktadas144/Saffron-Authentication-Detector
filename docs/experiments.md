@@ -345,3 +345,25 @@ Label-test p-values: 0.0001 for PROPOSED and colour in every scope and run; EXIF
 **What the option does** (`src/saffron_cnn_gnn.py`, `capture_invariant_augment`, training images only): normalises each image's mean luminance to 127.5 with a uniform RGB scale, then applies a random exposure factor (0.6 to 1.5), a random gamma (0.7 to 1.4) and Gaussian noise (std 4 to 16). Chromaticity (colour ratios) is preserved. The earlier plan described it as colour and brightness normalisation; that was wrong. It weakens exposure and ISO cues (the SM-J600G shortcut) and does not target the colour shortcut (the SM-G973F shortcut). Validation and test images are unchanged.
 
 **Hypothesis:** if the model relies on exposure cues, sample AUC on SM-J600G drops; if it does not, results stay at the cv_imagenet_v1 level. Either outcome is reported.
+
+## 2026-11-21: bgmask_check_v1 (can a colour mask remove the background? no model scored)
+
+**Question:** Before scoring the saved models on background-masked images, does a simple saffron-colour mask remove the background in a way that is comparable across classes and across the two image sources?
+
+**Mask:** `saffron_pixel_mask` in `src/saffron_cnn_gnn.py` keeps pixels with HSV hue <= 0.10 or >= 0.95, saturation >= 0.35 and value >= 0.20; `mask_background` sets every other pixel to grey 127.5. Images are loaded exactly as at test time (centre square crop, 256 px).
+
+**Commands:** `python scripts/bgmask_coverage.py --out-dir runs/bgmask_check_v1` and `python scripts/bgmask_coverage.py --manifest external_data/manifests/manifest_sdb_holdout.csv --out-dir runs/bgmask_check_v1_sdb_holdout`. Outputs: `coverage_by_image.csv`, `coverage_summary_by_sample.csv` and `preview_*.png` (original | masked) in each folder.
+
+**Results (mean kept fraction per sample, `coverage_summary_by_sample.csv`):**
+
+| Images | Samples | Mean kept fraction | Min | Max |
+|---|---|---|---|---|
+| Our real | 31 | 0.960553 | 0.849347 | 0.999469 |
+| Our fake | 28 | 0.931790 | 0.801016 | 0.990018 |
+| Saffron-DB hold-out (real) | 56 | 0.009072 | 0.000656 | 0.055344 |
+
+The kept fraction alone separates our fake from real samples with sample AUC 0.6739631336405529 (fake keeps less; computed from `runs/bgmask_check_v1/coverage_by_image.csv`).
+
+**Verdict:** Not usable, so the background-masked stress test was not run. On our images the mask removes almost nothing (about 95% kept), so there is little background to test; on Saffron-DB images it removes almost everything. A colour mask therefore changes the two sources in completely different ways, and the mask fraction itself carries some label information. The previews have not been inspected by a person yet; they would show whether the 95% reflects close-up framing or a reddish background. The difference in framing between the two sources is itself a domain cue that the earlier Saffron-DB results cannot rule out.
+
+**Also measured (stress test cost):** `scripts/stress_test.py` on one fold of `cv_imagenet_v1` with clean images only took 439 seconds on this laptop's CPU (timing run on a copy of the fold folder, output not used as a result). The full test (5 folds x 8 perturbations) would take about 4.5 hours locally, so it was not run here. The capture-invariant notebook now runs it on Colab for `cv_capinv_v1` (cell 9b).

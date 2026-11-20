@@ -140,6 +140,20 @@ def normalize_luminance_preserve_chromaticity(images, target=127.5):
     return tf.clip_by_value(images * scale, 0.0, 255.0)
 
 
+def saffron_pixel_mask(images, max_hue=0.10, min_sat=0.35, min_val=0.20):
+    """1 for red-to-orange, saturated, not-dark pixels (saffron-coloured), else 0. Shape (B, H, W, 1)."""
+    hsv = tf.image.rgb_to_hsv(tf.clip_by_value(images / 255.0, 0.0, 1.0))
+    h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    keep = ((h <= max_hue) | (h >= 1.0 - max_hue / 2)) & (s >= min_sat) & (v >= min_val)
+    return tf.cast(keep, images.dtype)[..., None]
+
+
+def mask_background(images, fill=127.5):
+    """Replace every non-saffron-coloured pixel with flat grey."""
+    m = saffron_pixel_mask(images)
+    return images * m + fill * (1.0 - m)
+
+
 def capture_invariant_augment(images):
     """Apply exposure/gamma perturbations to luminance and sensor noise to RGB."""
     x = normalize_luminance_preserve_chromaticity(images)
