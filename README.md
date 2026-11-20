@@ -59,7 +59,7 @@ run `cv_imagenet_v1`:
   scored separately to measure the false-alarm rate, meaning the share of
   genuine saffron called fake at each fold's validation-tuned threshold.
 
-Results are the mean ± standard deviation over 5 folds, for one seed (42):
+Results are the mean ± population standard deviation (ddof=0) over 5 folds, for one seed (42):
 
 | Measure | `cv_imagenet_v1` | `cv_sdb_trainonly_v1` |
 | --- | --- | --- |
@@ -67,8 +67,8 @@ Results are the mean ± standard deviation over 5 folds, for one seed (42):
 | Proposed model, sample fake recall | 1.0 ± 0.0 | 0.967 ± 0.067 |
 | Proposed model, sample specificity | 1.0 ± 0.0 | 1.0 ± 0.0 |
 | Colour baseline, sample AUC | 0.909 ± 0.056 | 0.927 ± 0.066 |
-| False-alarm rate on held-out Saffron-DB, samples | 0.089 ± 0.147 | 0.0 ± 0.0 |
-| False-alarm rate on held-out Saffron-DB, images | 0.225 ± 0.336 | 0.0 ± 0.0 |
+| False-alarm rate on held-out Saffron-DB, samples | 0.089 ± 0.132 | 0.0 ± 0.0 |
+| False-alarm rate on held-out Saffron-DB, images | 0.225 ± 0.300 | 0.0 ± 0.0 |
 
 **These numbers do not show that the model generalizes.** The AUC of 1.0 remains
 confounded with capture conditions. The held-out Saffron-DB images share their

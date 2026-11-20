@@ -85,7 +85,9 @@ def main() -> None:
 
     table = pd.DataFrame(rows)
     table.to_csv(os.path.join(out, "false_alarm_by_fold.csv"), index=False)
-    summary = table.groupby(["method", "level"], sort=False).false_alarm_rate.agg(["mean", "std", "min", "max"])
+    # ddof=0, the same std as run_cv.py summaries, so the paper uses one definition
+    summary = table.groupby(["method", "level"], sort=False).false_alarm_rate.agg(
+        mean="mean", std=lambda s: s.std(ddof=0), min="min", max="max")
     summary.to_csv(os.path.join(out, "false_alarm_summary.csv"))
     print(f"\nfalse-alarm rate on {len(ext)} genuine images / {ext.group.nunique()} groups, "
           f"mean and std over {len(folds)} fold models:\n{summary.round(4).to_string()}")

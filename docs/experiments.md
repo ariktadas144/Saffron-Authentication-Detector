@@ -209,6 +209,8 @@ The faculty advisor chose to add Saffron-DB to training only, keep our test fold
 | single view, gnn | 0.361 +/- 0.449 | 0.166 +/- 0.227 |
 | single view, cnn | 0.482 +/- 0.502 | 0.234 +/- 0.329 |
 
+Correction (added later): the std values in this table are as `score_external.py` printed them at the time, with ddof=1. The CV summaries use ddof=0. With ddof=0 (`paper/tables/v1/false_alarm.csv`) the stds are: PROPOSED 0.132 (sample) and 0.300 (image); hafm 0.381 and 0.295; gnn 0.402 and 0.203; cnn 0.449 and 0.294. The means do not change. `score_external.py` now writes ddof=0.
+
 Per fold, PROPOSED sample level (`false_alarm_by_fold.csv`): 0.000, 0.107, 0.339, 0.000, 0.000. Image level: 0.000, 0.766, 0.344, 0.000, 0.016.
 
 **Interpretation:** five models that each score AUC 1.0 on our test folds disagree strongly on genuine saffron from another source, which fits the earlier finding that the 5-fold 1.0 is capture-confounded. Saffron-DB images also differ in style (a single stigma on a plain background), so part of the false-alarm rate may reflect the style change rather than authenticity.
@@ -236,7 +238,7 @@ Per fold, PROPOSED sample level (`false_alarm_by_fold.csv`): 0.000, 0.107, 0.339
 
 For comparison, cv_imagenet_v1: PROPOSED 1.0 on all four; colour baseline AUC 0.909 +/- 0.056, fake recall 0.86 +/- 0.127, specificity 0.805 +/- 0.07. The PROPOSED drop in fake recall is one missed fake sample in fold 2 (fold recall 0.833; pooled out-of-fold fn = 1). Image level (`summary_image.csv`): PROPOSED AUC 1.0 +/- 0.0, fake recall 0.98 +/- 0.04; colour baseline AUC 0.93 +/- 0.064.
 
-**False-alarm rate on the 64 held-out Saffron-DB images (`external_sdb_holdout/false_alarm_summary.csv`):** 0.0 +/- 0.0 for every method, at image and sample level, in all 5 folds (cv_imagenet_v1: PROPOSED 0.089 +/- 0.147 at sample level).
+**False-alarm rate on the 64 held-out Saffron-DB images (`external_sdb_holdout/false_alarm_summary.csv`):** 0.0 +/- 0.0 for every method, at image and sample level, in all 5 folds (cv_imagenet_v1: PROPOSED 0.089 +/- 0.147 at sample level; 0.089 +/- 0.132 with ddof=0, see the correction above).
 
 **Audit of the 0.0 (rule 5):** the held-out scores are saturated, not near the threshold. The largest PROPOSED fake probability on any held-out image is below 0.0001 in every fold (median about 1e-130), and the single HAFM head's maximum is 0.0002 (`probs_fold*.csv`). The held-out images come from the same three capture sessions, cameras and white background as the 254 training images, and the inspection showed Saffron-DB is separable from our images at AUC 1.0 by colour alone. The most likely explanation is that the model learned to recognise the Saffron-DB style as real. The 0.0 is therefore an in-distribution result: it does not show that the model recognises genuine saffron from an unseen source.
 
@@ -277,3 +279,36 @@ The two attempts differ only in fold 2 (`fold2/ablation_sample_level.csv`): PROP
 PROPOSED (sample AUC 1.0 +/- 0.0 in attempt 2, 0.983 +/- 0.033 in attempt 1) stays above the colour baseline (0.932 +/- 0.067) on our test folds, with the same capture-confound caveat as cv_imagenet_v1. The hypothesis is not supported: holding out a whole region with an unseen camera and session did not raise the false-alarm rate, which stayed at 0.0. Status: the low false-alarm rate holds across a camera and session change within Saffron-DB, but it is not evidence of authenticity recognition, because image style is still shared and no fakes in that style exist.
 
 **Caveats:** one seed, and two attempts with that seed differ by one fake sample in fold 2, so differences of one sample between runs are within run-to-run variation; 11 to 13 groups per test fold; the notebook's input checks (cell 4) were not saved into the run folder; the Meknes and Azilal hold-outs were not run; the AUC 1.0 remains capture-confounded.
+
+
+## 2026-11-20: paper_tables_v1 (pooled results, matched subsets and CIs from the three finished runs; no training)
+
+**Commit:** 4d219a3 plus uncommitted changes: `scripts/build_paper_tables.py` (new), `scripts/matched_subset_eval.py` (the colour baseline is now evaluated next to Proposed and EXIF whenever a run has it) and `tests/test_build_paper_tables.py`. Run locally on CPU.
+
+**Command:** `python scripts/build_paper_tables.py --setup ours_only=runs/cv_imagenet_v1 --setup sdb_trainonly=runs/cv_sdb_trainonly_v1 --setup sdb_loro_taliouine=runs/cv_sdb_loro_taliouine_v1 --out-dir paper/tables/v1`. Outputs: `paper/tables/v1/` (`results_sample.csv`, `results_image.csv`, `false_alarm.csv`, `pooled_ci.csv`, `matched_subset.csv`, `provenance.csv`). Before writing, the script recomputes each run's fold mean and std and stops unless they match that run's `summary_sample.csv` and `summary_image.csv`; all three runs matched. Fake-type codes are not used: all fakes are one class.
+
+**Pooled out-of-fold sample AUC with group-bootstrap 95% CI (`pooled_ci.csv`, seed 42 only):**
+
+| Setup | PROPOSED | Colour baseline | EXIF shortcut | Size shortcut |
+|---|---|---|---|---|
+| ours_only (cv_imagenet_v1) | 1.0 [1.0, 1.0] | 0.904378 [0.819523, 0.9662] | 0.940668 [0.875546, 0.986111] | 0.827189 [0.702866, 0.92472] |
+| sdb_trainonly | 1.0 [1.0, 1.0] | 0.900922 [0.811754, 0.971068] | 0.93318 [0.85527, 0.983798] | 0.879032 [0.776901, 0.956019] |
+| sdb_loro_taliouine | 1.0 [1.0, 1.0] | 0.904378 [0.816455, 0.971068] | 0.906106 [0.821164, 0.967101] | 0.867512 [0.758299, 0.951616] |
+
+**Capture-matched subsets, sample AUC with 95% CI (`matched_subset.csv`; same values in all three setups unless noted):**
+
+| Subset | Samples (fake/real) | PROPOSED | Colour baseline | EXIF-only baseline |
+|---|---|---|---|---|
+| SM-G973F, ISO 100/125/160, flash off | 16 (8/8) | 1.0 | 0.984375 [0.904762, 1.0] (ours_only); 1.0 (both Saffron-DB setups) | 0.703125 (ours_only); 0.640625 (both Saffron-DB setups) |
+| camera SM-G973F | 25 (8/17) | 1.0 | 0.992647 (ours_only); 1.0 (both Saffron-DB setups) | 0.738971 (ours_only), 0.75 (sdb_trainonly), 0.680147 (sdb_loro_taliouine) |
+| camera SM-J600G | 32 (20/12) | 1.0 | 0.85 (ours_only), 0.8375 (sdb_trainonly), 0.841667 (sdb_loro_taliouine) | 1.0 |
+
+**Findings:**
+- Within the SM-J600G camera, the EXIF-only baseline reaches AUC 1.0: exposure, ISO and flash alone separate real from fake there, so that camera's images carry a complete capture shortcut.
+- Within the SM-G973F camera, where EXIF is weak (0.68 to 0.75), the colour baseline reaches 0.984375 to 1.0, so colour statistics alone separate the classes there.
+- PROPOSED is 1.0 in every subset, but in each subset one of the two cheap baselines is also at or near 1.0. No subset exists in which both shortcuts fail and the deep model's advantage could be measured.
+- The CIs for PROPOSED are [1.0, 1.0] because every bootstrap resample is perfectly separated; this reflects the small sample, not certainty.
+
+**Discrepancy found (std definition):** `run_cv.py` reports std with ddof=0, while `score_external.py` writes `false_alarm_summary.csv` with the pandas default ddof=1. `build_paper_tables.py` uses ddof=0 throughout. The earlier entries that quote false-alarm std (cv_imagenet_v1 external test, cv_sdb_trainonly_v1) use ddof=1: for cv_imagenet_v1 PROPOSED the ddof=1 values are 0.336 (image) and 0.147 (sample), and the ddof=0 values in `paper/tables/v1/false_alarm.csv` are 0.300488 and 0.131708. Means are unaffected. The paper must use one definition; the README also quotes the ddof=1 values.
+
+**Caveats:** one seed per setup (seed repeats are prepared in `notebooks/colab_seed_repeats_v1.ipynb`); 8 to 32 samples per subset; the matched-subset bootstrap uses 5000 group resamples with seed 42; `cv_imagenet_v1` has no `git_commit.txt`.
