@@ -61,14 +61,18 @@ run `cv_imagenet_v1`:
 
 Results are the mean ± population standard deviation (ddof=0) over 5 folds, for one seed (42):
 
-| Measure | `cv_imagenet_v1` | `cv_sdb_trainonly_v1` |
-| --- | --- | --- |
-| Proposed model, sample AUC | 1.0 ± 0.0 | 1.0 ± 0.0 |
-| Proposed model, sample fake recall | 1.0 ± 0.0 | 0.967 ± 0.067 |
-| Proposed model, sample specificity | 1.0 ± 0.0 | 1.0 ± 0.0 |
-| Colour baseline, sample AUC | 0.909 ± 0.056 | 0.927 ± 0.066 |
-| False-alarm rate on held-out Saffron-DB, samples | 0.089 ± 0.132 | 0.0 ± 0.0 |
-| False-alarm rate on held-out Saffron-DB, images | 0.225 ± 0.300 | 0.0 ± 0.0 |
+| Measure | `cv_imagenet_v1` | `cv_sdb_trainonly_v1` | `cv_sdb_loro_taliouine_v1` |
+| --- | --- | --- | --- |
+| Proposed model, sample AUC | 1.0 ± 0.0 | 1.0 ± 0.0 | 1.0 ± 0.0 |
+| Proposed model, sample fake recall | 1.0 ± 0.0 | 0.967 ± 0.067 | 1.0 ± 0.0 |
+| Proposed model, sample specificity | 1.0 ± 0.0 | 1.0 ± 0.0 | 1.0 ± 0.0 |
+| Colour baseline, sample AUC | 0.909 ± 0.056 | 0.927 ± 0.066 | 0.932 ± 0.067 |
+| False-alarm rate on held-out Saffron-DB, samples | 0.089 ± 0.132 | 0.0 ± 0.0 | 0.0 ± 0.0 |
+| False-alarm rate on held-out Saffron-DB, images | 0.225 ± 0.300 | 0.0 ± 0.0 | 0.0 ± 0.0 |
+
+The held-out Saffron-DB set is 64 images (56 groups) from all three regions for
+the first two runs, and all 104 Taliouine images (93 groups) for
+`cv_sdb_loro_taliouine_v1`.
 
 **These numbers do not show that the model generalizes.** The AUC of 1.0 remains
 confounded with capture conditions. The held-out Saffron-DB images share their
@@ -78,9 +82,19 @@ to recognize the Saffron-DB image style as real. Saffron-DB can also be
 separated from the project's real images by colour alone. Details and the audit
 are in [`docs/experiments.md`](docs/experiments.md).
 
-A stricter leave-one-region-out test is prepared but has **no results yet**. It
-holds out all 104 Taliouine images, whose camera and session never appear in
-training. Manifests can also be built for holding out Meknes or Azilal.
+The stricter leave-one-region-out test, `cv_sdb_loro_taliouine_v1`, holds out
+all 104 Taliouine images, whose camera and session never appear in training;
+Meknes and Azilal images are still added to training. No Taliouine image was
+called fake in any fold, by the proposed model or its cnn, gnn and hafm
+single views, at image or sample level. The model's
+fake scores on these images are saturated near zero, as in the earlier run.
+**This does not show that the model recognizes authentic saffron.** Saffron-DB
+contains no fake images, all its regions share a similar photographic style,
+and the colour baseline alone still separates the project's fake and real
+samples with AUC 0.932. An
+earlier attempt of the same run, interrupted by a Colab disconnect, gave sample
+AUC 0.983 ± 0.033 for the proposed model, so same-seed GPU runs are not exactly
+repeatable. Manifests can also be built for holding out Meknes or Azilal.
 
 ### Reproducing the Saffron-DB experiments
 
