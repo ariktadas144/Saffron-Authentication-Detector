@@ -367,3 +367,16 @@ The kept fraction alone separates our fake from real samples with sample AUC 0.6
 **Verdict:** Not usable, so the background-masked stress test was not run. On our images the mask removes almost nothing (about 95% kept), so there is little background to test; on Saffron-DB images it removes almost everything. A colour mask therefore changes the two sources in completely different ways, and the mask fraction itself carries some label information. The previews have not been inspected by a person yet; they would show whether the 95% reflects close-up framing or a reddish background. The difference in framing between the two sources is itself a domain cue that the earlier Saffron-DB results cannot rule out.
 
 **Also measured (stress test cost):** `scripts/stress_test.py` on one fold of `cv_imagenet_v1` with clean images only took 439 seconds on this laptop's CPU (timing run on a copy of the fold folder, output not used as a result). The full test (5 folds x 8 perturbations) would take about 4.5 hours locally, so it was not run here. The capture-invariant notebook now runs it on Colab for `cv_capinv_v1` (cell 9b).
+
+## 2026-11-21: figures_v1 (paper figures from the three finished runs; no training)
+
+**Command:** `python scripts/make_figures.py --setup ours_only=runs/cv_imagenet_v1 --setup sdb_trainonly=runs/cv_sdb_trainonly_v1 --setup sdb_loro_taliouine=runs/cv_sdb_loro_taliouine_v1 --main ours_only --out-dir paper/figures/v1`, run on top of commit 89c8b37 with the script committed together with this entry. Each figure is in `paper/figures/v1/` as PNG (300 dpi) and PDF, with the plotted numbers in a CSV of the same name.
+
+**Figures:** pooled sample-level ROC per setup; ROC within each camera; out-of-fold sample scores by class; sample-level confusion matrices; AUC per test fold for five methods; image-level calibration; capture-matched subset AUC with 95% CIs (from `paper/tables/v1/matched_subset.csv`); Pearson correlation heatmap of 20 capture and colour features with the label (image values averaged per sample, 59 samples); PCA of the frozen ImageNet embeddings (`runs/frozen_embed_v2`); fine-tuning loss per fold; external false-alarm rate per fold model.
+
+**What the figures add beyond the tables:**
+- Correlation with the label (`feature_correlation_heatmap.csv`): ISO -0.62, exposure time -0.65, flash fired +0.55, h_mean -0.34. Capture settings correlate more strongly with the label than any single colour statistic.
+- PCA of the frozen, untrained-on-saffron embeddings (`pca_frozen_embeddings.csv`): real and fake images form separate clusters, and the real SM-G973F images split into two clusters. Class and capture structure is already present before any fine-tuning.
+- Training curves (`training_curves.csv`): early stopping ended the folds at different epochs; test fold 1 has a validation loss far above the others yet a test AUC of 1.0.
+
+**Caveats:** one seed; calibration, score and confusion figures use `cv_imagenet_v1` only; the PCA uses frozen ImageNet features, not the fine-tuned model.
