@@ -380,3 +380,46 @@ The kept fraction alone separates our fake from real samples with sample AUC 0.6
 - Training curves (`training_curves.csv`): early stopping ended the folds at different epochs; test fold 1 has a validation loss far above the others yet a test AUC of 1.0.
 
 **Caveats:** one seed; calibration, score and confusion figures use `cv_imagenet_v1` only; the PCA uses frozen ImageNet features, not the fine-tuned model.
+
+## 2026-11-22: stress_cv_imagenet_v1 (saved cv_imagenet_v1 models re-scored on degraded test images; no training)
+
+**Command:** `bash scripts/run_stress_by_fold.sh runs/cv_imagenet_v1 runs/stress_cv_imagenet_v1`, which runs `python scripts/stress_test.py --manifest data/manifest.csv --run runs/cv_imagenet_v1 --folds k --out runs/stress_cv_imagenet_v1_fold<k>` for k = 0 to 4, on this laptop's CPU (about 6 hours in total), code at commit 9a44e77 plus the `--out` option and the wrapper script committed with this entry. Per-fold results: `runs/stress_cv_imagenet_v1_fold<k>/stress_results.csv`. Mean and population std (ddof=0) over the five folds: `runs/stress_cv_imagenet_v1_summary/stress_summary.csv`, made with a short pandas groupby over the five files.
+
+**Perturbations (test images only, `PERTURB` in `scripts/stress_test.py`):** Gaussian blur; JPEG quality 20; Gaussian noise std 12; 4x downsample and upsample (lowres); greyscale; hue shift +0.08; brightness x0.6 (dark). The models, thresholds and calibration are those of `cv_imagenet_v1`; nothing was refitted.
+
+**Check:** clean sample AUC is 1.0 +/- 0.0 for the proposed method, the same as `runs/cv_imagenet_v1/summary_sample.csv`, so the re-scoring reproduces the run.
+
+**Results (sample level, AUC, mean +/- std over 5 folds; test folds hold 11 to 13 samples):**
+
+| Perturbation | Proposed | Single view, CNN | Single view, HAFM |
+|---|---|---|---|
+| clean | 1.0 +/- 0.0 | 1.0 +/- 0.0 | 1.0 +/- 0.0 |
+| blur | 0.994 +/- 0.011 | 1.0 +/- 0.0 | 0.994 +/- 0.011 |
+| jpeg | 0.983 +/- 0.033 | 1.0 +/- 0.0 | 1.0 +/- 0.0 |
+| noise | 1.0 +/- 0.0 | 1.0 +/- 0.0 | 1.0 +/- 0.0 |
+| lowres | 1.0 +/- 0.0 | 1.0 +/- 0.0 | 1.0 +/- 0.0 |
+| gray | 0.849 +/- 0.138 | 0.955 +/- 0.046 | 0.940 +/- 0.080 |
+| hue | 0.744 +/- 0.159 | 0.887 +/- 0.105 | 0.892 +/- 0.092 |
+| dark | 1.0 +/- 0.0 | 1.0 +/- 0.0 | 1.0 +/- 0.0 |
+
+Colour-statistics baseline on clean images (from `runs/cv_imagenet_v1/summary_sample.csv`): AUC 0.909 +/- 0.056. The baseline was not stress-tested, because the script only re-scores the saved networks. Accuracy at the fixed threshold falls more than AUC (proposed: 0.732 +/- 0.171 grey, 0.630 +/- 0.160 hue; see the summary CSV).
+
+**Reading:** blur, compression, noise, low resolution and darkening barely change the ranking, so the models do not depend on fine texture or overall brightness at test time. Removing colour or shifting hue lowers AUC and makes it vary much more between folds, and the proposed fusion loses more than the single-view models. This is consistent with colour being a main cue, which matches the colour-statistics shortcut (AUC 0.94 in the data audit). It does not show whether the colour cue is the saffron itself or the capture conditions. Darkening by 0.6 leaves AUC at 1.0, so a global brightness change alone does not remove the exposure shortcut.
+
+**Caveats:** one seed; 11 to 13 test samples per fold, so a single sample moves fold AUC noticeably; one strength per perturbation.
+
+## 2026-11-22: cv_sdb_loro_taliouine_v1_s7 (seed repeat 1 of 2 for the Taliouine leave-out setup)
+
+**Run:** `notebooks/colab_seed_repeats_v1.ipynb` with `SETUP='sdb_loro_taliouine'`, `SEED=7`, on a Colab T4 at code commit 9a44e77 (`git_commit.txt` in the run folder). `cv_run.json` differs from `runs/cv_sdb_loro_taliouine_v1` (seed 42, commit f3d6f2f) only in `seed`; the code between the two commits differs only by two background-mask helpers that training does not call. Results unpacked into `runs/cv_sdb_loro_taliouine_v1_s7`.
+
+**Results (sample level, mean +/- std over 5 folds, `summary_sample.csv`; false alarms from `external_sdb_holdout/false_alarm_summary.csv`):**
+
+| Method | Seed 42 AUC | Seed 7 AUC |
+|---|---|---|
+| Proposed | 1.0 +/- 0.0 | 1.0 +/- 0.0 |
+| Single view, CNN | 1.0 +/- 0.0 | 1.0 +/- 0.0 |
+| Colour-statistics baseline | 0.932 +/- 0.067 | 0.916 +/- 0.057 |
+| Exposure/ISO/flash shortcut | 0.937 +/- 0.037 | 0.913 +/- 0.053 |
+| Proposed, Taliouine hold-out false-alarm rate (sample) | 0.0 +/- 0.0 | 0.0 +/- 0.0 |
+
+**Reading:** the seed changes nothing for the networks: every fold of both seeds separates the classes perfectly and none of the held-out Taliouine samples is called fake. The baselines move by about 0.02 AUC because their random forests also use the seed. The mean +/- std over seeds waits for seed 123. Per hard rule 5, a perfect AUC is not taken as evidence of authenticity detection: the capture shortcut audits and the stress test (`stress_cv_imagenet_v1`) apply here too.
