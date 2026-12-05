@@ -1,0 +1,25 @@
+{
+ "img_size": 256,
+ "batch": 16,
+ "epochs_warm": 3,
+ "epochs_ft": 25,
+ "lr_warm": 0.001,
+ "lr_ft": 0.0001,
+ "dropout": 0.3,
+ "l2": 0.0001,
+ "gnn_dim": 128,
+ "gnn_heads": 4,
+ "gnn_layers": 2,
+ "fusion_dim": 128,
+ "mc_samples": 16,
+ "imagenet": true,
+ "seed": 7,
+ "capture_invariant": false,
+ "loss_weights": {
+  "cnn": 0.5,
+  "gnn": 0.5,
+  "hafm": 1.0
+ },
+ "fold": 3,
+ "n_folds": 5
+}

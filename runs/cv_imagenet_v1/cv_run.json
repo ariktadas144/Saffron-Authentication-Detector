@@ -1,0 +1,15 @@
+{
+  "manifest": "data/manifest.csv",
+  "fold_count": 5,
+  "img_size": 256,
+  "batch": 16,
+  "epochs_warm": 3,
+  "epochs_ft": 25,
+  "mc_samples": 16,
+  "seed": 42,
+  "imagenet": true,
+  "capture_invariant": false,
+  "restricted_decoder": false,
+  "pop": 20,
+  "iters": 25
+}

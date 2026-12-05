@@ -1,0 +1,21 @@
+probe,fold,test_real,test_fake,train_real,train_fake,auc
+embedding,0,5,2,11,5,1.0
+embedding,1,1,1,14,4,1.0
+embedding,2,2,3,12,4,1.0
+embedding,3,3,1,8,6,1.0
+embedding,4,6,1,6,5,1.0
+EXIF full,0,5,2,11,5,0.6
+EXIF full,1,1,1,14,4,1.0
+EXIF full,2,2,3,12,4,1.0
+EXIF full,3,3,1,8,6,1.0
+EXIF full,4,6,1,6,5,1.0
+EXIF w/o hour,0,5,2,11,5,0.6
+EXIF w/o hour,1,1,1,14,4,1.0
+EXIF w/o hour,2,2,3,12,4,1.0
+EXIF w/o hour,3,3,1,8,6,1.0
+EXIF w/o hour,4,6,1,6,5,1.0
+colour,0,5,2,11,5,1.0
+colour,1,1,1,14,4,1.0
+colour,2,2,3,12,4,1.0
+colour,3,3,1,8,6,1.0
+colour,4,6,1,6,5,1.0

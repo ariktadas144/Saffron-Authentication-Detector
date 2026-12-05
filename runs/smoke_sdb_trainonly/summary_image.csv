@@ -1,0 +1,18 @@
+,acc,bal_acc,f1_fake,recall_fake,specificity,auc,ece
+"single view, cnn",0.559 ± 0.0,0.618 ± 0.0,0.658 ± 0.0,1.0 ± 0.0,0.235 ± 0.0,0.844 ± 0.0,0.381 ± 0.0
+"single view, cnn (validation-tuned threshold)",0.661 ± 0.0,0.685 ± 0.0,0.677 ± 0.0,0.84 ± 0.0,0.529 ± 0.0,0.844 ± 0.0,0.381 ± 0.0
+"single view, gnn",0.627 ± 0.0,0.676 ± 0.0,0.694 ± 0.0,1.0 ± 0.0,0.353 ± 0.0,0.733 ± 0.0,0.298 ± 0.0
+"single view, gnn (validation-tuned threshold)",0.661 ± 0.0,0.706 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.412 ± 0.0,0.733 ± 0.0,0.298 ± 0.0
+"single view, hafm",0.661 ± 0.0,0.706 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.412 ± 0.0,0.818 ± 0.0,0.209 ± 0.0
+"single view, hafm (validation-tuned threshold)",0.695 ± 0.0,0.735 ± 0.0,0.735 ± 0.0,1.0 ± 0.0,0.471 ± 0.0,0.818 ± 0.0,0.209 ± 0.0
+"late fusion (prob avg), identity view",0.661 ± 0.0,0.706 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.412 ± 0.0,0.838 ± 0.0,0.299 ± 0.0
+"TTA mean-logit, hafm",0.661 ± 0.0,0.706 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.412 ± 0.0,0.808 ± 0.0,0.21 ± 0.0
+"TTA mean-logit, hafm (validation-tuned threshold)",0.661 ± 0.0,0.706 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.412 ± 0.0,0.808 ± 0.0,0.21 ± 0.0
+"TTA top-k confidence (old), hafm",0.661 ± 0.0,0.706 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.412 ± 0.0,0.821 ± 0.0,0.217 ± 0.0
+"log-prob fusion, equal weights, no beam",0.661 ± 0.0,0.706 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.412 ± 0.0,0.868 ± 0.0,0.308 ± 0.0
+weighted beam + log-prob fusion (untuned),0.661 ± 0.0,0.706 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.412 ± 0.0,0.86 ± 0.0,0.301 ± 0.0
+weighted beam + log-prob fusion + random search,0.78 ± 0.0,0.793 ± 0.0,0.772 ± 0.0,0.88 ± 0.0,0.706 ± 0.0,0.876 ± 0.0,0.221 ± 0.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,0.661 ± 0.0,0.706 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.412 ± 0.0,0.8 ± 0.0,0.154 ± 0.0
+colour-statistics random forest (baseline),0.864 ± 0.0,0.866 ± 0.0,0.846 ± 0.0,0.88 ± 0.0,0.853 ± 0.0,0.978 ± 0.0,0.104 ± 0.0
+exposure iso flash random forest (shortcut),0.831 ± 0.0,0.853 ± 0.0,0.833 ± 0.0,1.0 ± 0.0,0.706 ± 0.0,0.941 ± 0.0,0.203 ± 0.0
+size file bpp random forest (shortcut),0.678 ± 0.0,0.684 ± 0.0,0.655 ± 0.0,0.72 ± 0.0,0.647 ± 0.0,0.781 ± 0.0,0.268 ± 0.0

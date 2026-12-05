@@ -1,0 +1,8 @@
+session,real_groups,fake_groups,images,cameras,folds,single_class
+2021-03-10 h22,1,0,5,unknown,1,True
+2021-03-11 h10,1,0,5,unknown,3,True
+2021-04-05 h15,5,3,56,samsung SM-G973F,"0,1,2,3,4",False
+2021-04-06 h10,12,5,85,samsung SM-G973F,"0,2,3,4",False
+2021-04-14 h12,12,0,60,samsung SM-J600G,"0,1,2,3",True
+2021-04-14 h13,0,9,45,samsung SM-J600G,"1,2,3,4",True
+2021-04-14 h14,0,11,55,samsung SM-J600G,"0,1,2,3,4",True

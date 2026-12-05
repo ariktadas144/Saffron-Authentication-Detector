@@ -1,0 +1,9 @@
+method,level,mean,std,min,max
+"single view, cnn",image,0.234375,0.32923917977664807,0.0,0.71875
+"single view, cnn",sample,0.4821428571428571,0.5015918537567192,0.0,1.0
+"single view, gnn",image,0.165625,0.2268586426610192,0.0,0.421875
+"single view, gnn",sample,0.36071428571428565,0.4489926366379543,0.0,1.0
+"single view, hafm",image,0.184375,0.3302387275706773,0.0,0.765625
+"single view, hafm",sample,0.3,0.426221234591059,0.0,1.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,0.225,0.3359556681133688,0.0,0.765625
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,0.08928571428571429,0.14725377234348788,0.0,0.3392857142857143
