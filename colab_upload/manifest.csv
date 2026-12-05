@@ -1,0 +1,312 @@
+path,label,cls,type,sample,shot,orig_split,group,fold,orig_path
+data\images\fake\G001__10_4.jpg,1,fake,-,fake---10,4,test,G001,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\10_4.jpg
+data\images\fake\G001__10_5.jpg,1,fake,-,fake---10,5,test,G001,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\10_5.jpg
+data\images\fake\G002__11_4.jpg,1,fake,-,fake---11,4,test,G002,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\11_4.jpg
+data\images\fake\G002__11_5.jpg,1,fake,-,fake---11,5,test,G002,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\11_5.jpg
+data\images\fake\G003__12_4.jpg,1,fake,-,fake---12,4,test,G003,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\12_4.jpg
+data\images\fake\G003__12_5.jpg,1,fake,-,fake---12,5,test,G003,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\12_5.jpg
+data\images\fake\G004__13_4.jpg,1,fake,-,fake---13,4,test,G004,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\13_4.jpg
+data\images\fake\G004__13_5.jpg,1,fake,-,fake---13,5,test,G004,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\13_5.jpg
+data\images\fake\G005__14_4.jpg,1,fake,-,fake---14,4,test,G005,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\14_4.jpg
+data\images\fake\G005__14_5.jpg,1,fake,-,fake---14,5,test,G005,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\14_5.jpg
+data\images\fake\G006__15_4.jpg,1,fake,-,fake---15,4,test,G006,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\15_4.jpg
+data\images\fake\G006__15_5.jpg,1,fake,-,fake---15,5,test,G006,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\15_5.jpg
+data\images\fake\G016__17 C_4.jpg,1,fake,C,fake-C-17,4,test,G016,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\17 C_4.jpg
+data\images\fake\G016__17 C_5.jpg,1,fake,C,fake-C-17,5,test,G016,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\17 C_5.jpg
+data\images\fake\G017__18 C_4.jpg,1,fake,C,fake-C-18,4,test,G017,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\18 C_4.jpg
+data\images\fake\G017__18 C_5.jpg,1,fake,C,fake-C-18,5,test,G017,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\18 C_5.jpg
+data\images\fake\G018__19 C_4.jpg,1,fake,C,fake-C-19,4,test,G018,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\19 C_4.jpg
+data\images\fake\G018__19 C_5.jpg,1,fake,C,fake-C-19,5,test,G018,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\19 C_5.jpg
+data\images\fake\G000__1_4.jpg,1,fake,-,fake---1,4,test,G000,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\1_4.jpg
+data\images\fake\G000__1_5.jpg,1,fake,-,fake---1,5,test,G000,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\1_5.jpg
+data\images\fake\G026__21 S_4.jpg,1,fake,S,fake-S-21,4,test,G026,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\21 S_4.jpg
+data\images\fake\G026__21 S_5.jpg,1,fake,S,fake-S-21,5,test,G026,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\21 S_5.jpg
+data\images\fake\G027__22 S_4.jpg,1,fake,S,fake-S-22,4,test,G027,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\22 S_4.jpg
+data\images\fake\G027__22 S_5.jpg,1,fake,S,fake-S-22,5,test,G027,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\22 S_5.jpg
+data\images\fake\G019__23 M_4.jpg,1,fake,M,fake-M-23,4,test,G019,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\23 M_4.jpg
+data\images\fake\G019__23 M_5.jpg,1,fake,M,fake-M-23,5,test,G019,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\23 M_5.jpg
+data\images\fake\G020__24 M_4.jpg,1,fake,M,fake-M-24,4,test,G020,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\24 M_4.jpg
+data\images\fake\G020__24 M_5.jpg,1,fake,M,fake-M-24,5,test,G020,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\24 M_5.jpg
+data\images\fake\G021__25 M_4.jpg,1,fake,M,fake-M-25,4,test,G021,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\25 M_4.jpg
+data\images\fake\G021__25 M_5.jpg,1,fake,M,fake-M-25,5,test,G021,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\25 M_5.jpg
+data\images\fake\G022__26 M_4.jpg,1,fake,M,fake-M-26,4,test,G022,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\26 M_4.jpg
+data\images\fake\G022__26 M_5.jpg,1,fake,M,fake-M-26,5,test,G022,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\26 M_5.jpg
+data\images\fake\G024__28 M_4.jpg,1,fake,M,fake-M-28,4,test,G024,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\28 M_4.jpg
+data\images\fake\G024__28 M_5.jpg,1,fake,M,fake-M-28,5,test,G024,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\28 M_5.jpg
+data\images\fake\G008__2_4.jpg,1,fake,-,fake---2,4,test,G008,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\2_4.jpg
+data\images\fake\G008__2_5.jpg,1,fake,-,fake---2,5,test,G008,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\2_5.jpg
+data\images\fake\G009__3_4.jpg,1,fake,-,fake---3,4,test,G009,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\3_4.jpg
+data\images\fake\G009__3_5.jpg,1,fake,-,fake---3,5,test,G009,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\3_5.jpg
+data\images\fake\G010__4_4.jpg,1,fake,-,fake---4,4,test,G010,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\4_4.jpg
+data\images\fake\G010__4_5.jpg,1,fake,-,fake---4,5,test,G010,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\4_5.jpg
+data\images\fake\G011__5_4.jpg,1,fake,-,fake---5,4,test,G011,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\5_4.jpg
+data\images\fake\G011__5_5.jpg,1,fake,-,fake---5,5,test,G011,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\5_5.jpg
+data\images\fake\G012__6_4.jpg,1,fake,-,fake---6,4,test,G012,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\6_4.jpg
+data\images\fake\G012__6_5.jpg,1,fake,-,fake---6,5,test,G012,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\6_5.jpg
+data\images\fake\G013__7_4.jpg,1,fake,-,fake---7,4,test,G013,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\7_4.jpg
+data\images\fake\G013__7_5.jpg,1,fake,-,fake---7,5,test,G013,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\7_5.jpg
+data\images\fake\G014__8_4.jpg,1,fake,-,fake---8,4,test,G014,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\8_4.jpg
+data\images\fake\G014__8_5.jpg,1,fake,-,fake---8,5,test,G014,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\8_5.jpg
+data\images\fake\G015__9_4.jpg,1,fake,-,fake---9,4,test,G015,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\9_4.jpg
+data\images\fake\G015__9_5.jpg,1,fake,-,fake---9,5,test,G015,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Fake\9_5.jpg
+data\images\real\G028__10_4.jpg,0,real,-,real---10,4,test,G028,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\10_4.jpg
+data\images\real\G028__10_5.jpg,0,real,-,real---10,5,test,G028,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\10_5.jpg
+data\images\real\G030__12_4.jpg,0,real,-,real---12,4,test,G030,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\12_4.jpg
+data\images\real\G030__12_5.jpg,0,real,-,real---12,5,test,G030,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\12_5.jpg
+data\images\real\G031__13_4.jpg,0,real,-,real---13,4,test,G031,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\13_4.jpg
+data\images\real\G031__13_5.jpg,0,real,-,real---13,5,test,G031,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\13_5.jpg
+data\images\real\G032__14_4.jpg,0,real,-,real---14,4,test,G032,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\14_4.jpg
+data\images\real\G032__14_5.jpg,0,real,-,real---14,5,test,G032,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\14_5.jpg
+data\images\real\G033__15_4.jpg,0,real,-,real---15,4,test,G033,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\15_4.jpg
+data\images\real\G033__15_5.jpg,0,real,-,real---15,5,test,G033,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\15_5.jpg
+data\images\real\G034__16_4.jpg,0,real,-,real---16,4,test,G034,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\16_4.jpg
+data\images\real\G034__16_5.jpg,0,real,-,real---16,5,test,G034,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\16_5.jpg
+data\images\real\G035__17_4.jpg,0,real,-,real---17,4,test,G035,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\17_4.jpg
+data\images\real\G035__17_5.jpg,0,real,-,real---17,5,test,G035,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\17_5.jpg
+data\images\real\G036__18_4.jpg,0,real,-,real---18,4,test,G036,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\18_4.jpg
+data\images\real\G036__18_5.jpg,0,real,-,real---18,5,test,G036,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\18_5.jpg
+data\images\real\G037__19_4.jpg,0,real,-,real---19,4,test,G037,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\19_4.jpg
+data\images\real\G037__19_5.jpg,0,real,-,real---19,5,test,G037,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\19_5.jpg
+data\images\real\G048__1_4.jpg,0,real,-,real---1,4,test,G048,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\1_4.jpg
+data\images\real\G048__1_5.jpg,0,real,-,real---1,5,test,G048,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\1_5.jpg
+data\images\real\G038__20_4.jpg,0,real,-,real---20,4,test,G038,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\20_4.jpg
+data\images\real\G038__20_5.jpg,0,real,-,real---20,5,test,G038,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\20_5.jpg
+data\images\real\G039__21_4.jpg,0,real,-,real---21,4,test,G039,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\21_4.jpg
+data\images\real\G039__21_5.jpg,0,real,-,real---21,5,test,G039,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\21_5.jpg
+data\images\real\G040__22_4.jpg,0,real,-,real---22,4,test,G040,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\22_4.jpg
+data\images\real\G040__22_5.jpg,0,real,-,real---22,5,test,G040,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\22_5.jpg
+data\images\real\G041__23_4.jpg,0,real,-,real---23,4,test,G041,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\23_4.jpg
+data\images\real\G041__23_5.jpg,0,real,-,real---23,5,test,G041,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\23_5.jpg
+data\images\real\G042__24_4.jpg,0,real,-,real---24,4,test,G042,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\24_4.jpg
+data\images\real\G042__24_5.jpg,0,real,-,real---24,5,test,G042,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\24_5.jpg
+data\images\real\G044__26_4.jpg,0,real,-,real---26,4,test,G044,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\26_4.jpg
+data\images\real\G044__26_5.jpg,0,real,-,real---26,5,test,G044,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\26_5.jpg
+data\images\real\G045__27_4.jpg,0,real,-,real---27,4,test,G045,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\27_4.jpg
+data\images\real\G045__27_5.jpg,0,real,-,real---27,5,test,G045,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\27_5.jpg
+data\images\real\G046__28_4.jpg,0,real,-,real---28,4,test,G046,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\28_4.jpg
+data\images\real\G046__28_5.jpg,0,real,-,real---28,5,test,G046,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\28_5.jpg
+data\images\real\G047__29_4.jpg,0,real,-,real---29,4,test,G047,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\29_4.jpg
+data\images\real\G047__29_5.jpg,0,real,-,real---29,5,test,G047,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\29_5.jpg
+data\images\real\G040__2_4.jpg,0,real,-,real---2,4,test,G040,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\2_4.jpg
+data\images\real\G040__2_5.jpg,0,real,-,real---2,5,test,G040,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\2_5.jpg
+data\images\real\G049__30_4.jpg,0,real,-,real---30,4,test,G049,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\30_4.jpg
+data\images\real\G049__30_5.jpg,0,real,-,real---30,5,test,G049,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\30_5.jpg
+data\images\real\G050__31_4.jpg,0,real,-,real---31,4,test,G050,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\31_4.jpg
+data\images\real\G050__31_5.jpg,0,real,-,real---31,5,test,G050,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\31_5.jpg
+data\images\real\G052__33_4.jpg,0,real,-,real---33,4,test,G052,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\33_4.jpg
+data\images\real\G052__33_5.jpg,0,real,-,real---33,5,test,G052,2,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\33_5.jpg
+data\images\real\G053__34_4.jpg,0,real,-,real---34,4,test,G053,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\34_4.jpg
+data\images\real\G053__34_5.jpg,0,real,-,real---34,5,test,G053,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\34_5.jpg
+data\images\real\G054__35_4.jpg,0,real,-,real---35,4,test,G054,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\35_4.jpg
+data\images\real\G054__35_5.jpg,0,real,-,real---35,5,test,G054,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\35_5.jpg
+data\images\real\G048__3_4.jpg,0,real,-,real---3,4,test,G048,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\3_4.jpg
+data\images\real\G048__3_5.jpg,0,real,-,real---3,5,test,G048,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\3_5.jpg
+data\images\real\G038__4_4.jpg,0,real,-,real---4,4,test,G038,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\4_4.jpg
+data\images\real\G038__4_5.jpg,0,real,-,real---4,5,test,G038,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\4_5.jpg
+data\images\real\G041__5_4.jpg,0,real,-,real---5,4,test,G041,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\5_4.jpg
+data\images\real\G041__5_5.jpg,0,real,-,real---5,5,test,G041,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\5_5.jpg
+data\images\real\G055__6_4.jpg,0,real,-,real---6,4,test,G055,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\6_4.jpg
+data\images\real\G055__6_5.jpg,0,real,-,real---6,5,test,G055,0,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\6_5.jpg
+data\images\real\G056__7_4.jpg,0,real,-,real---7,4,test,G056,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\7_4.jpg
+data\images\real\G056__7_5.jpg,0,real,-,real---7,5,test,G056,1,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\7_5.jpg
+data\images\real\G057__8_4.jpg,0,real,-,real---8,4,test,G057,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\8_4.jpg
+data\images\real\G057__8_5.jpg,0,real,-,real---8,5,test,G057,4,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\8_5.jpg
+data\images\real\G058__9_4.jpg,0,real,-,real---9,4,test,G058,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\9_4.jpg
+data\images\real\G058__9_5.jpg,0,real,-,real---9,5,test,G058,3,data\extracted\Test_dataset-20260914T162717Z-1-001 (1)\Test_dataset\Testing\Real\9_5.jpg
+data\images\fake\G001__10_1.jpg,1,fake,-,fake---10,1,train,G001,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\10_1.jpg
+data\images\fake\G001__10_2.jpg,1,fake,-,fake---10,2,train,G001,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\10_2.jpg
+data\images\fake\G001__10_3.jpg,1,fake,-,fake---10,3,train,G001,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\10_3.jpg
+data\images\fake\G002__11_1.jpg,1,fake,-,fake---11,1,train,G002,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\11_1.jpg
+data\images\fake\G002__11_2.jpg,1,fake,-,fake---11,2,train,G002,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\11_2.jpg
+data\images\fake\G002__11_3.jpg,1,fake,-,fake---11,3,train,G002,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\11_3.jpg
+data\images\fake\G003__12_1.jpg,1,fake,-,fake---12,1,train,G003,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\12_1.jpg
+data\images\fake\G003__12_2.jpg,1,fake,-,fake---12,2,train,G003,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\12_2.jpg
+data\images\fake\G003__12_3.jpg,1,fake,-,fake---12,3,train,G003,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\12_3.jpg
+data\images\fake\G004__13_1.jpg,1,fake,-,fake---13,1,train,G004,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\13_1.jpg
+data\images\fake\G004__13_2.jpg,1,fake,-,fake---13,2,train,G004,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\13_2.jpg
+data\images\fake\G004__13_3.jpg,1,fake,-,fake---13,3,train,G004,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\13_3.jpg
+data\images\fake\G005__14_1.jpg,1,fake,-,fake---14,1,train,G005,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\14_1.jpg
+data\images\fake\G005__14_2.jpg,1,fake,-,fake---14,2,train,G005,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\14_2.jpg
+data\images\fake\G005__14_3.jpg,1,fake,-,fake---14,3,train,G005,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\14_3.jpg
+data\images\fake\G006__15_1.jpg,1,fake,-,fake---15,1,train,G006,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\15_1.jpg
+data\images\fake\G006__15_2.jpg,1,fake,-,fake---15,2,train,G006,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\15_2.jpg
+data\images\fake\G006__15_3.jpg,1,fake,-,fake---15,3,train,G006,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\15_3.jpg
+data\images\fake\G007__16_1.jpg,1,fake,-,fake---16,1,train,G007,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\16_1.jpg
+data\images\fake\G007__16_2.jpg,1,fake,-,fake---16,2,train,G007,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\16_2.jpg
+data\images\fake\G007__16_3.jpg,1,fake,-,fake---16,3,train,G007,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\16_3.jpg
+data\images\fake\G007__16_4.jpg,1,fake,-,fake---16,4,train,G007,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\16_4.jpg
+data\images\fake\G007__16_5.jpg,1,fake,-,fake---16,5,train,G007,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\16_5.jpg
+data\images\fake\G016__17 C_1.jpg,1,fake,C,fake-C-17,1,train,G016,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\17 C_1.jpg
+data\images\fake\G016__17 C_2.jpg,1,fake,C,fake-C-17,2,train,G016,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\17 C_2.jpg
+data\images\fake\G016__17 C_3.jpg,1,fake,C,fake-C-17,3,train,G016,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\17 C_3.jpg
+data\images\fake\G017__18 C_1.jpg,1,fake,C,fake-C-18,1,train,G017,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\18 C_1.jpg
+data\images\fake\G017__18 C_2.jpg,1,fake,C,fake-C-18,2,train,G017,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\18 C_2.jpg
+data\images\fake\G017__18 C_3.jpg,1,fake,C,fake-C-18,3,train,G017,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\18 C_3.jpg
+data\images\fake\G018__19 C_1.jpg,1,fake,C,fake-C-19,1,train,G018,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\19 C_1.jpg
+data\images\fake\G018__19 C_2.jpg,1,fake,C,fake-C-19,2,train,G018,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\19 C_2.jpg
+data\images\fake\G018__19 C_3.jpg,1,fake,C,fake-C-19,3,train,G018,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\19 C_3.jpg
+data\images\fake\G000__1_1.jpg,1,fake,-,fake---1,1,train,G000,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\1_1.jpg
+data\images\fake\G000__1_2.jpg,1,fake,-,fake---1,2,train,G000,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\1_2.jpg
+data\images\fake\G000__1_3.jpg,1,fake,-,fake---1,3,train,G000,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\1_3.jpg
+data\images\fake\G025__20 S_1.jpg,1,fake,S,fake-S-20,1,train,G025,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\20 S_1.jpg
+data\images\fake\G025__20 S_2.jpg,1,fake,S,fake-S-20,2,train,G025,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\20 S_2.jpg
+data\images\fake\G025__20 S_3.jpg,1,fake,S,fake-S-20,3,train,G025,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\20 S_3.jpg
+data\images\fake\G025__20 S_4.jpg,1,fake,S,fake-S-20,4,train,G025,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\20 S_4.jpg
+data\images\fake\G025__20 S_5.jpg,1,fake,S,fake-S-20,5,train,G025,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\20 S_5.jpg
+data\images\fake\G026__21 S_1.jpg,1,fake,S,fake-S-21,1,train,G026,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\21 S_1.jpg
+data\images\fake\G026__21 S_2.jpg,1,fake,S,fake-S-21,2,train,G026,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\21 S_2.jpg
+data\images\fake\G026__21 S_3.jpg,1,fake,S,fake-S-21,3,train,G026,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\21 S_3.jpg
+data\images\fake\G027__22 S_1.jpg,1,fake,S,fake-S-22,1,train,G027,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\22 S_1.jpg
+data\images\fake\G027__22 S_2.jpg,1,fake,S,fake-S-22,2,train,G027,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\22 S_2.jpg
+data\images\fake\G027__22 S_3.jpg,1,fake,S,fake-S-22,3,train,G027,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\22 S_3.jpg
+data\images\fake\G019__23 M_1.jpg,1,fake,M,fake-M-23,1,train,G019,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\23 M_1.jpg
+data\images\fake\G019__23 M_2.jpg,1,fake,M,fake-M-23,2,train,G019,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\23 M_2.jpg
+data\images\fake\G019__23 M_3.jpg,1,fake,M,fake-M-23,3,train,G019,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\23 M_3.jpg
+data\images\fake\G020__24 M_1.jpg,1,fake,M,fake-M-24,1,train,G020,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\24 M_1.jpg
+data\images\fake\G020__24 M_2.jpg,1,fake,M,fake-M-24,2,train,G020,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\24 M_2.jpg
+data\images\fake\G020__24 M_3.jpg,1,fake,M,fake-M-24,3,train,G020,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\24 M_3.jpg
+data\images\fake\G021__25 M_1.jpg,1,fake,M,fake-M-25,1,train,G021,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\25 M_1.jpg
+data\images\fake\G021__25 M_2.jpg,1,fake,M,fake-M-25,2,train,G021,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\25 M_2.jpg
+data\images\fake\G021__25 M_3.jpg,1,fake,M,fake-M-25,3,train,G021,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\25 M_3.jpg
+data\images\fake\G022__26 M_1.jpg,1,fake,M,fake-M-26,1,train,G022,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\26 M_1.jpg
+data\images\fake\G022__26 M_2.jpg,1,fake,M,fake-M-26,2,train,G022,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\26 M_2.jpg
+data\images\fake\G022__26 M_3.jpg,1,fake,M,fake-M-26,3,train,G022,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\26 M_3.jpg
+data\images\fake\G023__27 M_1.jpg,1,fake,M,fake-M-27,1,train,G023,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\27 M_1.jpg
+data\images\fake\G023__27 M_2.jpg,1,fake,M,fake-M-27,2,train,G023,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\27 M_2.jpg
+data\images\fake\G023__27 M_3.jpg,1,fake,M,fake-M-27,3,train,G023,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\27 M_3.jpg
+data\images\fake\G023__27 M_4.jpg,1,fake,M,fake-M-27,4,train,G023,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\27 M_4.jpg
+data\images\fake\G023__27 M_5.jpg,1,fake,M,fake-M-27,5,train,G023,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\27 M_5.jpg
+data\images\fake\G024__28 M_1.jpg,1,fake,M,fake-M-28,1,train,G024,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\28 M_1.jpg
+data\images\fake\G024__28 M_2.jpg,1,fake,M,fake-M-28,2,train,G024,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\28 M_2.jpg
+data\images\fake\G024__28 M_3.jpg,1,fake,M,fake-M-28,3,train,G024,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\28 M_3.jpg
+data\images\fake\G008__2_1.jpg,1,fake,-,fake---2,1,train,G008,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\2_1.jpg
+data\images\fake\G008__2_2.jpg,1,fake,-,fake---2,2,train,G008,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\2_2.jpg
+data\images\fake\G008__2_3.jpg,1,fake,-,fake---2,3,train,G008,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\2_3.jpg
+data\images\fake\G009__3_1.jpg,1,fake,-,fake---3,1,train,G009,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\3_1.jpg
+data\images\fake\G009__3_2.jpg,1,fake,-,fake---3,2,train,G009,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\3_2.jpg
+data\images\fake\G009__3_3.jpg,1,fake,-,fake---3,3,train,G009,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\3_3.jpg
+data\images\fake\G010__4_1.jpg,1,fake,-,fake---4,1,train,G010,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\4_1.jpg
+data\images\fake\G010__4_2.jpg,1,fake,-,fake---4,2,train,G010,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\4_2.jpg
+data\images\fake\G010__4_3.jpg,1,fake,-,fake---4,3,train,G010,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\4_3.jpg
+data\images\fake\G011__5_1.jpg,1,fake,-,fake---5,1,train,G011,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\5_1.jpg
+data\images\fake\G011__5_2.jpg,1,fake,-,fake---5,2,train,G011,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\5_2.jpg
+data\images\fake\G011__5_3.jpg,1,fake,-,fake---5,3,train,G011,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\5_3.jpg
+data\images\fake\G012__6_1.jpg,1,fake,-,fake---6,1,train,G012,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\6_1.jpg
+data\images\fake\G012__6_2.jpg,1,fake,-,fake---6,2,train,G012,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\6_2.jpg
+data\images\fake\G012__6_3.jpg,1,fake,-,fake---6,3,train,G012,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\6_3.jpg
+data\images\fake\G013__7_1.jpg,1,fake,-,fake---7,1,train,G013,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\7_1.jpg
+data\images\fake\G013__7_2.jpg,1,fake,-,fake---7,2,train,G013,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\7_2.jpg
+data\images\fake\G013__7_3.jpg,1,fake,-,fake---7,3,train,G013,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\7_3.jpg
+data\images\fake\G014__8_1.jpg,1,fake,-,fake---8,1,train,G014,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\8_1.jpg
+data\images\fake\G014__8_2.jpg,1,fake,-,fake---8,2,train,G014,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\8_2.jpg
+data\images\fake\G014__8_3.jpg,1,fake,-,fake---8,3,train,G014,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\8_3.jpg
+data\images\fake\G015__9_1.jpg,1,fake,-,fake---9,1,train,G015,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\9_1.jpg
+data\images\fake\G015__9_2.jpg,1,fake,-,fake---9,2,train,G015,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\9_2.jpg
+data\images\fake\G015__9_3.jpg,1,fake,-,fake---9,3,train,G015,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Fake\9_3.jpg
+data\images\real\G028__10_1.jpg,0,real,-,real---10,1,train,G028,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\10_1.jpg
+data\images\real\G028__10_2.jpg,0,real,-,real---10,2,train,G028,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\10_2.jpg
+data\images\real\G028__10_3.jpg,0,real,-,real---10,3,train,G028,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\10_3.jpg
+data\images\real\G029__11_1.jpg,0,real,-,real---11,1,train,G029,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\11_1.jpg
+data\images\real\G029__11_2.jpg,0,real,-,real---11,2,train,G029,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\11_2.jpg
+data\images\real\G029__11_3.jpg,0,real,-,real---11,3,train,G029,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\11_3.jpg
+data\images\real\G029__11_4.jpg,0,real,-,real---11,4,train,G029,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\11_4.jpg
+data\images\real\G029__11_5.jpg,0,real,-,real---11,5,train,G029,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\11_5.jpg
+data\images\real\G030__12_1.jpg,0,real,-,real---12,1,train,G030,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\12_1.jpg
+data\images\real\G030__12_2.jpg,0,real,-,real---12,2,train,G030,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\12_2.jpg
+data\images\real\G030__12_3.jpg,0,real,-,real---12,3,train,G030,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\12_3.jpg
+data\images\real\G031__13_1.jpg,0,real,-,real---13,1,train,G031,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\13_1.jpg
+data\images\real\G031__13_2.jpg,0,real,-,real---13,2,train,G031,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\13_2.jpg
+data\images\real\G031__13_3.jpg,0,real,-,real---13,3,train,G031,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\13_3.jpg
+data\images\real\G032__14_1.jpg,0,real,-,real---14,1,train,G032,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\14_1.jpg
+data\images\real\G032__14_2.jpg,0,real,-,real---14,2,train,G032,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\14_2.jpg
+data\images\real\G032__14_3.jpg,0,real,-,real---14,3,train,G032,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\14_3.jpg
+data\images\real\G033__15_1.jpg,0,real,-,real---15,1,train,G033,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\15_1.jpg
+data\images\real\G033__15_2.jpg,0,real,-,real---15,2,train,G033,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\15_2.jpg
+data\images\real\G033__15_3.jpg,0,real,-,real---15,3,train,G033,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\15_3.jpg
+data\images\real\G034__16_1.jpg,0,real,-,real---16,1,train,G034,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\16_1.jpg
+data\images\real\G034__16_2.jpg,0,real,-,real---16,2,train,G034,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\16_2.jpg
+data\images\real\G034__16_3.jpg,0,real,-,real---16,3,train,G034,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\16_3.jpg
+data\images\real\G035__17_1.jpg,0,real,-,real---17,1,train,G035,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\17_1.jpg
+data\images\real\G035__17_2.jpg,0,real,-,real---17,2,train,G035,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\17_2.jpg
+data\images\real\G035__17_3.jpg,0,real,-,real---17,3,train,G035,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\17_3.jpg
+data\images\real\G036__18_1.jpg,0,real,-,real---18,1,train,G036,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\18_1.jpg
+data\images\real\G036__18_2.jpg,0,real,-,real---18,2,train,G036,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\18_2.jpg
+data\images\real\G036__18_3.jpg,0,real,-,real---18,3,train,G036,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\18_3.jpg
+data\images\real\G037__19_1.jpg,0,real,-,real---19,1,train,G037,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\19_1.jpg
+data\images\real\G037__19_2.jpg,0,real,-,real---19,2,train,G037,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\19_2.jpg
+data\images\real\G037__19_3.jpg,0,real,-,real---19,3,train,G037,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\19_3.jpg
+data\images\real\G048__1_1.jpg,0,real,-,real---1,1,train,G048,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\1_1.jpg
+data\images\real\G048__1_3.jpg,0,real,-,real---1,3,train,G048,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\1_3.jpg
+data\images\real\G038__20_1.jpg,0,real,-,real---20,1,train,G038,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\20_1.jpg
+data\images\real\G038__20_2.jpg,0,real,-,real---20,2,train,G038,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\20_2.jpg
+data\images\real\G038__20_3.jpg,0,real,-,real---20,3,train,G038,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\20_3.jpg
+data\images\real\G039__21_1.jpg,0,real,-,real---21,1,train,G039,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\21_1.jpg
+data\images\real\G039__21_2.jpg,0,real,-,real---21,2,train,G039,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\21_2.jpg
+data\images\real\G039__21_3.jpg,0,real,-,real---21,3,train,G039,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\21_3.jpg
+data\images\real\G040__22_1.jpg,0,real,-,real---22,1,train,G040,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\22_1.jpg
+data\images\real\G040__22_2.jpg,0,real,-,real---22,2,train,G040,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\22_2.jpg
+data\images\real\G040__22_3.jpg,0,real,-,real---22,3,train,G040,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\22_3.jpg
+data\images\real\G041__23_1.jpg,0,real,-,real---23,1,train,G041,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\23_1.jpg
+data\images\real\G041__23_2.jpg,0,real,-,real---23,2,train,G041,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\23_2.jpg
+data\images\real\G041__23_3.jpg,0,real,-,real---23,3,train,G041,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\23_3.jpg
+data\images\real\G042__24_1.jpg,0,real,-,real---24,1,train,G042,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\24_1.jpg
+data\images\real\G042__24_2.jpg,0,real,-,real---24,2,train,G042,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\24_2.jpg
+data\images\real\G042__24_3.jpg,0,real,-,real---24,3,train,G042,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\24_3.jpg
+data\images\real\G043__25_1.jpg,0,real,-,real---25,1,train,G043,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\25_1.jpg
+data\images\real\G043__25_2.jpg,0,real,-,real---25,2,train,G043,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\25_2.jpg
+data\images\real\G043__25_3.jpg,0,real,-,real---25,3,train,G043,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\25_3.jpg
+data\images\real\G043__25_4.jpg,0,real,-,real---25,4,train,G043,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\25_4.jpg
+data\images\real\G043__25_5.jpg,0,real,-,real---25,5,train,G043,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\25_5.jpg
+data\images\real\G044__26_1.jpg,0,real,-,real---26,1,train,G044,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\26_1.jpg
+data\images\real\G044__26_2.jpg,0,real,-,real---26,2,train,G044,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\26_2.jpg
+data\images\real\G044__26_3.jpg,0,real,-,real---26,3,train,G044,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\26_3.jpg
+data\images\real\G045__27_1.jpg,0,real,-,real---27,1,train,G045,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\27_1.jpg
+data\images\real\G045__27_2.jpg,0,real,-,real---27,2,train,G045,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\27_2.jpg
+data\images\real\G045__27_3.jpg,0,real,-,real---27,3,train,G045,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\27_3.jpg
+data\images\real\G046__28_1.jpg,0,real,-,real---28,1,train,G046,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\28_1.jpg
+data\images\real\G046__28_2.jpg,0,real,-,real---28,2,train,G046,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\28_2.jpg
+data\images\real\G046__28_3.jpg,0,real,-,real---28,3,train,G046,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\28_3.jpg
+data\images\real\G047__29_1.jpg,0,real,-,real---29,1,train,G047,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\29_1.jpg
+data\images\real\G047__29_2.jpg,0,real,-,real---29,2,train,G047,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\29_2.jpg
+data\images\real\G047__29_3.jpg,0,real,-,real---29,3,train,G047,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\29_3.jpg
+data\images\real\G040__2_2.jpg,0,real,-,real---2,2,train,G040,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\2_2.jpg
+data\images\real\G040__2_3.jpg,0,real,-,real---2,3,train,G040,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\2_3.jpg
+data\images\real\G049__30_1.jpg,0,real,-,real---30,1,train,G049,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\30_1.jpg
+data\images\real\G049__30_2.jpg,0,real,-,real---30,2,train,G049,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\30_2.jpg
+data\images\real\G049__30_3.jpg,0,real,-,real---30,3,train,G049,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\30_3.jpg
+data\images\real\G050__31_1.jpg,0,real,-,real---31,1,train,G050,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\31_1.jpg
+data\images\real\G050__31_2.jpg,0,real,-,real---31,2,train,G050,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\31_2.jpg
+data\images\real\G050__31_3.jpg,0,real,-,real---31,3,train,G050,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\31_3.jpg
+data\images\real\G051__32_1.jpg,0,real,-,real---32,1,train,G051,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\32_1.jpg
+data\images\real\G051__32_2.jpg,0,real,-,real---32,2,train,G051,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\32_2.jpg
+data\images\real\G051__32_3.jpg,0,real,-,real---32,3,train,G051,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\32_3.jpg
+data\images\real\G051__32_4.jpg,0,real,-,real---32,4,train,G051,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\32_4.jpg
+data\images\real\G051__32_5.jpg,0,real,-,real---32,5,train,G051,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\32_5.jpg
+data\images\real\G052__33_1.jpg,0,real,-,real---33,1,train,G052,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\33_1.jpg
+data\images\real\G052__33_2.jpg,0,real,-,real---33,2,train,G052,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\33_2.jpg
+data\images\real\G052__33_3.jpg,0,real,-,real---33,3,train,G052,2,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\33_3.jpg
+data\images\real\G053__34_1.jpg,0,real,-,real---34,1,train,G053,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\34_1.jpg
+data\images\real\G053__34_2.jpg,0,real,-,real---34,2,train,G053,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\34_2.jpg
+data\images\real\G053__34_3.jpg,0,real,-,real---34,3,train,G053,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\34_3.jpg
+data\images\real\G054__35_1.jpg,0,real,-,real---35,1,train,G054,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\35_1.jpg
+data\images\real\G054__35_2.jpg,0,real,-,real---35,2,train,G054,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\35_2.jpg
+data\images\real\G054__35_3.jpg,0,real,-,real---35,3,train,G054,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\35_3.jpg
+data\images\real\G048__3_1.jpg,0,real,-,real---3,1,train,G048,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\3_1.jpg
+data\images\real\G048__3_2.jpg,0,real,-,real---3,2,train,G048,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\3_2.jpg
+data\images\real\G048__3_3.jpg,0,real,-,real---3,3,train,G048,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\3_3.jpg
+data\images\real\G038__4_2.jpg,0,real,-,real---4,2,train,G038,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\4_2.jpg
+data\images\real\G038__4_3.jpg,0,real,-,real---4,3,train,G038,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\4_3.jpg
+data\images\real\G041__5_2.jpg,0,real,-,real---5,2,train,G041,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\5_2.jpg
+data\images\real\G041__5_3.jpg,0,real,-,real---5,3,train,G041,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\5_3.jpg
+data\images\real\G055__6_1.jpg,0,real,-,real---6,1,train,G055,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\6_1.jpg
+data\images\real\G055__6_2.jpg,0,real,-,real---6,2,train,G055,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\6_2.jpg
+data\images\real\G055__6_3.jpg,0,real,-,real---6,3,train,G055,0,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\6_3.jpg
+data\images\real\G056__7_1.jpg,0,real,-,real---7,1,train,G056,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\7_1.jpg
+data\images\real\G056__7_2.jpg,0,real,-,real---7,2,train,G056,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\7_2.jpg
+data\images\real\G056__7_3.jpg,0,real,-,real---7,3,train,G056,1,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\7_3.jpg
+data\images\real\G057__8_1.jpg,0,real,-,real---8,1,train,G057,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\8_1.jpg
+data\images\real\G057__8_2.jpg,0,real,-,real---8,2,train,G057,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\8_2.jpg
+data\images\real\G057__8_3.jpg,0,real,-,real---8,3,train,G057,4,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\8_3.jpg
+data\images\real\G058__9_1.jpg,0,real,-,real---9,1,train,G058,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\9_1.jpg
+data\images\real\G058__9_2.jpg,0,real,-,real---9,2,train,G058,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\9_2.jpg
+data\images\real\G058__9_3.jpg,0,real,-,real---9,3,train,G058,3,data\extracted\train_dataset-20260914T162719Z-1-001 (1)\train_dataset\Training\Real\9_3.jpg
