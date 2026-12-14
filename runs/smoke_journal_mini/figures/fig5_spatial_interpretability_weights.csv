@@ -1,0 +1,10 @@
+stratum,split,map,min,max,mean
+Original Real,val,cnn_gradcam,0.0,0.0,0.0
+Original Real,val,gnn_centrality,0.04241923242807388,0.08612673729658127,0.0625
+Original Real,val,hafm_attention,0.059096820652484894,0.07017438858747482,0.0625
+Saffron-DB Real,val,cnn_gradcam,0.0,0.0,0.0
+Saffron-DB Real,val,gnn_centrality,0.041037045419216156,0.09767530858516693,0.0625
+Saffron-DB Real,val,hafm_attention,0.05561526119709015,0.06656239926815033,0.0624999925494194
+Original Fake,val,cnn_gradcam,0.0,0.0,0.0
+Original Fake,val,gnn_centrality,0.04217759519815445,0.08872594684362411,0.0625
+Original Fake,val,hafm_attention,0.05052199587225914,0.06961625814437866,0.0625

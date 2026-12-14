@@ -1,0 +1,15 @@
+{
+  "single view, cnn": 0.2770004990487021,
+  "single view, cnn (validation-tuned threshold)": 0.2770004990487021,
+  "late fusion (prob avg), identity view": 0.2770004990487021,
+  "TTA mean-logit, cnn": 0.14001956402262186,
+  "TTA mean-logit, cnn (validation-tuned threshold)": 0.14001956402262186,
+  "TTA top-k confidence (old), cnn": 0.10418895325437191,
+  "log-prob fusion, equal weights, no beam": 0.14001956402262186,
+  "weighted beam + log-prob fusion (untuned)": 0.2953149408247604,
+  "weighted beam + log-prob fusion + random search": 0.3022023614474704,
+  "PROPOSED: Wombat-OA + weighted beam + log-prob fusion": 0.30107553717937385,
+  "colour-statistics random forest (baseline)": 0.3840139038788988,
+  "exposure iso flash random forest (shortcut)": 0.7082668565889076,
+  "size file bpp random forest (shortcut)": 0.4344815106228189
+}
