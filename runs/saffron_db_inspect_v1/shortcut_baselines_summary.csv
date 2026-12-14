@@ -1,0 +1,19 @@
+task,features,metric,mean,std
+3-region,size,accuracy,0.7328,0.0474
+3-region,colour,accuracy,0.8825,0.0261
+3-region,background,accuracy,0.7003,0.0441
+Meknes vs Azilal (same camera),size,auc,0.6535,0.0629
+Meknes vs Azilal (same camera),colour,auc,0.9203,0.0495
+Meknes vs Azilal (same camera),background,auc,0.6543,0.08
+Nikon vs iPhone region,size,auc,1.0,0.0
+Nikon vs iPhone region,colour,auc,0.9996,0.0012
+Nikon vs iPhone region,background,auc,0.9797,0.0147
+SOURCE: Saffron-DB vs our real images,colour,auc,1.0,0.0
+SOURCE: Saffron-DB vs our real images,background,auc,1.0,0.0
+SOURCE: Saffron-DB vs our real images,size,auc,1.0,0.0
+"REAL-vs-FAKE colour forest, image level, tested on our images",ours only,auc,0.9582,0.0402
+"REAL-vs-FAKE colour forest, image level, tested on our images",ours only,recall_fake@0.5,0.9067,0.0961
+"REAL-vs-FAKE colour forest, image level, tested on our images",ours only,specificity_real@0.5,0.9029,0.1022
+"REAL-vs-FAKE colour forest, image level, tested on our images",ours + Saffron-DB as real,auc,0.9396,0.0591
+"REAL-vs-FAKE colour forest, image level, tested on our images",ours + Saffron-DB as real,recall_fake@0.5,0.8649,0.1115
+"REAL-vs-FAKE colour forest, image level, tested on our images",ours + Saffron-DB as real,specificity_real@0.5,0.8696,0.1021

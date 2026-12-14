@@ -1,0 +1,9 @@
+method,level,mean,std,min,max
+"single view, cnn",image,0.0,0.0,0.0,0.0
+"single view, cnn",sample,0.0,0.0,0.0,0.0
+"single view, gnn",image,0.0,0.0,0.0,0.0
+"single view, gnn",sample,0.0,0.0,0.0,0.0
+"single view, hafm",image,0.0,0.0,0.0,0.0
+"single view, hafm",sample,0.0,0.0,0.0,0.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,0.0,0.0,0.0,0.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,0.0,0.0,0.0,0.0

@@ -1,0 +1,332 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794525627.569001    8072 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794525647.337380    8072 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1794525657.254399    8072 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:From C:\Users\arpit\Downloads\Saffron_project\.venv\Lib\site-packages\keras\src\backend\tensorflow\core.py:233: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+C:\Users\arpit\Downloads\Saffron_project\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+I0000 00:00:1794525709.522378    4468 service.cc:153] XLA service 0x1daeb1f8740 initialized for platform Host (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1794525709.522524    4468 service.cc:161]   StreamExecutor [0]: Host, Default Version (Driver: 0.0.0; Runtime: 0.0.0; Toolkit: 0.0.0; DNN: 0.0.0)
+I0000 00:00:1794525710.029336    4468 device_compiler.h:208] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+fold 0: train 442 img / 287 samples | val 64 / 12 | test 59 / 11
+train: real=357 fake=85  weights real=0.62 fake=2.60
+
+[1m 1/28[0m [37m====================[0m [1m23:01[0m 51s/step - cnn_acc: 0.4375 - cnn_auc: 0.5521 - cnn_loss: 0.7377 - gnn_acc: 0.6250 - gnn_auc: 0.4583 - gnn_loss: 0.8308 - hafm_acc: 0.6250 - hafm_auc: 0.6250 - hafm_loss: 0.7775 - loss: 1.5906
+[1m 2/28[0m [32m=[0m[37m===================[0m [1m2:54[0m 7s/step - cnn_acc: 0.6875 - cnn_auc: 0.8301 - cnn_loss: 0.4626 - gnn_acc: 0.7500 - gnn_auc: 0.7821 - gnn_loss: 0.5323 - hafm_acc: 0.7812 - hafm_auc: 0.8333 - hafm_loss: 0.4606 - loss: 0.9868  
+[1m 3/28[0m [32m==[0m[37m==================[0m [1m2:52[0m 7s/step - cnn_acc: 0.7500 - cnn_auc: 0.9079 - cnn_loss: 0.3711 - gnn_acc: 0.7917 - gnn_auc: 0.8833 - gnn_loss: 0.4536 - hafm_acc: 0.8333 - hafm_auc: 0.9140 - hafm_loss: 0.3725 - loss: 0.8136
+[1m 4/28[0m [32m==[0m[37m==================[0m [1m2:25[0m 6s/step - cnn_acc: 0.7656 - cnn_auc: 0.8950 - cnn_loss: 0.4138 - gnn_acc: 0.7969 - gnn_auc: 0.9043 - gnn_loss: 0.3999 - hafm_acc: 0.8281 - hafm_auc: 0.9021 - hafm_loss: 0.4009 - loss: 0.8365
+[1m 5/28[0m [32m===[0m[37m=================[0m [1m2:06[0m 6s/step - cnn_acc: 0.7625 - cnn_auc: 0.8745 - cnn_loss: 0.4818 - gnn_acc: 0.7875 - gnn_auc: 0.8877 - gnn_loss: 0.4061 - hafm_acc: 0.8125 - hafm_auc: 0.8789 - hafm_loss: 0.4595 - loss: 0.9322
+[1m 6/28[0m [32m====[0m[37m================[0m [1m2:03[0m 6s/step - cnn_acc: 0.7604 - cnn_auc: 0.8594 - cnn_loss: 0.5241 - gnn_acc: 0.7812 - gnn_auc: 0.8727 - gnn_loss: 0.4277 - hafm_acc: 0.8021 - hafm_auc: 0.8654 - hafm_loss: 0.4944 - loss: 0.9991
+[1m 7/28[0m [32m=====[0m[37m===============[0m [1m2:00[0m 6s/step - cnn_acc: 0.7321 - cnn_auc: 0.8462 - cnn_loss: 0.5817 - gnn_acc: 0.7411 - gnn_auc: 0.8518 - gnn_loss: 0.4495 - hafm_acc: 0.7679 - hafm_auc: 0.8386 - hafm_loss: 0.5539 - loss: 1.0982
+[1m 8/28[0m [32m=====[0m[37m===============[0m [1m1:54[0m 6s/step - cnn_acc: 0.7422 - cnn_auc: 0.8482 - cnn_loss: 0.5569 - gnn_acc: 0.7344 - gnn_auc: 0.8621 - gnn_loss: 0.4321 - hafm_acc: 0.7734 - hafm_auc: 0.8515 - hafm_loss: 0.5158 - loss: 1.0390
+[1m 9/28[0m [32m======[0m[37m==============[0m [1m1:48[0m 6s/step - cnn_acc: 0.7569 - cnn_auc: 0.8421 - cnn_loss: 0.5386 - gnn_acc: 0.7569 - gnn_auc: 0.8711 - gnn_loss: 0.4130 - hafm_acc: 0.7986 - hafm_auc: 0.8601 - hafm_loss: 0.4839 - loss: 0.9885
+[1m10/28[0m [32m=======[0m[37m=============[0m [1m1:39[0m 6s/step - cnn_acc: 0.7625 - cnn_auc: 0.8476 - cnn_loss: 0.5123 - gnn_acc: 0.7625 - gnn_auc: 0.8765 - gnn_loss: 0.3974 - hafm_acc: 0.8000 - hafm_auc: 0.8610 - hafm_loss: 0.4742 - loss: 0.9577
+[1m11/28[0m [32m=======[0m[37m=============[0m [1m1:34[0m 6s/step - cnn_acc: 0.7670 - cnn_auc: 0.8427 - cnn_loss: 0.5137 - gnn_acc: 0.7614 - gnn_auc: 0.8758 - gnn_loss: 0.4027 - hafm_acc: 0.7955 - hafm_auc: 0.8579 - hafm_loss: 0.4746 - loss: 0.9615
+[1m12/28[0m [32m========[0m[37m============[0m [1m1:26[0m 5s/step - cnn_acc: 0.7656 - cnn_auc: 0.8384 - cnn_loss: 0.5249 - gnn_acc: 0.7552 - gnn_auc: 0.8621 - gnn_loss: 0.4214 - hafm_acc: 0.7917 - hafm_auc: 0.8571 - hafm_loss: 0.4826 - loss: 0.9845
+[1m13/28[0m [32m=========[0m[37m===========[0m [1m1:21[0m 5s/step - cnn_acc: 0.7692 - cnn_auc: 0.8443 - cnn_loss: 0.5089 - gnn_acc: 0.7596 - gnn_auc: 0.8666 - gnn_loss: 0.4160 - hafm_acc: 0.7933 - hafm_auc: 0.8647 - hafm_loss: 0.4664 - loss: 0.9576
+[1m14/28[0m [32m==========[0m[37m==========[0m [1m1:16[0m 5s/step - cnn_acc: 0.7768 - cnn_auc: 0.8561 - cnn_loss: 0.4797 - gnn_acc: 0.7679 - gnn_auc: 0.8754 - gnn_loss: 0.3964 - hafm_acc: 0.7991 - hafm_auc: 0.8721 - hafm_loss: 0.4442 - loss: 0.9109
+[1m15/28[0m [32m==========[0m[37m==========[0m [1m1:10[0m 5s/step - cnn_acc: 0.7875 - cnn_auc: 0.8694 - cnn_loss: 0.4512 - gnn_acc: 0.7833 - gnn_auc: 0.8838 - gnn_loss: 0.3786 - hafm_acc: 0.8083 - hafm_auc: 0.8804 - hafm_loss: 0.4227 - loss: 0.8663
+[1m16/28[0m [32m===========[0m[37m=========[0m [1m1:04[0m 5s/step - cnn_acc: 0.7891 - cnn_auc: 0.8653 - cnn_loss: 0.4533 - gnn_acc: 0.7852 - gnn_auc: 0.8882 - gnn_loss: 0.3692 - hafm_acc: 0.8086 - hafm_auc: 0.8814 - hafm_loss: 0.4148 - loss: 0.8547
+[1m17/28[0m [32m============[0m[37m========[0m [1m59s[0m 5s/step - cnn_acc: 0.7794 - cnn_auc: 0.8603 - cnn_loss: 0.4595 - gnn_acc: 0.7757 - gnn_auc: 0.8850 - gnn_loss: 0.3743 - hafm_acc: 0.7978 - hafm_auc: 0.8780 - hafm_loss: 0.4184 - loss: 0.8639 
+[1m18/28[0m [32m============[0m[37m========[0m [1m54s[0m 5s/step - cnn_acc: 0.7708 - cnn_auc: 0.8528 - cnn_loss: 0.4700 - gnn_acc: 0.7674 - gnn_auc: 0.8784 - gnn_loss: 0.3777 - hafm_acc: 0.7882 - hafm_auc: 0.8767 - hafm_loss: 0.4174 - loss: 0.8698
+[1m19/28[0m [32m=============[0m[37m=======[0m [1m49s[0m 6s/step - cnn_acc: 0.7697 - cnn_auc: 0.8540 - cnn_loss: 0.4641 - gnn_acc: 0.7664 - gnn_auc: 0.8787 - gnn_loss: 0.3739 - hafm_acc: 0.7829 - hafm_auc: 0.8783 - hafm_loss: 0.4127 - loss: 0.8604
+[1m20/28[0m [32m==============[0m[37m======[0m [1m43s[0m 5s/step - cnn_acc: 0.7750 - cnn_auc: 0.8596 - cnn_loss: 0.4540 - gnn_acc: 0.7656 - gnn_auc: 0.8797 - gnn_loss: 0.3707 - hafm_acc: 0.7844 - hafm_auc: 0.8767 - hafm_loss: 0.4113 - loss: 0.8523
+[1m21/28[0m [32m===============[0m[37m=====[0m [1m37s[0m 5s/step - cnn_acc: 0.7768 - cnn_auc: 0.8599 - cnn_loss: 0.4513 - gnn_acc: 0.7679 - gnn_auc: 0.8724 - gnn_loss: 0.3798 - hafm_acc: 0.7798 - hafm_auc: 0.8699 - hafm_loss: 0.4235 - loss: 0.8676
+[1m22/28[0m [32m===============[0m[37m=====[0m [1m32s[0m 5s/step - cnn_acc: 0.7812 - cnn_auc: 0.8623 - cnn_loss: 0.4425 - gnn_acc: 0.7727 - gnn_auc: 0.8730 - gnn_loss: 0.3781 - hafm_acc: 0.7784 - hafm_auc: 0.8688 - hafm_loss: 0.4248 - loss: 0.8637
+[1m23/28[0m [32m================[0m[37m====[0m [1m26s[0m 5s/step - cnn_acc: 0.7853 - cnn_auc: 0.8666 - cnn_loss: 0.4311 - gnn_acc: 0.7772 - gnn_auc: 0.8745 - gnn_loss: 0.3732 - hafm_acc: 0.7853 - hafm_auc: 0.8713 - hafm_loss: 0.4176 - loss: 0.8484
+[1m24/28[0m [32m=================[0m[37m===[0m [1m21s[0m 5s/step - cnn_acc: 0.7891 - cnn_auc: 0.8690 - cnn_loss: 0.4253 - gnn_acc: 0.7786 - gnn_auc: 0.8707 - gnn_loss: 0.3773 - hafm_acc: 0.7839 - hafm_auc: 0.8714 - hafm_loss: 0.4142 - loss: 0.8441
+[1m25/28[0m [32m=================[0m[37m===[0m [1m15s[0m 5s/step - cnn_acc: 0.7900 - cnn_auc: 0.8683 - cnn_loss: 0.4254 - gnn_acc: 0.7775 - gnn_auc: 0.8702 - gnn_loss: 0.3774 - hafm_acc: 0.7800 - hafm_auc: 0.8680 - hafm_loss: 0.4172 - loss: 0.8472
+[1m26/28[0m [32m==================[0m[37m==[0m [1m10s[0m 5s/step - cnn_acc: 0.7909 - cnn_auc: 0.8720 - cnn_loss: 0.4159 - gnn_acc: 0.7788 - gnn_auc: 0.8721 - gnn_loss: 0.3712 - hafm_acc: 0.7812 - hafm_auc: 0.8698 - hafm_loss: 0.4101 - loss: 0.8322
+[1m27/28[0m [32m===================[0m[37m=[0m [1m5s[0m 5s/step - cnn_acc: 0.7917 - cnn_auc: 0.8717 - cnn_loss: 0.4134 - gnn_acc: 0.7801 - gnn_auc: 0.8717 - gnn_loss: 0.3700 - hafm_acc: 0.7801 - hafm_auc: 0.8726 - hafm_loss: 0.4045 - loss: 0.8247 
+[1m28/28[0m [32m====================[0m[37m[0m [1m0s[0m 5s/step - cnn_acc: 0.7919 - cnn_auc: 0.8735 - cnn_loss: 0.4089 - gnn_acc: 0.7760 - gnn_auc: 0.8696 - gnn_loss: 0.3745 - hafm_acc: 0.7760 - hafm_auc: 0.8709 - hafm_loss: 0.4080 - loss: 0.8269
+[1m28/28[0m [32m====================[0m[37m[0m [1m223s[0m 6s/step - cnn_acc: 0.7919 - cnn_auc: 0.8735 - cnn_loss: 0.4089 - gnn_acc: 0.7760 - gnn_auc: 0.8696 - gnn_loss: 0.3745 - hafm_acc: 0.7760 - hafm_auc: 0.8709 - hafm_loss: 0.4080 - loss: 0.8269 - val_cnn_acc: 0.6094 - val_cnn_auc: 0.6936 - val_cnn_loss: 0.6410 - val_gnn_acc: 0.5938 - val_gnn_auc: 0.9113 - val_gnn_loss: 0.7680 - val_hafm_acc: 0.5781 - val_hafm_auc: 0.6172 - val_hafm_loss: 0.9130 - val_loss: 1.6458
+
+[1m 1/28[0m [37m====================[0m [1m1:05:29[0m 146s/step - cnn_acc: 0.8125 - cnn_auc: 0.9818 - cnn_loss: 0.3150 - gnn_acc: 0.8125 - gnn_auc: 0.8909 - gnn_loss: 0.3953 - hafm_acc: 0.8125 - hafm_auc: 0.7727 - hafm_loss: 0.4178 - loss: 0.8012
+[1m 2/28[0m [32m=[0m[37m===================[0m [1m7:43[0m 18s/step - cnn_acc: 0.8125 - cnn_auc: 0.8782 - cnn_loss: 0.3924 - gnn_acc: 0.8125 - gnn_auc: 0.8526 - gnn_loss: 0.3364 - hafm_acc: 0.8125 - hafm_auc: 0.8942 - hafm_loss: 0.3127 - loss: 0.7053    
+[1m 3/28[0m [32m==[0m[37m==================[0m [1m7:24[0m 18s/step - cnn_acc: 0.8125 - cnn_auc: 0.8842 - cnn_loss: 0.3971 - gnn_acc: 0.8125 - gnn_auc: 0.8645 - gnn_loss: 0.3268 - hafm_acc: 0.8125 - hafm_auc: 0.8895 - hafm_loss: 0.3213 - loss: 0.7115
+[1m 4/28[0m [32m==[0m[37m==================[0m [1m7:11[0m 18s/step - cnn_acc: 0.8125 - cnn_auc: 0.8725 - cnn_loss: 0.4068 - gnn_acc: 0.8125 - gnn_auc: 0.8876 - gnn_loss: 0.3111 - hafm_acc: 0.8125 - hafm_auc: 0.8680 - hafm_loss: 0.3446 - loss: 0.7318
+[1m 5/28[0m [32m===[0m[37m=================[0m [1m6:54[0m 18s/step - cnn_acc: 0.8125 - cnn_auc: 0.8800 - cnn_loss: 0.4471 - gnn_acc: 0.8375 - gnn_auc: 0.8908 - gnn_loss: 0.2968 - hafm_acc: 0.8375 - hafm_auc: 0.8777 - hafm_loss: 0.3281 - loss: 0.7282
+[1m 6/28[0m [32m====[0m[37m================[0m [1m6:38[0m 18s/step - cnn_acc: 0.8021 - cnn_auc: 0.8686 - cnn_loss: 0.4594 - gnn_acc: 0.8229 - gnn_auc: 0.8832 - gnn_loss: 0.3163 - hafm_acc: 0.8125 - hafm_auc: 0.8543 - hafm_loss: 0.3677 - loss: 0.7838
+[1m 7/28[0m [32m=====[0m[37m===============[0m [1m6:15[0m 18s/step - cnn_acc: 0.8036 - cnn_auc: 0.8708 - cnn_loss: 0.4563 - gnn_acc: 0.8304 - gnn_auc: 0.8837 - gnn_loss: 0.3112 - hafm_acc: 0.8214 - hafm_auc: 0.8613 - hafm_loss: 0.3515 - loss: 0.7634
+[1m 8/28[0m [32m=====[0m[37m===============[0m [1m5:53[0m 18s/step - cnn_acc: 0.8125 - cnn_auc: 0.8849 - cnn_loss: 0.4245 - gnn_acc: 0.8359 - gnn_auc: 0.8891 - gnn_loss: 0.3043 - hafm_acc: 0.8281 - hafm_auc: 0.8834 - hafm_loss: 0.3289 - loss: 0.7215
+[1m 9/28[0m [32m======[0m[37m==============[0m [1m5:35[0m 18s/step - cnn_acc: 0.8264 - cnn_auc: 0.9028 - cnn_loss: 0.3917 - gnn_acc: 0.8472 - gnn_auc: 0.8952 - gnn_loss: 0.2979 - hafm_acc: 0.8403 - hafm_auc: 0.8922 - hafm_loss: 0.3215 - loss: 0.6945
+[1m10/28[0m [32m=======[0m[37m=============[0m [1m5:12[0m 17s/step - cnn_acc: 0.8375 - cnn_auc: 0.9074 - cnn_loss: 0.3730 - gnn_acc: 0.8562 - gnn_auc: 0.9007 - gnn_loss: 0.2906 - hafm_acc: 0.8438 - hafm_auc: 0.9015 - hafm_loss: 0.3233 - loss: 0.6832
+[1m11/28[0m [32m=======[0m[37m=============[0m [1m4:56[0m 17s/step - cnn_acc: 0.8466 - cnn_auc: 0.9130 - cnn_loss: 0.3510 - gnn_acc: 0.8636 - gnn_auc: 0.9109 - gnn_loss: 0.2716 - hafm_acc: 0.8523 - hafm_auc: 0.9084 - hafm_loss: 0.3047 - loss: 0.6441
+[1m12/28[0m [32m========[0m[37m============[0m [1m4:36[0m 17s/step - cnn_acc: 0.8438 - cnn_auc: 0.9125 - cnn_loss: 0.3555 - gnn_acc: 0.8594 - gnn_auc: 0.9119 - gnn_loss: 0.2754 - hafm_acc: 0.8490 - hafm_auc: 0.9048 - hafm_loss: 0.3068 - loss: 0.6504
+[1m13/28[0m [32m=========[0m[37m===========[0m [1m4:17[0m 17s/step - cnn_acc: 0.8317 - cnn_auc: 0.9020 - cnn_loss: 0.3815 - gnn_acc: 0.8510 - gnn_auc: 0.9094 - gnn_loss: 0.2801 - hafm_acc: 0.8317 - hafm_auc: 0.8914 - hafm_loss: 0.3316 - loss: 0.6904
+[1m14/28[0m [32m==========[0m[37m==========[0m [1m4:00[0m 17s/step - cnn_acc: 0.8259 - cnn_auc: 0.9061 - cnn_loss: 0.3763 - gnn_acc: 0.8438 - gnn_auc: 0.9058 - gnn_loss: 0.2866 - hafm_acc: 0.8259 - hafm_auc: 0.8871 - hafm_loss: 0.3443 - loss: 0.7038
+[1m15/28[0m [32m==========[0m[37m==========[0m [1m3:42[0m 17s/step - cnn_acc: 0.8333 - cnn_auc: 0.9118 - cnn_loss: 0.3592 - gnn_acc: 0.8500 - gnn_auc: 0.9113 - gnn_loss: 0.2757 - hafm_acc: 0.8333 - hafm_auc: 0.8939 - hafm_loss: 0.3310 - loss: 0.6765
+[1m16/28[0m [32m===========[0m[37m=========[0m [1m3:24[0m 17s/step - cnn_acc: 0.8281 - cnn_auc: 0.9050 - cnn_loss: 0.3784 - gnn_acc: 0.8398 - gnn_auc: 0.9020 - gnn_loss: 0.2930 - hafm_acc: 0.8242 - hafm_auc: 0.8854 - hafm_loss: 0.3476 - loss: 0.7113
+[1m17/28[0m [32m============[0m[37m========[0m [1m3:06[0m 17s/step - cnn_acc: 0.8272 - cnn_auc: 0.9056 - cnn_loss: 0.3740 - gnn_acc: 0.8382 - gnn_auc: 0.8982 - gnn_loss: 0.2984 - hafm_acc: 0.8199 - hafm_auc: 0.8879 - hafm_loss: 0.3456 - loss: 0.7099
+[1m18/28[0m [32m============[0m[37m========[0m [1m2:47[0m 17s/step - cnn_acc: 0.8229 - cnn_auc: 0.9068 - cnn_loss: 0.3696 - gnn_acc: 0.8299 - gnn_auc: 0.8947 - gnn_loss: 0.3034 - hafm_acc: 0.8125 - hafm_auc: 0.8853 - hafm_loss: 0.3502 - loss: 0.7147
+[1m19/28[0m [32m=============[0m[37m=======[0m [1m2:26[0m 16s/step - cnn_acc: 0.8224 - cnn_auc: 0.9037 - cnn_loss: 0.3818 - gnn_acc: 0.8257 - gnn_auc: 0.8885 - gnn_loss: 0.3198 - hafm_acc: 0.8125 - hafm_auc: 0.8814 - hafm_loss: 0.3562 - loss: 0.7350
+[1m20/28[0m [32m==============[0m[37m======[0m [1m2:06[0m 16s/step - cnn_acc: 0.8250 - cnn_auc: 0.9047 - cnn_loss: 0.3762 - gnn_acc: 0.8219 - gnn_auc: 0.8891 - gnn_loss: 0.3201 - hafm_acc: 0.8125 - hafm_auc: 0.8828 - hafm_loss: 0.3529 - loss: 0.7290
+[1m21/28[0m [32m===============[0m[37m=====[0m [1m1:47[0m 15s/step - cnn_acc: 0.8214 - cnn_auc: 0.9018 - cnn_loss: 0.3880 - gnn_acc: 0.8155 - gnn_auc: 0.8848 - gnn_loss: 0.3255 - hafm_acc: 0.8095 - hafm_auc: 0.8824 - hafm_loss: 0.3537 - loss: 0.7385
+[1m22/28[0m [32m===============[0m[37m=====[0m [1m1:29[0m 15s/step - cnn_acc: 0.8153 - cnn_auc: 0.8978 - cnn_loss: 0.4055 - gnn_acc: 0.8210 - gnn_auc: 0.8896 - gnn_loss: 0.3191 - hafm_acc: 0.8182 - hafm_auc: 0.8819 - hafm_loss: 0.3525 - loss: 0.7429
+[1m23/28[0m [32m================[0m[37m====[0m [1m1:13[0m 15s/step - cnn_acc: 0.8125 - cnn_auc: 0.8979 - cnn_loss: 0.4067 - gnn_acc: 0.8179 - gnn_auc: 0.8913 - gnn_loss: 0.3271 - hafm_acc: 0.8207 - hafm_auc: 0.8840 - hafm_loss: 0.3493 - loss: 0.7442
+[1m24/28[0m [32m=================[0m[37m===[0m [1m57s[0m 14s/step - cnn_acc: 0.8073 - cnn_auc: 0.8968 - cnn_loss: 0.4030 - gnn_acc: 0.8125 - gnn_auc: 0.8906 - gnn_loss: 0.3267 - hafm_acc: 0.8177 - hafm_auc: 0.8877 - hafm_loss: 0.3426 - loss: 0.7354 
+[1m25/28[0m [32m=================[0m[37m===[0m [1m41s[0m 14s/step - cnn_acc: 0.8050 - cnn_auc: 0.8968 - cnn_loss: 0.4003 - gnn_acc: 0.8075 - gnn_auc: 0.8906 - gnn_loss: 0.3284 - hafm_acc: 0.8125 - hafm_auc: 0.8862 - hafm_loss: 0.3439 - loss: 0.7362
+[1m26/28[0m [32m==================[0m[37m==[0m [1m41:43[0m 1252s/step - cnn_acc: 0.8005 - cnn_auc: 0.8945 - cnn_loss: 0.4032 - gnn_acc: 0.8053 - gnn_auc: 0.8903 - gnn_loss: 0.3310 - hafm_acc: 0.8125 - hafm_auc: 0.8858 - hafm_loss: 0.3449 - loss: 0.7399
+[1m27/28[0m [32m===================[0m[37m=[0m [1m20:05[0m 1205s/step - cnn_acc: 0.7986 - cnn_auc: 0.8917 - cnn_loss: 0.4053 - gnn_acc: 0.8032 - gnn_auc: 0.8906 - gnn_loss: 0.3312 - hafm_acc: 0.8102 - hafm_auc: 0.8850 - hafm_loss: 0.3451 - loss: 0.7413
+[1m28/28[0m [32m====================[0m[37m[0m [1m0s[0m 1162s/step - cnn_acc: 0.8009 - cnn_auc: 0.8920 - cnn_loss: 0.4015 - gnn_acc: 0.8054 - gnn_auc: 0.8907 - gnn_loss: 0.3276 - hafm_acc: 0.8122 - hafm_auc: 0.8865 - hafm_loss: 0.3400 - loss: 0.7357   
+[1m28/28[0m [32m====================[0m[37m[0m [1m31554s[0m 1163s/step - cnn_acc: 0.8009 - cnn_auc: 0.8920 - cnn_loss: 0.4015 - gnn_acc: 0.8054 - gnn_auc: 0.8907 - gnn_loss: 0.3276 - hafm_acc: 0.8122 - hafm_auc: 0.8865 - hafm_loss: 0.3400 - loss: 0.7357 - val_cnn_acc: 0.5312 - val_cnn_auc: 0.6029 - val_cnn_loss: 1.1103 - val_gnn_acc: 0.5312 - val_gnn_auc: 0.5598 - val_gnn_loss: 0.8579 - val_hafm_acc: 0.6094 - val_hafm_auc: 0.5015 - val_hafm_loss: 0.7781 - val_loss: 1.7899 - learning_rate: 1.0000e-04
+WARNING:tensorflow:5 out of the last 5 calls to <function conv.<locals>._conv_xla at 0x000001DAB46F7240> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function conv.<locals>._conv_xla at 0x000001DAB46F68E0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+FOLD 0 DONE
+
+=== fold 0 (test: 59 images, 11 samples) ===
+                                                         acc  f1_fake  recall_fake  specificity    auc
+single view, cnn                                       0.559    0.658         1.00        0.235  0.844
+single view, cnn (validation-tuned threshold)          0.661    0.677         0.84        0.529  0.844
+single view, gnn                                       0.627    0.694         1.00        0.353  0.733
+single view, gnn (validation-tuned threshold)          0.661    0.714         1.00        0.412  0.733
+single view, hafm                                      0.661    0.714         1.00        0.412  0.818
+single view, hafm (validation-tuned threshold)         0.695    0.735         1.00        0.471  0.818
+late fusion (prob avg), identity view                  0.661    0.714         1.00        0.412  0.838
+TTA mean-logit, hafm                                   0.661    0.714         1.00        0.412  0.808
+TTA mean-logit, hafm (validation-tuned threshold)      0.661    0.714         1.00        0.412  0.808
+TTA top-k confidence (old), hafm                       0.661    0.714         1.00        0.412  0.821
+log-prob fusion, equal weights, no beam                0.661    0.714         1.00        0.412  0.868
+weighted beam + log-prob fusion (untuned)              0.661    0.714         1.00        0.412  0.860
+weighted beam + log-prob fusion + random search        0.780    0.772         0.88        0.706  0.876
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.661    0.714         1.00        0.412  0.800
+colour-statistics random forest (baseline)             0.864    0.846         0.88        0.853  0.978
+exposure iso flash random forest (shortcut)            0.831    0.833         1.00        0.706  0.941
+size file bpp random forest (shortcut)                 0.678    0.655         0.72        0.647  0.781
+
+================ aggregate over 1 fold(s): ['fold0'] ================
+
+--- IMAGE level: mean ± std over folds (test folds) ---
+                                                               acc      bal_acc      f1_fake recall_fake  specificity          auc          ece
+single view, cnn                                       0.559 ± 0.0  0.618 ± 0.0  0.658 ± 0.0   1.0 ± 0.0  0.235 ± 0.0  0.844 ± 0.0  0.381 ± 0.0
+single view, cnn (validation-tuned threshold)          0.661 ± 0.0  0.685 ± 0.0  0.677 ± 0.0  0.84 ± 0.0  0.529 ± 0.0  0.844 ± 0.0  0.381 ± 0.0
+single view, gnn                                       0.627 ± 0.0  0.676 ± 0.0  0.694 ± 0.0   1.0 ± 0.0  0.353 ± 0.0  0.733 ± 0.0  0.298 ± 0.0
+single view, gnn (validation-tuned threshold)          0.661 ± 0.0  0.706 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.412 ± 0.0  0.733 ± 0.0  0.298 ± 0.0
+single view, hafm                                      0.661 ± 0.0  0.706 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.412 ± 0.0  0.818 ± 0.0  0.209 ± 0.0
+single view, hafm (validation-tuned threshold)         0.695 ± 0.0  0.735 ± 0.0  0.735 ± 0.0   1.0 ± 0.0  0.471 ± 0.0  0.818 ± 0.0  0.209 ± 0.0
+late fusion (prob avg), identity view                  0.661 ± 0.0  0.706 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.412 ± 0.0  0.838 ± 0.0  0.299 ± 0.0
+TTA mean-logit, hafm                                   0.661 ± 0.0  0.706 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.412 ± 0.0  0.808 ± 0.0   0.21 ± 0.0
+TTA mean-logit, hafm (validation-tuned threshold)      0.661 ± 0.0  0.706 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.412 ± 0.0  0.808 ± 0.0   0.21 ± 0.0
+TTA top-k confidence (old), hafm                       0.661 ± 0.0  0.706 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.412 ± 0.0  0.821 ± 0.0  0.217 ± 0.0
+log-prob fusion, equal weights, no beam                0.661 ± 0.0  0.706 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.412 ± 0.0  0.868 ± 0.0  0.308 ± 0.0
+weighted beam + log-prob fusion (untuned)              0.661 ± 0.0  0.706 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.412 ± 0.0   0.86 ± 0.0  0.301 ± 0.0
+weighted beam + log-prob fusion + random search         0.78 ± 0.0  0.793 ± 0.0  0.772 ± 0.0  0.88 ± 0.0  0.706 ± 0.0  0.876 ± 0.0  0.221 ± 0.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.661 ± 0.0  0.706 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.412 ± 0.0    0.8 ± 0.0  0.154 ± 0.0
+colour-statistics random forest (baseline)             0.864 ± 0.0  0.866 ± 0.0  0.846 ± 0.0  0.88 ± 0.0  0.853 ± 0.0  0.978 ± 0.0  0.104 ± 0.0
+exposure iso flash random forest (shortcut)            0.831 ± 0.0  0.853 ± 0.0  0.833 ± 0.0   1.0 ± 0.0  0.706 ± 0.0  0.941 ± 0.0  0.203 ± 0.0
+size file bpp random forest (shortcut)                 0.678 ± 0.0  0.684 ± 0.0  0.655 ± 0.0  0.72 ± 0.0  0.647 ± 0.0  0.781 ± 0.0  0.268 ± 0.0
+
+--- SAMPLE level (all shots of a sample fused): mean ± std over folds (test folds) ---
+                                                               acc      bal_acc      f1_fake recall_fake  specificity          auc          ece
+single view, cnn                                       0.727 ± 0.0   0.75 ± 0.0  0.769 ± 0.0   1.0 ± 0.0    0.5 ± 0.0  0.967 ± 0.0  0.382 ± 0.0
+single view, cnn (validation-tuned threshold)          0.727 ± 0.0   0.75 ± 0.0  0.769 ± 0.0   1.0 ± 0.0    0.5 ± 0.0  0.967 ± 0.0  0.382 ± 0.0
+single view, gnn                                       0.636 ± 0.0  0.667 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.333 ± 0.0  0.667 ± 0.0  0.291 ± 0.0
+single view, gnn (validation-tuned threshold)          0.636 ± 0.0  0.667 ± 0.0  0.714 ± 0.0   1.0 ± 0.0  0.333 ± 0.0  0.667 ± 0.0  0.291 ± 0.0
+single view, hafm                                      0.636 ± 0.0  0.617 ± 0.0    0.5 ± 0.0   0.4 ± 0.0  0.833 ± 0.0  0.833 ± 0.0   0.21 ± 0.0
+single view, hafm (validation-tuned threshold)         0.636 ± 0.0  0.617 ± 0.0    0.5 ± 0.0   0.4 ± 0.0  0.833 ± 0.0  0.833 ± 0.0   0.21 ± 0.0
+late fusion (prob avg), identity view                  0.727 ± 0.0   0.75 ± 0.0  0.769 ± 0.0   1.0 ± 0.0    0.5 ± 0.0    0.8 ± 0.0  0.292 ± 0.0
+TTA mean-logit, hafm                                   0.727 ± 0.0  0.717 ± 0.0  0.667 ± 0.0   0.6 ± 0.0  0.833 ± 0.0    0.8 ± 0.0  0.211 ± 0.0
+TTA mean-logit, hafm (validation-tuned threshold)      0.727 ± 0.0  0.717 ± 0.0  0.667 ± 0.0   0.6 ± 0.0  0.833 ± 0.0    0.8 ± 0.0  0.211 ± 0.0
+TTA top-k confidence (old), hafm                       0.636 ± 0.0  0.633 ± 0.0    0.6 ± 0.0   0.6 ± 0.0  0.667 ± 0.0    0.8 ± 0.0  0.222 ± 0.0
+log-prob fusion, equal weights, no beam                0.818 ± 0.0  0.817 ± 0.0    0.8 ± 0.0   0.8 ± 0.0  0.833 ± 0.0  0.867 ± 0.0  0.301 ± 0.0
+weighted beam + log-prob fusion (untuned)              0.818 ± 0.0  0.817 ± 0.0    0.8 ± 0.0   0.8 ± 0.0  0.833 ± 0.0  0.867 ± 0.0  0.297 ± 0.0
+weighted beam + log-prob fusion + random search        0.818 ± 0.0  0.817 ± 0.0    0.8 ± 0.0   0.8 ± 0.0  0.833 ± 0.0    0.9 ± 0.0  0.216 ± 0.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.636 ± 0.0   0.65 ± 0.0  0.667 ± 0.0   0.8 ± 0.0    0.5 ± 0.0  0.767 ± 0.0   0.13 ± 0.0
+colour-statistics random forest (baseline)             0.909 ± 0.0    0.9 ± 0.0  0.889 ± 0.0   0.8 ± 0.0    1.0 ± 0.0  0.967 ± 0.0  0.098 ± 0.0
+exposure iso flash random forest (shortcut)            0.727 ± 0.0  0.733 ± 0.0  0.727 ± 0.0   0.8 ± 0.0  0.667 ± 0.0  0.933 ± 0.0  0.217 ± 0.0
+size file bpp random forest (shortcut)                 0.727 ± 0.0   0.75 ± 0.0  0.769 ± 0.0   1.0 ± 0.0    0.5 ± 0.0  0.833 ± 0.0  0.304 ± 0.0
+
+--- pooled out-of-fold, SAMPLE level, threshold 0.5 (every sample is tested exactly once) ---
+                                                         acc  bal_acc  f1_fake  recall_fake  specificity    auc
+single view, cnn                                       0.727    0.750    0.769          1.0        0.500  0.967
+single view, cnn (validation-tuned threshold)          0.727    0.750    0.769          1.0        0.500  0.967
+single view, gnn                                       0.636    0.667    0.714          1.0        0.333  0.667
+single view, gnn (validation-tuned threshold)          0.636    0.667    0.714          1.0        0.333  0.667
+single view, hafm                                      0.636    0.617    0.500          0.4        0.833  0.833
+single view, hafm (validation-tuned threshold)         0.636    0.617    0.500          0.4        0.833  0.833
+late fusion (prob avg), identity view                  0.727    0.750    0.769          1.0        0.500  0.800
+TTA mean-logit, hafm                                   0.727    0.717    0.667          0.6        0.833  0.800
+TTA mean-logit, hafm (validation-tuned threshold)      0.727    0.717    0.667          0.6        0.833  0.800
+TTA top-k confidence (old), hafm                       0.636    0.633    0.600          0.6        0.667  0.800
+log-prob fusion, equal weights, no beam                0.818    0.817    0.800          0.8        0.833  0.867
+weighted beam + log-prob fusion (untuned)              0.818    0.817    0.800          0.8        0.833  0.867
+weighted beam + log-prob fusion + random search        0.818    0.817    0.800          0.8        0.833  0.900
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.636    0.650    0.667          0.8        0.500  0.767
+colour-statistics random forest (baseline)             0.909    0.900    0.889          0.8        1.000  0.967
+exposure iso flash random forest (shortcut)            0.727    0.733    0.727          0.8        0.667  0.933
+size file bpp random forest (shortcut)                 0.727    0.750    0.769          1.0        0.500  0.833
+
+--- camera x class counts across held-out test folds ---
+          camera  y  n_images  n_groups
+samsung SM-G973F  0        29         5
+samsung SM-G973F  1        10         2
+samsung SM-J600G  0         5         1
+samsung SM-J600G  1        15         3
+
+--- camera: pooled test images (threshold adjusted using validation) ---
+                                                                          acc  bal_acc  recall_fake  specificity    auc  n_groups
+camera           method                                                                                                          
+samsung SM-G973F PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.615    0.741        1.000        0.483  0.907         7
+                 TTA mean-logit, hafm                                   0.615    0.741        1.000        0.483  1.000         7
+                 TTA mean-logit, hafm (validation-tuned threshold)      0.615    0.741        1.000        0.483  1.000         7
+                 TTA top-k confidence (old), hafm                       0.615    0.741        1.000        0.483  1.000         7
+                 colour-statistics random forest (baseline)             0.872    0.914        1.000        0.828  0.990         7
+                 exposure iso flash random forest (shortcut)            0.744    0.828        1.000        0.655  0.828         7
+                 late fusion (prob avg), identity view                  0.615    0.741        1.000        0.483  0.921         7
+                 log-prob fusion, equal weights, no beam                0.615    0.741        1.000        0.483  1.000         7
+                 single view, cnn                                       0.462    0.638        1.000        0.276  0.897         7
+                 single view, cnn (validation-tuned threshold)          0.667    0.710        0.800        0.621  0.897         7
+                 single view, gnn                                       0.564    0.707        1.000        0.414  0.807         7
+                 single view, gnn (validation-tuned threshold)          0.615    0.741        1.000        0.483  0.807         7
+                 single view, hafm                                      0.615    0.741        1.000        0.483  0.931         7
+                 single view, hafm (validation-tuned threshold)         0.667    0.776        1.000        0.552  0.931         7
+                 size file bpp random forest (shortcut)                 0.692    0.793        1.000        0.586  0.900         7
+                 weighted beam + log-prob fusion (untuned)              0.615    0.741        1.000        0.483  1.000         7
+                 weighted beam + log-prob fusion + random search        0.872    0.914        1.000        0.828  1.000         7
+samsung SM-J600G PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.750    0.500        1.000        0.000  0.467         4
+                 TTA mean-logit, hafm                                   0.750    0.500        1.000        0.000  0.333         4
+                 TTA mean-logit, hafm (validation-tuned threshold)      0.750    0.500        1.000        0.000  0.333         4
+                 TTA top-k confidence (old), hafm                       0.750    0.500        1.000        0.000  0.333         4
+                 colour-statistics random forest (baseline)             0.850    0.900        0.800        1.000  1.000         4
+                 exposure iso flash random forest (shortcut)            1.000    1.000        1.000        1.000  1.000         4
+                 late fusion (prob avg), identity view                  0.750    0.500        1.000        0.000  0.387         4
+                 log-prob fusion, equal weights, no beam                0.750    0.500        1.000        0.000  0.333         4
+                 single view, cnn                                       0.750    0.500        1.000        0.000  0.560         4
+                 single view, cnn (validation-tuned threshold)          0.650    0.433        0.867        0.000  0.560         4
+                 single view, gnn                                       0.750    0.500        1.000        0.000  0.453         4
+                 single view, gnn (validation-tuned threshold)          0.750    0.500        1.000        0.000  0.453         4
+                 single view, hafm                                      0.750    0.500        1.000        0.000  0.347         4
+                 single view, hafm (validation-tuned threshold)         0.750    0.500        1.000        0.000  0.347         4
+                 size file bpp random forest (shortcut)                 0.650    0.767        0.533        1.000  1.000         4
+                 weighted beam + log-prob fusion (untuned)              0.750    0.500        1.000        0.000  0.333         4
+                 weighted beam + log-prob fusion + random search        0.600    0.400        0.800        0.000  0.333         4
+
+--- camera: pooled test samples (threshold adjusted using validation) ---
+                                                                          acc  bal_acc  recall_fake  specificity    auc  n_groups
+camera           method                                                                                                          
+samsung SM-G973F PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.714    0.800        1.000          0.6  1.000         7
+                 TTA mean-logit, hafm                                   1.000    1.000        1.000          1.0  1.000         7
+                 TTA mean-logit, hafm (validation-tuned threshold)      1.000    1.000        1.000          1.0  1.000         7
+                 TTA top-k confidence (old), hafm                       0.857    0.900        1.000          0.8  1.000         7
+                 colour-statistics random forest (baseline)             1.000    1.000        1.000          1.0  1.000         7
+                 exposure iso flash random forest (shortcut)            0.571    0.550        0.500          0.6  0.800         7
+                 late fusion (prob avg), identity view                  0.714    0.800        1.000          0.6  0.900         7
+                 log-prob fusion, equal weights, no beam                1.000    1.000        1.000          1.0  1.000         7
+                 single view, cnn                                       0.714    0.800        1.000          0.6  1.000         7
+                 single view, cnn (validation-tuned threshold)          0.714    0.800        1.000          0.6  1.000         7
+                 single view, gnn                                       0.571    0.700        1.000          0.4  0.800         7
+                 single view, gnn (validation-tuned threshold)          0.571    0.700        1.000          0.4  0.800         7
+                 single view, hafm                                      0.857    0.750        0.500          1.0  1.000         7
+                 single view, hafm (validation-tuned threshold)         0.857    0.750        0.500          1.0  1.000         7
+                 size file bpp random forest (shortcut)                 0.571    0.700        1.000          0.4  1.000         7
+                 weighted beam + log-prob fusion (untuned)              1.000    1.000        1.000          1.0  1.000         7
+                 weighted beam + log-prob fusion + random search        1.000    1.000        1.000          1.0  1.000         7
+samsung SM-J600G PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.500    0.333        0.667          0.0  0.333         4
+                 TTA mean-logit, hafm                                   0.250    0.167        0.333          0.0  0.333         4
+                 TTA mean-logit, hafm (validation-tuned threshold)      0.250    0.167        0.333          0.0  0.333         4
+                 TTA top-k confidence (old), hafm                       0.250    0.167        0.333          0.0  0.333         4
+                 colour-statistics random forest (baseline)             0.750    0.833        0.667          1.0  1.000         4
+                 exposure iso flash random forest (shortcut)            1.000    1.000        1.000          1.0  1.000         4
+                 late fusion (prob avg), identity view                  0.750    0.500        1.000          0.0  0.333         4
+                 log-prob fusion, equal weights, no beam                0.500    0.333        0.667          0.0  0.333         4
+                 single view, cnn                                       0.750    0.500        1.000          0.0  0.667         4
+                 single view, cnn (validation-tuned threshold)          0.750    0.500        1.000          0.0  0.667         4
+                 single view, gnn                                       0.750    0.500        1.000          0.0  0.333         4
+                 single view, gnn (validation-tuned threshold)          0.750    0.500        1.000          0.0  0.333         4
+                 single view, hafm                                      0.250    0.167        0.333          0.0  0.333         4
+                 single view, hafm (validation-tuned threshold)         0.250    0.167        0.333          0.0  0.333         4
+                 size file bpp random forest (shortcut)                 1.000    1.000        1.000          1.0  1.000         4
+                 weighted beam + log-prob fusion (untuned)              0.500    0.333        0.667          0.0  0.333         4
+                 weighted beam + log-prob fusion + random search        0.500    0.333        0.667          0.0  0.333         4
+
+--- J600G flash: pooled test images (threshold adjusted using validation) ---
+                                                                     acc  bal_acc  recall_fake  specificity   auc  n_groups
+J600G flash method                                                                                                         
+off         PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.667     0.50          1.0          0.0  0.20         3
+            TTA mean-logit, hafm                                   0.667     0.50          1.0          0.0  0.00         3
+            TTA mean-logit, hafm (validation-tuned threshold)      0.667     0.50          1.0          0.0  0.00         3
+            TTA top-k confidence (old), hafm                       0.667     0.50          1.0          0.0  0.00         3
+            colour-statistics random forest (baseline)             0.800     0.85          0.7          1.0  1.00         3
+            exposure iso flash random forest (shortcut)            1.000     1.00          1.0          1.0  1.00         3
+            late fusion (prob avg), identity view                  0.667     0.50          1.0          0.0  0.12         3
+            log-prob fusion, equal weights, no beam                0.667     0.50          1.0          0.0  0.00         3
+            single view, cnn                                       0.667     0.50          1.0          0.0  0.48         3
+            single view, cnn (validation-tuned threshold)          0.533     0.40          0.8          0.0  0.48         3
+            single view, gnn                                       0.667     0.50          1.0          0.0  0.26         3
+            single view, gnn (validation-tuned threshold)          0.667     0.50          1.0          0.0  0.26         3
+            single view, hafm                                      0.667     0.50          1.0          0.0  0.02         3
+            single view, hafm (validation-tuned threshold)         0.667     0.50          1.0          0.0  0.02         3
+            size file bpp random forest (shortcut)                 0.533     0.65          0.3          1.0  1.00         3
+            weighted beam + log-prob fusion (untuned)              0.667     0.50          1.0          0.0  0.00         3
+            weighted beam + log-prob fusion + random search        0.467     0.35          0.7          0.0  0.00         3
+on          PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000     0.50          1.0          0.0   NaN         1
+            TTA mean-logit, hafm                                   1.000     0.50          1.0          0.0   NaN         1
+            TTA mean-logit, hafm (validation-tuned threshold)      1.000     0.50          1.0          0.0   NaN         1
+            TTA top-k confidence (old), hafm                       1.000     0.50          1.0          0.0   NaN         1
+            colour-statistics random forest (baseline)             1.000     0.50          1.0          0.0   NaN         1
+            exposure iso flash random forest (shortcut)            1.000     0.50          1.0          0.0   NaN         1
+            late fusion (prob avg), identity view                  1.000     0.50          1.0          0.0   NaN         1
+            log-prob fusion, equal weights, no beam                1.000     0.50          1.0          0.0   NaN         1
+            single view, cnn                                       1.000     0.50          1.0          0.0   NaN         1
+            single view, cnn (validation-tuned threshold)          1.000     0.50          1.0          0.0   NaN         1
+            single view, gnn                                       1.000     0.50          1.0          0.0   NaN         1
+            single view, gnn (validation-tuned threshold)          1.000     0.50          1.0          0.0   NaN         1
+            single view, hafm                                      1.000     0.50          1.0          0.0   NaN         1
+            single view, hafm (validation-tuned threshold)         1.000     0.50          1.0          0.0   NaN         1
+            size file bpp random forest (shortcut)                 1.000     0.50          1.0          0.0   NaN         1
+            weighted beam + log-prob fusion (untuned)              1.000     0.50          1.0          0.0   NaN         1
+            weighted beam + log-prob fusion + random search        1.000     0.50          1.0          0.0   NaN         1
+
+--- J600G flash: pooled test samples (threshold adjusted using validation) ---
+                                                                     acc  bal_acc  recall_fake  specificity  auc  n_groups
+J600G flash method                                                                                                        
+off         PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.333     0.25          0.5          0.0  0.0         3
+            TTA mean-logit, hafm                                   0.000     0.00          0.0          0.0  0.0         3
+            TTA mean-logit, hafm (validation-tuned threshold)      0.000     0.00          0.0          0.0  0.0         3
+            TTA top-k confidence (old), hafm                       0.000     0.00          0.0          0.0  0.0         3
+            colour-statistics random forest (baseline)             0.667     0.75          0.5          1.0  1.0         3
+            exposure iso flash random forest (shortcut)            1.000     1.00          1.0          1.0  1.0         3
+            late fusion (prob avg), identity view                  0.667     0.50          1.0          0.0  0.0         3
+            log-prob fusion, equal weights, no beam                0.333     0.25          0.5          0.0  0.0         3
+            single view, cnn                                       0.667     0.50          1.0          0.0  0.5         3
+            single view, cnn (validation-tuned threshold)          0.667     0.50          1.0          0.0  0.5         3
+            single view, gnn                                       0.667     0.50          1.0          0.0  0.0         3
+            single view, gnn (validation-tuned threshold)          0.667     0.50          1.0          0.0  0.0         3
+            single view, hafm                                      0.000     0.00          0.0          0.0  0.0         3
+            single view, hafm (validation-tuned threshold)         0.000     0.00          0.0          0.0  0.0         3
+            size file bpp random forest (shortcut)                 1.000     1.00          1.0          1.0  1.0         3
+            weighted beam + log-prob fusion (untuned)              0.333     0.25          0.5          0.0  0.0         3
+            weighted beam + log-prob fusion + random search        0.333     0.25          0.5          0.0  0.0         3
+on          PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000     0.50          1.0          0.0  NaN         1
+            TTA mean-logit, hafm                                   1.000     0.50          1.0          0.0  NaN         1
+            TTA mean-logit, hafm (validation-tuned threshold)      1.000     0.50          1.0          0.0  NaN         1
+            TTA top-k confidence (old), hafm                       1.000     0.50          1.0          0.0  NaN         1
+            colour-statistics random forest (baseline)             1.000     0.50          1.0          0.0  NaN         1
+            exposure iso flash random forest (shortcut)            1.000     0.50          1.0          0.0  NaN         1
+            late fusion (prob avg), identity view                  1.000     0.50          1.0          0.0  NaN         1
+            log-prob fusion, equal weights, no beam                1.000     0.50          1.0          0.0  NaN         1
+            single view, cnn                                       1.000     0.50          1.0          0.0  NaN         1
+            single view, cnn (validation-tuned threshold)          1.000     0.50          1.0          0.0  NaN         1
+            single view, gnn                                       1.000     0.50          1.0          0.0  NaN         1
+            single view, gnn (validation-tuned threshold)          1.000     0.50          1.0          0.0  NaN         1
+            single view, hafm                                      1.000     0.50          1.0          0.0  NaN         1
+            single view, hafm (validation-tuned threshold)         1.000     0.50          1.0          0.0  NaN         1
+            size file bpp random forest (shortcut)                 1.000     0.50          1.0          0.0  NaN         1
+            weighted beam + log-prob fusion (untuned)              1.000     0.50          1.0          0.0  NaN         1
+            weighted beam + log-prob fusion + random search        1.000     0.50          1.0          0.0  NaN         1
+
+--- SM-J600G fake-only pooled test recall by image and sample ---
+ level              subgroup                                                method  n_fake_images  n_fake_groups  recall_fake  recall_fake_lower_95  recall_fake_upper_95
+ image             flash_off PROPOSED: Wombat-OA + weighted beam + log-prob fusion           10.0              2     1.000000                   1.0                   1.0
+sample             flash_off PROPOSED: Wombat-OA + weighted beam + log-prob fusion            NaN              2     0.500000                   0.0                   1.0
+ image              flash_on PROPOSED: Wombat-OA + weighted beam + log-prob fusion            5.0              1     1.000000                   1.0                   1.0
+sample              flash_on PROPOSED: Wombat-OA + weighted beam + log-prob fusion            NaN              1     1.000000                   1.0                   1.0
+ image            iso_le_100 PROPOSED: Wombat-OA + weighted beam + log-prob fusion           15.0              3     1.000000                   1.0                   1.0
+sample            iso_le_100 PROPOSED: Wombat-OA + weighted beam + log-prob fusion            NaN              3     0.666667                   0.0                   1.0
+ image iso_gt_100_or_missing PROPOSED: Wombat-OA + weighted beam + log-prob fusion            0.0              0          NaN                   NaN                   NaN
+sample iso_gt_100_or_missing PROPOSED: Wombat-OA + weighted beam + log-prob fusion            NaN              0          NaN                   NaN                   NaN
+exit=0

@@ -1,0 +1,205 @@
+method,metric,lower_95,upper_95
+"single view, cnn",acc,0.9538461538461539,1.0
+"single view, cnn",bal_acc,0.95,1.0
+"single view, cnn",precision,1.0,1.0
+"single view, cnn",recall_fake,0.9,1.0
+"single view, cnn",specificity,1.0,1.0
+"single view, cnn",f1_fake,0.9473684210526316,1.0
+"single view, cnn",auc,1.0,1.0
+"single view, cnn",ece,0.00032864281008817046,0.038217622156326576
+"single view, cnn",nll,0.0003287576542335886,0.05249438930966351
+"single view, cnn",brier,2.7263443866465514e-07,0.016697310170839086
+"single view, cnn",fn,0.0,3.0
+"single view, cnn",fp,0.0,0.0
+"single view, cnn (validation-tuned threshold)",acc,1.0,1.0
+"single view, cnn (validation-tuned threshold)",bal_acc,1.0,1.0
+"single view, cnn (validation-tuned threshold)",precision,1.0,1.0
+"single view, cnn (validation-tuned threshold)",recall_fake,1.0,1.0
+"single view, cnn (validation-tuned threshold)",specificity,1.0,1.0
+"single view, cnn (validation-tuned threshold)",f1_fake,1.0,1.0
+"single view, cnn (validation-tuned threshold)",auc,1.0,1.0
+"single view, cnn (validation-tuned threshold)",ece,0.00032864281008817046,0.038217622156326576
+"single view, cnn (validation-tuned threshold)",nll,0.0003287576542335886,0.05249438930966351
+"single view, cnn (validation-tuned threshold)",brier,2.7263443866465514e-07,0.016697310170839086
+"single view, cnn (validation-tuned threshold)",fn,0.0,0.0
+"single view, cnn (validation-tuned threshold)",fp,0.0,0.0
+"single view, gnn",acc,0.9538461538461539,1.0
+"single view, gnn",bal_acc,0.95,1.0
+"single view, gnn",precision,1.0,1.0
+"single view, gnn",recall_fake,0.9,1.0
+"single view, gnn",specificity,1.0,1.0
+"single view, gnn",f1_fake,0.9473684210526316,1.0
+"single view, gnn",auc,0.9999999999999999,1.0
+"single view, gnn",ece,0.0004545340484652955,0.04139736923048846
+"single view, gnn",nll,0.0004547212990207929,0.08071035598664121
+"single view, gnn",brier,3.375561204432283e-07,0.030376365523033196
+"single view, gnn",fn,0.0,3.0
+"single view, gnn",fp,0.0,0.0
+"single view, gnn (validation-tuned threshold)",acc,0.9538461538461539,1.0
+"single view, gnn (validation-tuned threshold)",bal_acc,0.95,1.0
+"single view, gnn (validation-tuned threshold)",precision,1.0,1.0
+"single view, gnn (validation-tuned threshold)",recall_fake,0.9,1.0
+"single view, gnn (validation-tuned threshold)",specificity,1.0,1.0
+"single view, gnn (validation-tuned threshold)",f1_fake,0.9473684210526316,1.0
+"single view, gnn (validation-tuned threshold)",auc,0.9999999999999999,1.0
+"single view, gnn (validation-tuned threshold)",ece,0.0004545340484652955,0.04139736923048846
+"single view, gnn (validation-tuned threshold)",nll,0.0004547212990207929,0.08071035598664121
+"single view, gnn (validation-tuned threshold)",brier,3.375561204432283e-07,0.030376365523033196
+"single view, gnn (validation-tuned threshold)",fn,0.0,3.0
+"single view, gnn (validation-tuned threshold)",fp,0.0,0.0
+"single view, hafm",acc,1.0,1.0
+"single view, hafm",bal_acc,1.0,1.0
+"single view, hafm",precision,1.0,1.0
+"single view, hafm",recall_fake,1.0,1.0
+"single view, hafm",specificity,1.0,1.0
+"single view, hafm",f1_fake,1.0,1.0
+"single view, hafm",auc,0.9999999999999999,1.0
+"single view, hafm",ece,6.684153780112795e-05,0.022328683940062412
+"single view, hafm",nll,6.68230585148859e-05,0.02912062471163394
+"single view, hafm",brier,1.0815620239363461e-08,0.009317217474749145
+"single view, hafm",fn,0.0,0.0
+"single view, hafm",fp,0.0,0.0
+"single view, hafm (validation-tuned threshold)",acc,1.0,1.0
+"single view, hafm (validation-tuned threshold)",bal_acc,1.0,1.0
+"single view, hafm (validation-tuned threshold)",precision,1.0,1.0
+"single view, hafm (validation-tuned threshold)",recall_fake,1.0,1.0
+"single view, hafm (validation-tuned threshold)",specificity,1.0,1.0
+"single view, hafm (validation-tuned threshold)",f1_fake,1.0,1.0
+"single view, hafm (validation-tuned threshold)",auc,0.9999999999999999,1.0
+"single view, hafm (validation-tuned threshold)",ece,6.684153780112795e-05,0.022328683940062412
+"single view, hafm (validation-tuned threshold)",nll,6.68230585148859e-05,0.02912062471163394
+"single view, hafm (validation-tuned threshold)",brier,1.0815620239363461e-08,0.009317217474749145
+"single view, hafm (validation-tuned threshold)",fn,0.0,0.0
+"single view, hafm (validation-tuned threshold)",fp,0.0,0.0
+"late fusion (prob avg), identity view",acc,0.9538461538461539,1.0
+"late fusion (prob avg), identity view",bal_acc,0.95,1.0
+"late fusion (prob avg), identity view",precision,1.0,1.0
+"late fusion (prob avg), identity view",recall_fake,0.9,1.0
+"late fusion (prob avg), identity view",specificity,1.0,1.0
+"late fusion (prob avg), identity view",f1_fake,0.9473684210526316,1.0
+"late fusion (prob avg), identity view",auc,1.0,1.0
+"late fusion (prob avg), identity view",ece,0.0002912154551058148,0.03400199804956523
+"late fusion (prob avg), identity view",nll,0.0002912659277857389,0.049867140453328684
+"late fusion (prob avg), identity view",brier,1.53509644081592e-07,0.0176988280883079
+"late fusion (prob avg), identity view",fn,0.0,3.0
+"late fusion (prob avg), identity view",fp,0.0,0.0
+"TTA mean-logit, hafm",acc,0.9538461538461539,1.0
+"TTA mean-logit, hafm",bal_acc,0.95,1.0
+"TTA mean-logit, hafm",precision,1.0,1.0
+"TTA mean-logit, hafm",recall_fake,0.9,1.0
+"TTA mean-logit, hafm",specificity,1.0,1.0
+"TTA mean-logit, hafm",f1_fake,0.9473684210526316,1.0
+"TTA mean-logit, hafm",auc,1.0,1.0
+"TTA mean-logit, hafm",ece,6.368774733206151e-05,0.041447996068208544
+"TTA mean-logit, hafm",nll,6.367581001215355e-05,0.052942164092464106
+"TTA mean-logit, hafm",brier,8.381733317129165e-09,0.01513786040680268
+"TTA mean-logit, hafm",fn,0.0,3.0
+"TTA mean-logit, hafm",fp,0.0,0.0
+"TTA mean-logit, hafm (validation-tuned threshold)",acc,1.0,1.0
+"TTA mean-logit, hafm (validation-tuned threshold)",bal_acc,1.0,1.0
+"TTA mean-logit, hafm (validation-tuned threshold)",precision,1.0,1.0
+"TTA mean-logit, hafm (validation-tuned threshold)",recall_fake,1.0,1.0
+"TTA mean-logit, hafm (validation-tuned threshold)",specificity,1.0,1.0
+"TTA mean-logit, hafm (validation-tuned threshold)",f1_fake,1.0,1.0
+"TTA mean-logit, hafm (validation-tuned threshold)",auc,1.0,1.0
+"TTA mean-logit, hafm (validation-tuned threshold)",ece,6.368774733206151e-05,0.041447996068208544
+"TTA mean-logit, hafm (validation-tuned threshold)",nll,6.367581001215355e-05,0.052942164092464106
+"TTA mean-logit, hafm (validation-tuned threshold)",brier,8.381733317129165e-09,0.01513786040680268
+"TTA mean-logit, hafm (validation-tuned threshold)",fn,0.0,0.0
+"TTA mean-logit, hafm (validation-tuned threshold)",fp,0.0,0.0
+"TTA top-k confidence (old), hafm",acc,0.9538461538461539,1.0
+"TTA top-k confidence (old), hafm",bal_acc,0.95,1.0
+"TTA top-k confidence (old), hafm",precision,1.0,1.0
+"TTA top-k confidence (old), hafm",recall_fake,0.9,1.0
+"TTA top-k confidence (old), hafm",specificity,1.0,1.0
+"TTA top-k confidence (old), hafm",f1_fake,0.9473684210526316,1.0
+"TTA top-k confidence (old), hafm",auc,1.0,1.0
+"TTA top-k confidence (old), hafm",ece,4.150241533912216e-05,0.03821015858561552
+"TTA top-k confidence (old), hafm",nll,4.148971666985255e-05,0.04990542041307512
+"TTA top-k confidence (old), hafm",brier,3.773518259820023e-09,0.015551393296311975
+"TTA top-k confidence (old), hafm",fn,0.0,3.0
+"TTA top-k confidence (old), hafm",fp,0.0,0.0
+"log-prob fusion, equal weights, no beam",acc,1.0,1.0
+"log-prob fusion, equal weights, no beam",bal_acc,1.0,1.0
+"log-prob fusion, equal weights, no beam",precision,1.0,1.0
+"log-prob fusion, equal weights, no beam",recall_fake,1.0,1.0
+"log-prob fusion, equal weights, no beam",specificity,1.0,1.0
+"log-prob fusion, equal weights, no beam",f1_fake,1.0,1.0
+"log-prob fusion, equal weights, no beam",auc,1.0,1.0
+"log-prob fusion, equal weights, no beam",ece,0.00018460211059181556,0.047489794236249654
+"log-prob fusion, equal weights, no beam",nll,0.00018464060568966,0.0576183127985286
+"log-prob fusion, equal weights, no beam",brier,6.5815318628065e-08,0.014479059679245274
+"log-prob fusion, equal weights, no beam",fn,0.0,0.0
+"log-prob fusion, equal weights, no beam",fp,0.0,0.0
+weighted beam + log-prob fusion (untuned),acc,1.0,1.0
+weighted beam + log-prob fusion (untuned),bal_acc,1.0,1.0
+weighted beam + log-prob fusion (untuned),precision,1.0,1.0
+weighted beam + log-prob fusion (untuned),recall_fake,1.0,1.0
+weighted beam + log-prob fusion (untuned),specificity,1.0,1.0
+weighted beam + log-prob fusion (untuned),f1_fake,1.0,1.0
+weighted beam + log-prob fusion (untuned),auc,1.0,1.0
+weighted beam + log-prob fusion (untuned),ece,0.00022974765205486915,0.059818921358456505
+weighted beam + log-prob fusion (untuned),nll,0.00022981322954498655,0.07266384323004454
+weighted beam + log-prob fusion (untuned),brier,1.1449420013622377e-07,0.01889736888408628
+weighted beam + log-prob fusion (untuned),fn,0.0,0.0
+weighted beam + log-prob fusion (untuned),fp,0.0,0.0
+weighted beam + log-prob fusion + random search,acc,1.0,1.0
+weighted beam + log-prob fusion + random search,bal_acc,1.0,1.0
+weighted beam + log-prob fusion + random search,precision,1.0,1.0
+weighted beam + log-prob fusion + random search,recall_fake,1.0,1.0
+weighted beam + log-prob fusion + random search,specificity,1.0,1.0
+weighted beam + log-prob fusion + random search,f1_fake,1.0,1.0
+weighted beam + log-prob fusion + random search,auc,1.0,1.0
+weighted beam + log-prob fusion + random search,ece,1.3287586720795885e-39,0.011817483219981184
+weighted beam + log-prob fusion + random search,nll,1.0000000494736474e-07,0.013651257213728602
+weighted beam + log-prob fusion + random search,brier,3.0691525868231046e-77,0.0030258080448906685
+weighted beam + log-prob fusion + random search,fn,0.0,0.0
+weighted beam + log-prob fusion + random search,fp,0.0,0.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,acc,0.9538461538461539,1.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,bal_acc,0.95,1.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,precision,1.0,1.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,recall_fake,0.9,1.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,specificity,1.0,1.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,f1_fake,0.9473684210526316,1.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,auc,1.0,1.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,ece,7.5494797946996705e-115,0.04355945621683515
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,nll,1.0000000494736474e-07,0.13285989079165436
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,brier,1.6764848188647766e-227,0.04111090156130486
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,fn,0.0,3.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,fp,0.0,0.0
+colour-statistics random forest (baseline),acc,0.6153846153846154,1.0
+colour-statistics random forest (baseline),bal_acc,0.6125,1.0
+colour-statistics random forest (baseline),precision,0.5,1.0
+colour-statistics random forest (baseline),recall_fake,0.5,1.0
+colour-statistics random forest (baseline),specificity,0.5,1.0
+colour-statistics random forest (baseline),f1_fake,0.5,1.0
+colour-statistics random forest (baseline),auc,0.806,1.0
+colour-statistics random forest (baseline),ece,0.09622999629167227,0.27084559904969147
+colour-statistics random forest (baseline),nll,0.1592752822118015,0.503953478894908
+colour-statistics random forest (baseline),brier,0.03362533053898452,0.17495234752730243
+colour-statistics random forest (baseline),fn,0.0,15.0
+colour-statistics random forest (baseline),fp,0.0,15.0
+exposure iso flash random forest (shortcut),acc,0.5384615384615384,1.0
+exposure iso flash random forest (shortcut),bal_acc,0.5166666666666666,1.0
+exposure iso flash random forest (shortcut),precision,0.375,1.0
+exposure iso flash random forest (shortcut),recall_fake,0.5,1.0
+exposure iso flash random forest (shortcut),specificity,0.3333333333333333,1.0
+exposure iso flash random forest (shortcut),f1_fake,0.4444444444444445,1.0
+exposure iso flash random forest (shortcut),auc,0.7142857142857143,1.0
+exposure iso flash random forest (shortcut),ece,0.009218811384843107,0.39640573656860717
+exposure iso flash random forest (shortcut),nll,0.009331721377754574,1.1981085289584439
+exposure iso flash random forest (shortcut),brier,0.00022161602771233864,0.34944462055330616
+exposure iso flash random forest (shortcut),fn,0.0,15.0
+exposure iso flash random forest (shortcut),fp,0.0,25.0
+size file bpp random forest (shortcut),acc,0.6307692307692307,0.9846153846153847
+size file bpp random forest (shortcut),bal_acc,0.6174791666666666,0.9818181818181818
+size file bpp random forest (shortcut),precision,0.75,1.0
+size file bpp random forest (shortcut),recall_fake,0.26666666666666666,1.0
+size file bpp random forest (shortcut),specificity,0.9139285714285714,1.0
+size file bpp random forest (shortcut),f1_fake,0.4137046861184792,0.974390243902439
+size file bpp random forest (shortcut),auc,0.9504642857142859,1.0
+size file bpp random forest (shortcut),ece,0.06431104744460787,0.29961811312831177
+size file bpp random forest (shortcut),nll,0.1013816433466685,0.4678041669956742
+size file bpp random forest (shortcut),brier,0.02772437273123456,0.17110937269914703
+size file bpp random forest (shortcut),fn,0.0,23.024999999999977
+size file bpp random forest (shortcut),fp,0.0,3.0

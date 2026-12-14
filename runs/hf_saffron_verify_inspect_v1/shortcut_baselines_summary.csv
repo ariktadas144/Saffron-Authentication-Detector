@@ -1,0 +1,5 @@
+features,task,mean,std
+colour,3class_accuracy,0.5284,0.0752
+colour,adulterated_vs_rest,0.7508,0.0997
+size,3class_accuracy,0.5132,0.0688
+size,adulterated_vs_rest,0.7067,0.0755

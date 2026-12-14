@@ -1,0 +1,60 @@
+setup,camera,method,fpr,tpr,auc
+ours_only,samsung SM-G973F,Proposed,0.0,0.0,1.0
+ours_only,samsung SM-G973F,Proposed,0.0,0.75,1.0
+ours_only,samsung SM-G973F,Proposed,0.0,1.0,1.0
+ours_only,samsung SM-G973F,Proposed,0.058823529411764705,1.0,1.0
+ours_only,samsung SM-G973F,Proposed,0.8235294117647058,1.0,1.0
+ours_only,samsung SM-G973F,Proposed,1.0,1.0,1.0
+ours_only,samsung SM-G973F,Colour baseline,0.0,0.0,0.9926470588235294
+ours_only,samsung SM-G973F,Colour baseline,0.0,0.125,0.9926470588235294
+ours_only,samsung SM-G973F,Colour baseline,0.0,0.875,0.9926470588235294
+ours_only,samsung SM-G973F,Colour baseline,0.058823529411764705,0.875,0.9926470588235294
+ours_only,samsung SM-G973F,Colour baseline,0.058823529411764705,1.0,0.9926470588235294
+ours_only,samsung SM-G973F,Colour baseline,1.0,1.0,0.9926470588235294
+ours_only,samsung SM-G973F,EXIF-only baseline,0.0,0.0,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.058823529411764705,0.0,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.058823529411764705,0.125,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.11764705882352941,0.125,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.17647058823529413,0.25,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.17647058823529413,0.375,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.29411764705882354,0.375,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.29411764705882354,0.625,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.35294117647058826,0.625,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.35294117647058826,0.875,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.4117647058823529,0.875,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.4117647058823529,1.0,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.6470588235294118,1.0,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.7647058823529411,1.0,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,0.8823529411764706,1.0,0.7389705882352942
+ours_only,samsung SM-G973F,EXIF-only baseline,1.0,1.0,0.7389705882352942
+ours_only,samsung SM-J600G,Proposed,0.0,0.0,1.0
+ours_only,samsung SM-J600G,Proposed,0.0,0.75,1.0
+ours_only,samsung SM-J600G,Proposed,0.0,1.0,1.0
+ours_only,samsung SM-J600G,Proposed,0.3333333333333333,1.0,1.0
+ours_only,samsung SM-J600G,Proposed,1.0,1.0,1.0
+ours_only,samsung SM-J600G,Colour baseline,0.0,0.0,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.0,0.05,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.0,0.5,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.08333333333333333,0.5,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.08333333333333333,0.7,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.16666666666666666,0.7,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.16666666666666666,0.75,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.25,0.75,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.25,0.8,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.5,0.8,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.5,0.95,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.75,0.95,0.85
+ours_only,samsung SM-J600G,Colour baseline,0.75,1.0,0.85
+ours_only,samsung SM-J600G,Colour baseline,1.0,1.0,0.85
+ours_only,samsung SM-J600G,EXIF-only baseline,0.0,0.0,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,0.0,0.15,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,0.0,0.25,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,0.0,0.4,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,0.0,0.65,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,0.0,0.7,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,0.0,0.85,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,0.0,1.0,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,0.16666666666666666,1.0,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,0.25,1.0,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,0.6666666666666666,1.0,1.0
+ours_only,samsung SM-J600G,EXIF-only baseline,1.0,1.0,1.0

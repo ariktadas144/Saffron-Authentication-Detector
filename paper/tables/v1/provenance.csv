@@ -1,0 +1,4 @@
+setup,run,manifest,seed,img_size,imagenet,capture_invariant,git_commit
+ours_only,cv_imagenet_v1,data/manifest.csv,42,256,True,False,not recorded in run folder
+sdb_trainonly,cv_sdb_trainonly_v1,external_data/manifests/manifest_sdb_trainonly.csv,42,256,True,False,e3511becbfe0b14e34945fdbf22dce4e38ae2983
+sdb_loro_taliouine,cv_sdb_loro_taliouine_v1,external_data/manifests/manifest_sdb_loro_taliouine_trainonly.csv,42,256,True,False,f3d6f2f4c9cf2fbff66de1e717ade7131d953e02

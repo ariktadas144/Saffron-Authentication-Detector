@@ -1,11 +1,11 @@
-﻿{
+{
   "permissions": {
     "allow": [
       "Bash(python scripts/*)",
       "Bash(python -m pytest*)",
       "Bash(git status)",
-      "Bash(git diff*)",
-      "Bash(git log*)",
+      "Bash(git diff)",
+      "Bash(git log)",
       "Bash(git add*)",
       "Bash(git commit*)",
       "Read(runs/**)",
@@ -23,3 +23,4 @@
     ]
   }
 }
+

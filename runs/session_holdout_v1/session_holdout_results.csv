@@ -1,0 +1,7 @@
+direction,method,auc_sample
+2021-04-05_to_2021-04-06,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,0.8
+2021-04-05_to_2021-04-06,colour-statistics random forest (baseline),1.0
+2021-04-05_to_2021-04-06,exposure iso flash random forest (shortcut),0.5
+2021-04-06_to_2021-04-05,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,0.7
+2021-04-06_to_2021-04-05,colour-statistics random forest (baseline),1.0
+2021-04-06_to_2021-04-05,exposure iso flash random forest (shortcut),0.5

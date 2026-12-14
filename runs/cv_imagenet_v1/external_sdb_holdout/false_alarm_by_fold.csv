@@ -1,0 +1,41 @@
+fold,method,level,n,threshold,false_alarms,false_alarm_rate
+0,"single view, cnn",image,64,0.5,46,0.71875
+0,"single view, cnn",sample,56,0.15350576727236862,56,1.0
+0,"single view, gnn",image,64,0.5,0,0.0
+0,"single view, gnn",sample,56,0.18119788109210655,8,0.14285714285714285
+0,"single view, hafm",image,64,0.5,0,0.0
+0,"single view, hafm",sample,56,0.14646052333484696,5,0.08928571428571429
+0,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,0.21358720191235753,0,0.0
+0,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,56,0.49999999999640554,0,0.0
+1,"single view, cnn",image,64,0.5,0,0.0
+1,"single view, cnn",sample,56,0.034329908681443366,56,1.0
+1,"single view, gnn",image,64,0.5,27,0.421875
+1,"single view, gnn",sample,56,0.018617492913931354,56,1.0
+1,"single view, hafm",image,64,0.5,49,0.765625
+1,"single view, hafm",sample,56,0.018089354734196064,56,1.0
+1,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,0.23229473058511657,49,0.765625
+1,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,56,0.6278581048492816,6,0.10714285714285714
+2,"single view, cnn",image,64,0.5,1,0.015625
+2,"single view, cnn",sample,56,0.2610012330995761,23,0.4107142857142857
+2,"single view, gnn",image,64,0.5,26,0.40625
+2,"single view, gnn",sample,56,0.3002446472673448,37,0.6607142857142857
+2,"single view, hafm",image,64,0.5,9,0.140625
+2,"single view, hafm",sample,56,0.3088178902977284,23,0.4107142857142857
+2,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,0.2,22,0.34375
+2,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,56,0.49999999999640554,19,0.3392857142857143
+3,"single view, cnn",image,64,0.5,0,0.0
+3,"single view, cnn",sample,56,0.5618048250127325,0,0.0
+3,"single view, gnn",image,64,0.5,0,0.0
+3,"single view, gnn",sample,56,0.5114311041780104,0,0.0
+3,"single view, hafm",image,64,0.5,0,0.0
+3,"single view, hafm",sample,56,0.4265573483782048,0,0.0
+3,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,0.2,0,0.0
+3,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,56,0.49999999999640554,0,0.0
+4,"single view, cnn",image,64,0.5,28,0.4375
+4,"single view, cnn",sample,56,0.8346817445391641,0,0.0
+4,"single view, gnn",image,64,0.5,0,0.0
+4,"single view, gnn",sample,56,0.6849017969639123,0,0.0
+4,"single view, hafm",image,64,0.5,1,0.015625
+4,"single view, hafm",sample,56,0.7025161037149178,0,0.0
+4,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,0.21118697568362582,1,0.015625
+4,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,56,0.49999999999640554,0,0.0

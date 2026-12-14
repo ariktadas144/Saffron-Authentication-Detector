@@ -1,0 +1,19 @@
+scope,method,n_samples,n_images,n_fake,n_real,status,auc,accuracy,auc_lower_95,auc_upper_95,accuracy_lower_95,accuracy_upper_95
+"SM-G973F ISO 100/125/160, flash off",Proposed,16,80,8,8,ok,1.0,1.0,1.0,1.0,1.0,1.0
+"SM-G973F ISO 100/125/160, flash off",EXIF-only baseline,16,80,8,8,ok,0.703125,0.625,0.380952380952381,0.968266369047619,0.375,0.875
+camera=samsung SM-G973F,Proposed,25,141,8,17,ok,1.0,1.0,0.9999999999999999,1.0,1.0,1.0
+camera=samsung SM-G973F,EXIF-only baseline,25,141,8,17,ok,0.7389705882352942,0.68,0.5277777777777778,0.9206349206349206,0.48,0.84
+camera=samsung SM-J600G,Proposed,32,160,20,12,ok,1.0,1.0,1.0,1.0,1.0,1.0
+camera=samsung SM-J600G,EXIF-only baseline,32,160,20,12,ok,1.0,0.96875,0.9999999999999999,1.0,0.90625,1.0
+camera=unknown,Proposed,2,10,0,2,one class only; metrics not estimable,,,,,,
+camera=unknown,EXIF-only baseline,2,10,0,2,one class only; metrics not estimable,,,,,,
+capture_date=2021:03:10,Proposed,1,5,0,1,one class only; metrics not estimable,,,,,,
+capture_date=2021:03:10,EXIF-only baseline,1,5,0,1,one class only; metrics not estimable,,,,,,
+capture_date=2021:03:11,Proposed,1,5,0,1,one class only; metrics not estimable,,,,,,
+capture_date=2021:03:11,EXIF-only baseline,1,5,0,1,one class only; metrics not estimable,,,,,,
+capture_date=2021:04:05,Proposed,8,56,3,5,ok,1.0,1.0,1.0,1.0,1.0,1.0
+capture_date=2021:04:05,EXIF-only baseline,8,56,3,5,ok,0.8666666666666667,0.75,0.5,1.0,0.375,1.0
+capture_date=2021:04:06,Proposed,17,85,5,12,ok,1.0,1.0,1.0,1.0,1.0,1.0
+capture_date=2021:04:06,EXIF-only baseline,17,85,5,12,ok,0.725,0.6470588235294118,0.46153846153846156,0.9457070707070707,0.4117647058823529,0.8823529411764706
+capture_date=2021:04:14,Proposed,32,160,20,12,ok,1.0,1.0,1.0,1.0,1.0,1.0
+capture_date=2021:04:14,EXIF-only baseline,32,160,20,12,ok,1.0,0.96875,0.9999999999999999,1.0,0.90625,1.0

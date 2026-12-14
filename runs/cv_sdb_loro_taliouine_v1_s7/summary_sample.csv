@@ -1,0 +1,18 @@
+,acc,bal_acc,f1_fake,recall_fake,specificity,auc,ece
+"single view, cnn",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.005 ± 0.003
+"single view, cnn (validation-tuned threshold)",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.005 ± 0.003
+"single view, gnn",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.002 ± 0.001
+"single view, gnn (validation-tuned threshold)",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.002 ± 0.001
+"single view, hafm",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.001 ± 0.001
+"single view, hafm (validation-tuned threshold)",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.001 ± 0.001
+"late fusion (prob avg), identity view",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.003 ± 0.001
+"TTA mean-logit, hafm",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.002 ± 0.003
+"TTA mean-logit, hafm (validation-tuned threshold)",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.002 ± 0.003
+"TTA top-k confidence (old), hafm",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.001 ± 0.002
+"log-prob fusion, equal weights, no beam",1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.004 ± 0.005
+weighted beam + log-prob fusion (untuned),1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.005 ± 0.007
+weighted beam + log-prob fusion + random search,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.0 ± 0.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,1.0 ± 0.0,0.0 ± 0.0
+colour-statistics random forest (baseline),0.831 ± 0.051,0.829 ± 0.048,0.824 ± 0.035,0.82 ± 0.107,0.838 ± 0.183,0.916 ± 0.057,0.152 ± 0.047
+exposure iso flash random forest (shortcut),0.849 ± 0.093,0.851 ± 0.094,0.841 ± 0.1,0.86 ± 0.127,0.843 ± 0.091,0.913 ± 0.053,0.15 ± 0.072
+size file bpp random forest (shortcut),0.748 ± 0.067,0.747 ± 0.071,0.735 ± 0.123,0.827 ± 0.259,0.667 ± 0.236,0.919 ± 0.06,0.242 ± 0.058

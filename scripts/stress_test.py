@@ -18,7 +18,7 @@ on CLEAN validation data are reused unchanged.
 The colour-statistics baseline is not re-evaluated here (it would need its own
 feature extraction on degraded images).
 
-Outputs: <run>/stress_results.csv and printed tables (sample level, one
+Outputs: <run or --out>/stress_results.csv and printed tables (sample level, one
 decision per physical sample, pooled over folds).
 """
 import _path  # noqa
@@ -36,7 +36,13 @@ ap.add_argument("--perturb", nargs="*",
                 default=["clean", "blur", "jpeg", "noise", "lowres", "gray",
                          "hue", "dark"])
 ap.add_argument("--batch", type=int, default=8)
+ap.add_argument("--out", default=None, help="new output folder (default: the run folder)")
 a = ap.parse_args()
+out = a.out or a.run
+if a.out:
+    if os.path.exists(a.out):
+        raise SystemExit(f"{a.out} exists: write each version to a new folder")
+    os.makedirs(a.out)
 
 
 # ---------------------------------------------------------------------------
@@ -188,7 +194,7 @@ for (pert, name), parts in store.items():
             specificity=r["specificity"], auc=r["auc"]))
 
 R = pd.DataFrame(rows)
-R.to_csv(f"{a.run}/stress_results.csv", index=False)
+R.to_csv(f"{out}/stress_results.csv", index=False)
 
 pd.set_option("display.width", 250, "display.max_columns", 30)
 for level in ("sample", "image"):

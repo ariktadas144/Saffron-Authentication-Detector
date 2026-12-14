@@ -1,0 +1,15 @@
+{
+  "manifest": "external_data/manifests/manifest_sdb_trainonly.csv",
+  "fold_count": 5,
+  "img_size": 128,
+  "batch": 16,
+  "epochs_warm": 1,
+  "epochs_ft": 1,
+  "mc_samples": 4,
+  "seed": 42,
+  "imagenet": false,
+  "capture_invariant": false,
+  "restricted_decoder": false,
+  "pop": 8,
+  "iters": 4
+}

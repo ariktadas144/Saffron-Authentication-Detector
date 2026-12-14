@@ -1,0 +1,13 @@
+method,true,predicted,count
+Proposed,real,real,31
+Proposed,real,fake,0
+Proposed,fake,real,0
+Proposed,fake,fake,28
+Colour baseline,real,real,25
+Colour baseline,real,fake,6
+Colour baseline,fake,real,4
+Colour baseline,fake,fake,24
+EXIF-only baseline,real,real,26
+EXIF-only baseline,real,fake,5
+EXIF-only baseline,fake,real,4
+EXIF-only baseline,fake,fake,24

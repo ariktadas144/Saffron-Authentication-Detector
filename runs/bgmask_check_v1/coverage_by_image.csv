@@ -1,0 +1,312 @@
+path,group,label,kept_fraction
+data\images\fake\G001__10_4.jpg,G001,1,0.9014892578125
+data\images\fake\G001__10_5.jpg,G001,1,0.9177398681640625
+data\images\fake\G002__11_4.jpg,G002,1,0.86566162109375
+data\images\fake\G002__11_5.jpg,G002,1,0.8574981689453125
+data\images\fake\G003__12_4.jpg,G003,1,0.9845733642578125
+data\images\fake\G003__12_5.jpg,G003,1,0.9864654541015625
+data\images\fake\G004__13_4.jpg,G004,1,0.9273529052734375
+data\images\fake\G004__13_5.jpg,G004,1,0.918548583984375
+data\images\fake\G005__14_4.jpg,G005,1,0.975006103515625
+data\images\fake\G005__14_5.jpg,G005,1,0.979949951171875
+data\images\fake\G006__15_4.jpg,G006,1,0.9726409912109375
+data\images\fake\G006__15_5.jpg,G006,1,0.9851531982421875
+data\images\fake\G016__17 C_4.jpg,G016,1,0.9558868408203125
+data\images\fake\G016__17 C_5.jpg,G016,1,0.9448699951171875
+data\images\fake\G017__18 C_4.jpg,G017,1,0.9543609619140625
+data\images\fake\G017__18 C_5.jpg,G017,1,0.937164306640625
+data\images\fake\G018__19 C_4.jpg,G018,1,0.8877105712890625
+data\images\fake\G018__19 C_5.jpg,G018,1,0.880584716796875
+data\images\fake\G000__1_4.jpg,G000,1,0.988189697265625
+data\images\fake\G000__1_5.jpg,G000,1,0.9965362548828125
+data\images\fake\G026__21 S_4.jpg,G026,1,0.96142578125
+data\images\fake\G026__21 S_5.jpg,G026,1,0.9657135009765625
+data\images\fake\G027__22 S_4.jpg,G027,1,0.8034210205078125
+data\images\fake\G027__22 S_5.jpg,G027,1,0.8066253662109375
+data\images\fake\G019__23 M_4.jpg,G019,1,0.90948486328125
+data\images\fake\G019__23 M_5.jpg,G019,1,0.906890869140625
+data\images\fake\G020__24 M_4.jpg,G020,1,0.92926025390625
+data\images\fake\G020__24 M_5.jpg,G020,1,0.9323883056640625
+data\images\fake\G021__25 M_4.jpg,G021,1,0.963714599609375
+data\images\fake\G021__25 M_5.jpg,G021,1,0.9644622802734375
+data\images\fake\G022__26 M_4.jpg,G022,1,0.8568115234375
+data\images\fake\G022__26 M_5.jpg,G022,1,0.84906005859375
+data\images\fake\G024__28 M_4.jpg,G024,1,0.8346099853515625
+data\images\fake\G024__28 M_5.jpg,G024,1,0.824554443359375
+data\images\fake\G008__2_4.jpg,G008,1,0.988983154296875
+data\images\fake\G008__2_5.jpg,G008,1,0.98876953125
+data\images\fake\G009__3_4.jpg,G009,1,0.987152099609375
+data\images\fake\G009__3_5.jpg,G009,1,0.989013671875
+data\images\fake\G010__4_4.jpg,G010,1,0.9552001953125
+data\images\fake\G010__4_5.jpg,G010,1,0.9582061767578125
+data\images\fake\G011__5_4.jpg,G011,1,0.985107421875
+data\images\fake\G011__5_5.jpg,G011,1,0.9826202392578125
+data\images\fake\G012__6_4.jpg,G012,1,0.9661712646484375
+data\images\fake\G012__6_5.jpg,G012,1,0.966339111328125
+data\images\fake\G013__7_4.jpg,G013,1,0.972259521484375
+data\images\fake\G013__7_5.jpg,G013,1,0.9733123779296875
+data\images\fake\G014__8_4.jpg,G014,1,0.969635009765625
+data\images\fake\G014__8_5.jpg,G014,1,0.971221923828125
+data\images\fake\G015__9_4.jpg,G015,1,0.989013671875
+data\images\fake\G015__9_5.jpg,G015,1,0.989288330078125
+data\images\real\G028__10_4.jpg,G028,0,0.9927825927734375
+data\images\real\G028__10_5.jpg,G028,0,0.9945831298828125
+data\images\real\G030__12_4.jpg,G030,0,0.86529541015625
+data\images\real\G030__12_5.jpg,G030,0,0.8685150146484375
+data\images\real\G031__13_4.jpg,G031,0,0.9725799560546875
+data\images\real\G031__13_5.jpg,G031,0,0.9732666015625
+data\images\real\G032__14_4.jpg,G032,0,0.945709228515625
+data\images\real\G032__14_5.jpg,G032,0,0.945159912109375
+data\images\real\G033__15_4.jpg,G033,0,0.93121337890625
+data\images\real\G033__15_5.jpg,G033,0,0.9330291748046875
+data\images\real\G034__16_4.jpg,G034,0,0.97613525390625
+data\images\real\G034__16_5.jpg,G034,0,0.9779205322265625
+data\images\real\G035__17_4.jpg,G035,0,0.837005615234375
+data\images\real\G035__17_5.jpg,G035,0,0.8369140625
+data\images\real\G036__18_4.jpg,G036,0,0.9795074462890625
+data\images\real\G036__18_5.jpg,G036,0,0.9790496826171875
+data\images\real\G037__19_4.jpg,G037,0,0.8974609375
+data\images\real\G037__19_5.jpg,G037,0,0.8947601318359375
+data\images\real\G048__1_4.jpg,G048,0,0.9151153564453125
+data\images\real\G048__1_5.jpg,G048,0,0.915618896484375
+data\images\real\G038__20_4.jpg,G038,0,0.9335174560546875
+data\images\real\G038__20_5.jpg,G038,0,0.9334259033203125
+data\images\real\G039__21_4.jpg,G039,0,0.9974822998046875
+data\images\real\G039__21_5.jpg,G039,0,0.997039794921875
+data\images\real\G040__22_4.jpg,G040,0,0.9312744140625
+data\images\real\G040__22_5.jpg,G040,0,0.92779541015625
+data\images\real\G041__23_4.jpg,G041,0,0.931793212890625
+data\images\real\G041__23_5.jpg,G041,0,0.9336700439453125
+data\images\real\G042__24_4.jpg,G042,0,0.986724853515625
+data\images\real\G042__24_5.jpg,G042,0,0.9876251220703125
+data\images\real\G044__26_4.jpg,G044,0,0.993927001953125
+data\images\real\G044__26_5.jpg,G044,0,0.99493408203125
+data\images\real\G045__27_4.jpg,G045,0,0.992919921875
+data\images\real\G045__27_5.jpg,G045,0,0.9902496337890625
+data\images\real\G046__28_4.jpg,G046,0,0.989501953125
+data\images\real\G046__28_5.jpg,G046,0,0.988616943359375
+data\images\real\G047__29_4.jpg,G047,0,0.99920654296875
+data\images\real\G047__29_5.jpg,G047,0,0.999359130859375
+data\images\real\G040__2_4.jpg,G040,0,0.9312896728515625
+data\images\real\G040__2_5.jpg,G040,0,0.9275665283203125
+data\images\real\G049__30_4.jpg,G049,0,0.99322509765625
+data\images\real\G049__30_5.jpg,G049,0,0.992156982421875
+data\images\real\G050__31_4.jpg,G050,0,0.998626708984375
+data\images\real\G050__31_5.jpg,G050,0,0.997314453125
+data\images\real\G052__33_4.jpg,G052,0,0.9998016357421875
+data\images\real\G052__33_5.jpg,G052,0,0.9998321533203125
+data\images\real\G053__34_4.jpg,G053,0,0.9982147216796875
+data\images\real\G053__34_5.jpg,G053,0,0.99725341796875
+data\images\real\G054__35_4.jpg,G054,0,0.94732666015625
+data\images\real\G054__35_5.jpg,G054,0,0.94952392578125
+data\images\real\G048__3_4.jpg,G048,0,0.9632568359375
+data\images\real\G048__3_5.jpg,G048,0,0.88287353515625
+data\images\real\G038__4_4.jpg,G038,0,0.9329833984375
+data\images\real\G038__4_5.jpg,G038,0,0.93328857421875
+data\images\real\G041__5_4.jpg,G041,0,0.9315338134765625
+data\images\real\G041__5_5.jpg,G041,0,0.9340972900390625
+data\images\real\G055__6_4.jpg,G055,0,0.945098876953125
+data\images\real\G055__6_5.jpg,G055,0,0.9404754638671875
+data\images\real\G056__7_4.jpg,G056,0,0.99896240234375
+data\images\real\G056__7_5.jpg,G056,0,0.999298095703125
+data\images\real\G057__8_4.jpg,G057,0,0.9690704345703125
+data\images\real\G057__8_5.jpg,G057,0,0.9646148681640625
+data\images\real\G058__9_4.jpg,G058,0,0.975738525390625
+data\images\real\G058__9_5.jpg,G058,0,0.976104736328125
+data\images\fake\G001__10_1.jpg,G001,1,0.88006591796875
+data\images\fake\G001__10_2.jpg,G001,1,0.87957763671875
+data\images\fake\G001__10_3.jpg,G001,1,0.8789215087890625
+data\images\fake\G002__11_1.jpg,G002,1,0.8367462158203125
+data\images\fake\G002__11_2.jpg,G002,1,0.836761474609375
+data\images\fake\G002__11_3.jpg,G002,1,0.8382110595703125
+data\images\fake\G003__12_1.jpg,G003,1,0.98193359375
+data\images\fake\G003__12_2.jpg,G003,1,0.982513427734375
+data\images\fake\G003__12_3.jpg,G003,1,0.9828338623046875
+data\images\fake\G004__13_1.jpg,G004,1,0.92254638671875
+data\images\fake\G004__13_2.jpg,G004,1,0.92498779296875
+data\images\fake\G004__13_3.jpg,G004,1,0.9243927001953125
+data\images\fake\G005__14_1.jpg,G005,1,0.962432861328125
+data\images\fake\G005__14_2.jpg,G005,1,0.9630279541015625
+data\images\fake\G005__14_3.jpg,G005,1,0.9633941650390625
+data\images\fake\G006__15_1.jpg,G006,1,0.9662017822265625
+data\images\fake\G006__15_2.jpg,G006,1,0.9670562744140625
+data\images\fake\G006__15_3.jpg,G006,1,0.9671478271484375
+data\images\fake\G007__16_1.jpg,G007,1,0.9280242919921875
+data\images\fake\G007__16_2.jpg,G007,1,0.9318084716796875
+data\images\fake\G007__16_3.jpg,G007,1,0.931488037109375
+data\images\fake\G007__16_4.jpg,G007,1,0.9367218017578125
+data\images\fake\G007__16_5.jpg,G007,1,0.935760498046875
+data\images\fake\G016__17 C_1.jpg,G016,1,0.9423980712890625
+data\images\fake\G016__17 C_2.jpg,G016,1,0.942779541015625
+data\images\fake\G016__17 C_3.jpg,G016,1,0.9427642822265625
+data\images\fake\G017__18 C_1.jpg,G017,1,0.9279327392578125
+data\images\fake\G017__18 C_2.jpg,G017,1,0.9296417236328125
+data\images\fake\G017__18 C_3.jpg,G017,1,0.9288330078125
+data\images\fake\G018__19 C_1.jpg,G018,1,0.8715362548828125
+data\images\fake\G018__19 C_2.jpg,G018,1,0.8735504150390625
+data\images\fake\G018__19 C_3.jpg,G018,1,0.87255859375
+data\images\fake\G000__1_1.jpg,G000,1,0.9864959716796875
+data\images\fake\G000__1_2.jpg,G000,1,0.986663818359375
+data\images\fake\G000__1_3.jpg,G000,1,0.986663818359375
+data\images\fake\G025__20 S_1.jpg,G025,1,0.9619293212890625
+data\images\fake\G025__20 S_2.jpg,G025,1,0.962005615234375
+data\images\fake\G025__20 S_3.jpg,G025,1,0.9621429443359375
+data\images\fake\G025__20 S_4.jpg,G025,1,0.96136474609375
+data\images\fake\G025__20 S_5.jpg,G025,1,0.961669921875
+data\images\fake\G026__21 S_1.jpg,G026,1,0.96234130859375
+data\images\fake\G026__21 S_2.jpg,G026,1,0.9629058837890625
+data\images\fake\G026__21 S_3.jpg,G026,1,0.9630126953125
+data\images\fake\G027__22 S_1.jpg,G027,1,0.8126373291015625
+data\images\fake\G027__22 S_2.jpg,G027,1,0.81494140625
+data\images\fake\G027__22 S_3.jpg,G027,1,0.814117431640625
+data\images\fake\G019__23 M_1.jpg,G019,1,0.894500732421875
+data\images\fake\G019__23 M_2.jpg,G019,1,0.8964080810546875
+data\images\fake\G019__23 M_3.jpg,G019,1,0.89581298828125
+data\images\fake\G020__24 M_1.jpg,G020,1,0.92742919921875
+data\images\fake\G020__24 M_2.jpg,G020,1,0.9295654296875
+data\images\fake\G020__24 M_3.jpg,G020,1,0.92913818359375
+data\images\fake\G021__25 M_1.jpg,G021,1,0.9535675048828125
+data\images\fake\G021__25 M_2.jpg,G021,1,0.95416259765625
+data\images\fake\G021__25 M_3.jpg,G021,1,0.954071044921875
+data\images\fake\G022__26 M_1.jpg,G022,1,0.84674072265625
+data\images\fake\G022__26 M_2.jpg,G022,1,0.84783935546875
+data\images\fake\G022__26 M_3.jpg,G022,1,0.8479766845703125
+data\images\fake\G023__27 M_1.jpg,G023,1,0.8466033935546875
+data\images\fake\G023__27 M_2.jpg,G023,1,0.8481597900390625
+data\images\fake\G023__27 M_3.jpg,G023,1,0.8482208251953125
+data\images\fake\G023__27 M_4.jpg,G023,1,0.8359222412109375
+data\images\fake\G023__27 M_5.jpg,G023,1,0.8379669189453125
+data\images\fake\G024__28 M_1.jpg,G024,1,0.78143310546875
+data\images\fake\G024__28 M_2.jpg,G024,1,0.782470703125
+data\images\fake\G024__28 M_3.jpg,G024,1,0.782012939453125
+data\images\fake\G008__2_1.jpg,G008,1,0.9862060546875
+data\images\fake\G008__2_2.jpg,G008,1,0.9865264892578125
+data\images\fake\G008__2_3.jpg,G008,1,0.986602783203125
+data\images\fake\G009__3_1.jpg,G009,1,0.984771728515625
+data\images\fake\G009__3_2.jpg,G009,1,0.9852142333984375
+data\images\fake\G009__3_3.jpg,G009,1,0.985504150390625
+data\images\fake\G010__4_1.jpg,G010,1,0.93865966796875
+data\images\fake\G010__4_2.jpg,G010,1,0.9390411376953125
+data\images\fake\G010__4_3.jpg,G010,1,0.93896484375
+data\images\fake\G011__5_1.jpg,G011,1,0.980926513671875
+data\images\fake\G011__5_2.jpg,G011,1,0.981719970703125
+data\images\fake\G011__5_3.jpg,G011,1,0.981353759765625
+data\images\fake\G012__6_1.jpg,G012,1,0.9683685302734375
+data\images\fake\G012__6_2.jpg,G012,1,0.9692230224609375
+data\images\fake\G012__6_3.jpg,G012,1,0.969390869140625
+data\images\fake\G013__7_1.jpg,G013,1,0.974853515625
+data\images\fake\G013__7_2.jpg,G013,1,0.9754180908203125
+data\images\fake\G013__7_3.jpg,G013,1,0.975616455078125
+data\images\fake\G014__8_1.jpg,G014,1,0.97210693359375
+data\images\fake\G014__8_2.jpg,G014,1,0.9741058349609375
+data\images\fake\G014__8_3.jpg,G014,1,0.97265625
+data\images\fake\G015__9_1.jpg,G015,1,0.990325927734375
+data\images\fake\G015__9_2.jpg,G015,1,0.9908905029296875
+data\images\fake\G015__9_3.jpg,G015,1,0.990570068359375
+data\images\real\G028__10_1.jpg,G028,0,0.99432373046875
+data\images\real\G028__10_2.jpg,G028,0,0.9946441650390625
+data\images\real\G028__10_3.jpg,G028,0,0.9946746826171875
+data\images\real\G029__11_1.jpg,G029,0,0.9873046875
+data\images\real\G029__11_2.jpg,G029,0,0.988128662109375
+data\images\real\G029__11_3.jpg,G029,0,0.9876861572265625
+data\images\real\G029__11_4.jpg,G029,0,0.988525390625
+data\images\real\G029__11_5.jpg,G029,0,0.989898681640625
+data\images\real\G030__12_1.jpg,G030,0,0.9071044921875
+data\images\real\G030__12_2.jpg,G030,0,0.90863037109375
+data\images\real\G030__12_3.jpg,G030,0,0.9085235595703125
+data\images\real\G031__13_1.jpg,G031,0,0.9657440185546875
+data\images\real\G031__13_2.jpg,G031,0,0.966705322265625
+data\images\real\G031__13_3.jpg,G031,0,0.966796875
+data\images\real\G032__14_1.jpg,G032,0,0.9376068115234375
+data\images\real\G032__14_2.jpg,G032,0,0.9387664794921875
+data\images\real\G032__14_3.jpg,G032,0,0.9387359619140625
+data\images\real\G033__15_1.jpg,G033,0,0.9342041015625
+data\images\real\G033__15_2.jpg,G033,0,0.9361572265625
+data\images\real\G033__15_3.jpg,G033,0,0.9346923828125
+data\images\real\G034__16_1.jpg,G034,0,0.9686126708984375
+data\images\real\G034__16_2.jpg,G034,0,0.9693450927734375
+data\images\real\G034__16_3.jpg,G034,0,0.96929931640625
+data\images\real\G035__17_1.jpg,G035,0,0.855987548828125
+data\images\real\G035__17_2.jpg,G035,0,0.8591461181640625
+data\images\real\G035__17_3.jpg,G035,0,0.8576812744140625
+data\images\real\G036__18_1.jpg,G036,0,0.9851226806640625
+data\images\real\G036__18_2.jpg,G036,0,0.98602294921875
+data\images\real\G036__18_3.jpg,G036,0,0.9856719970703125
+data\images\real\G037__19_1.jpg,G037,0,0.891754150390625
+data\images\real\G037__19_2.jpg,G037,0,0.890228271484375
+data\images\real\G037__19_3.jpg,G037,0,0.890167236328125
+data\images\real\G048__1_1.jpg,G048,0,0.8829498291015625
+data\images\real\G048__1_3.jpg,G048,0,0.883392333984375
+data\images\real\G038__20_1.jpg,G038,0,0.9186248779296875
+data\images\real\G038__20_2.jpg,G038,0,0.91802978515625
+data\images\real\G038__20_3.jpg,G038,0,0.918121337890625
+data\images\real\G039__21_1.jpg,G039,0,0.992919921875
+data\images\real\G039__21_2.jpg,G039,0,0.9930877685546875
+data\images\real\G039__21_3.jpg,G039,0,0.9930419921875
+data\images\real\G040__22_1.jpg,G040,0,0.9052886962890625
+data\images\real\G040__22_2.jpg,G040,0,0.90521240234375
+data\images\real\G040__22_3.jpg,G040,0,0.9052886962890625
+data\images\real\G041__23_1.jpg,G041,0,0.921478271484375
+data\images\real\G041__23_2.jpg,G041,0,0.921356201171875
+data\images\real\G041__23_3.jpg,G041,0,0.9217681884765625
+data\images\real\G042__24_1.jpg,G042,0,0.99139404296875
+data\images\real\G042__24_2.jpg,G042,0,0.9915924072265625
+data\images\real\G042__24_3.jpg,G042,0,0.9916534423828125
+data\images\real\G043__25_1.jpg,G043,0,0.980712890625
+data\images\real\G043__25_2.jpg,G043,0,0.9809112548828125
+data\images\real\G043__25_3.jpg,G043,0,0.9809417724609375
+data\images\real\G043__25_4.jpg,G043,0,0.9965362548828125
+data\images\real\G043__25_5.jpg,G043,0,0.9975433349609375
+data\images\real\G044__26_1.jpg,G044,0,0.968109130859375
+data\images\real\G044__26_2.jpg,G044,0,0.9680023193359375
+data\images\real\G044__26_3.jpg,G044,0,0.9686126708984375
+data\images\real\G045__27_1.jpg,G045,0,0.95794677734375
+data\images\real\G045__27_2.jpg,G045,0,0.95819091796875
+data\images\real\G045__27_3.jpg,G045,0,0.9581298828125
+data\images\real\G046__28_1.jpg,G046,0,0.9677581787109375
+data\images\real\G046__28_2.jpg,G046,0,0.967864990234375
+data\images\real\G046__28_3.jpg,G046,0,0.9681243896484375
+data\images\real\G047__29_1.jpg,G047,0,0.9984130859375
+data\images\real\G047__29_2.jpg,G047,0,0.998321533203125
+data\images\real\G047__29_3.jpg,G047,0,0.998382568359375
+data\images\real\G040__2_2.jpg,G040,0,0.9055023193359375
+data\images\real\G040__2_3.jpg,G040,0,0.9052886962890625
+data\images\real\G049__30_1.jpg,G049,0,0.99462890625
+data\images\real\G049__30_2.jpg,G049,0,0.9947509765625
+data\images\real\G049__30_3.jpg,G049,0,0.99462890625
+data\images\real\G050__31_1.jpg,G050,0,0.9609222412109375
+data\images\real\G050__31_2.jpg,G050,0,0.96063232421875
+data\images\real\G050__31_3.jpg,G050,0,0.96044921875
+data\images\real\G051__32_1.jpg,G051,0,0.968780517578125
+data\images\real\G051__32_2.jpg,G051,0,0.96923828125
+data\images\real\G051__32_3.jpg,G051,0,0.9686431884765625
+data\images\real\G051__32_4.jpg,G051,0,0.99468994140625
+data\images\real\G051__32_5.jpg,G051,0,0.995880126953125
+data\images\real\G052__33_1.jpg,G052,0,0.999237060546875
+data\images\real\G052__33_2.jpg,G052,0,0.999237060546875
+data\images\real\G052__33_3.jpg,G052,0,0.999237060546875
+data\images\real\G053__34_1.jpg,G053,0,0.9835357666015625
+data\images\real\G053__34_2.jpg,G053,0,0.9836578369140625
+data\images\real\G053__34_3.jpg,G053,0,0.9839019775390625
+data\images\real\G054__35_1.jpg,G054,0,0.9475555419921875
+data\images\real\G054__35_2.jpg,G054,0,0.9510040283203125
+data\images\real\G054__35_3.jpg,G054,0,0.9508056640625
+data\images\real\G048__3_1.jpg,G048,0,0.9412384033203125
+data\images\real\G048__3_2.jpg,G048,0,0.9411773681640625
+data\images\real\G048__3_3.jpg,G048,0,0.941070556640625
+data\images\real\G038__4_2.jpg,G038,0,0.9185791015625
+data\images\real\G038__4_3.jpg,G038,0,0.918121337890625
+data\images\real\G041__5_2.jpg,G041,0,0.921356201171875
+data\images\real\G041__5_3.jpg,G041,0,0.9217681884765625
+data\images\real\G055__6_1.jpg,G055,0,0.9499969482421875
+data\images\real\G055__6_2.jpg,G055,0,0.9506378173828125
+data\images\real\G055__6_3.jpg,G055,0,0.949951171875
+data\images\real\G056__7_1.jpg,G056,0,0.9984893798828125
+data\images\real\G056__7_2.jpg,G056,0,0.998565673828125
+data\images\real\G056__7_3.jpg,G056,0,0.99847412109375
+data\images\real\G057__8_1.jpg,G057,0,0.966400146484375
+data\images\real\G057__8_2.jpg,G057,0,0.967529296875
+data\images\real\G057__8_3.jpg,G057,0,0.96649169921875
+data\images\real\G058__9_1.jpg,G058,0,0.979156494140625
+data\images\real\G058__9_2.jpg,G058,0,0.9807891845703125
+data\images\real\G058__9_3.jpg,G058,0,0.98016357421875

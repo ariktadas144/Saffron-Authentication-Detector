@@ -18,6 +18,10 @@ from manifest_paths import (
 
 PROPOSED = "PROPOSED: Wombat-OA + weighted beam + log-prob fusion"
 EXIF = "exposure iso flash random forest (shortcut)"
+COLOUR = "colour-statistics random forest (baseline)"
+# (prediction column, short key, display name); colour is optional so older runs still load
+METHODS = ((PROPOSED, "proposed", "Proposed"), (COLOUR, "colour", "Colour baseline"),
+           (EXIF, "exif", "EXIF-only baseline"))
 
 
 def load_oof(run_dir: Path, manifest_path: Path, audit_path: Path) -> pd.DataFrame:
@@ -39,8 +43,9 @@ def load_oof(run_dir: Path, manifest_path: Path, audit_path: Path) -> pd.DataFra
         thresholds = json.loads(thresholds_path.read_text(encoding="utf-8"))
         if set((PROPOSED, EXIF)) - set(pred.columns):
             raise ValueError(f"{pred_path} lacks proposed or EXIF baseline predictions")
-        pred["sample_threshold"] = float(thresholds[PROPOSED])
-        pred["exif_threshold"] = float(thresholds[EXIF])
+        for column, key, _ in METHODS:
+            if column in pred.columns and column in thresholds:
+                pred[f"{key}_threshold"] = float(thresholds[column])
         pred["fold"] = fold
         frames.append(pred)
     result = pd.concat(frames, ignore_index=True)
@@ -66,14 +71,13 @@ def _shift(p: np.ndarray, threshold: float) -> np.ndarray:
 def sample_predictions(image_rows: pd.DataFrame) -> pd.DataFrame:
     data = image_rows.copy()
     # Threshold shifting must be fold-specific before aggregating each sample.
-    data["proposed_calibrated"] = [
-        _shift(np.asarray([p]), t)[0]
-        for p, t in zip(data[PROPOSED], data.sample_threshold)
-    ]
-    data["exif_calibrated"] = [
-        _shift(np.asarray([p]), t)[0]
-        for p, t in zip(data[EXIF], data.exif_threshold)
-    ]
+    calibrated = []
+    for column, key, _ in METHODS:
+        if f"{key}_threshold" in data.columns:
+            data[f"{key}_calibrated"] = [
+                _shift(np.asarray([p]), t)[0] for p, t in zip(data[column], data[f"{key}_threshold"])
+            ]
+            calibrated.append(f"{key}_calibrated")
     rows = []
     for group, part in data.groupby("group", sort=True):
         row = {
@@ -83,7 +87,7 @@ def sample_predictions(image_rows: pd.DataFrame) -> pd.DataFrame:
             "capture_date": part.capture_date.iloc[0], "type": part.type.iloc[0],
             "n_images": len(part),
         }
-        for method in ("proposed_calibrated", "exif_calibrated"):
+        for method in calibrated:
             q = np.clip(part[method].to_numpy(float), 1e-6, 1 - 1e-6)
             row[method] = float(1 / (1 + np.exp(-np.log(q / (1 - q)).mean())))
         rows.append(row)
@@ -110,8 +114,7 @@ def evaluate_subsets(samples: pd.DataFrame, n_bootstrap: int = 5000) -> pd.DataF
     for scope, subset in scopes:
         class_counts = subset.groupby("y").group.nunique().to_dict()
         for method, display in (
-            ("proposed_calibrated", "Proposed"),
-            ("exif_calibrated", "EXIF-only baseline"),
+            (f"{key}_calibrated", name) for _, key, name in METHODS if f"{key}_calibrated" in samples
         ):
             row = {
                 "scope": scope, "method": display,
@@ -125,7 +128,7 @@ def evaluate_subsets(samples: pd.DataFrame, n_bootstrap: int = 5000) -> pd.DataF
                 rows.append(row)
                 continue
             y = subset.y.to_numpy(int)
-            p = subset["proposed_calibrated" if method == "proposed_calibrated" else "exif_calibrated"].to_numpy(float)
+            p = subset[method].to_numpy(float)
             values = wb.metrics(y, p, 0.5)
             ci = wb.bootstrap_metrics_ci(
                 y, p, 0.5, n=n_bootstrap, seed=42, groups=subset.group.to_numpy()

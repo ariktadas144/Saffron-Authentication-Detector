@@ -1,0 +1,19 @@
+{
+  "manifest": "data/manifest.csv",
+  "audit": "data/audit_exif.csv",
+  "out": "runs/session_holdout_v1",
+  "date_a": "2021:04:05",
+  "date_b": "2021:04:06",
+  "smoke": false,
+  "prepare_only": false,
+  "retrain": false,
+  "img_size": 256,
+  "batch": 16,
+  "epochs_warm": 3,
+  "epochs_ft": 25,
+  "mc_samples": 16,
+  "seed": 42,
+  "pop": 20,
+  "iters": 25,
+  "no_imagenet": false
+}

@@ -1,0 +1,18 @@
+,acc,bal_acc,f1_fake,recall_fake,specificity,auc,ece
+"single view, cnn",0.727 ± 0.0,0.75 ± 0.0,0.769 ± 0.0,1.0 ± 0.0,0.5 ± 0.0,0.967 ± 0.0,0.382 ± 0.0
+"single view, cnn (validation-tuned threshold)",0.727 ± 0.0,0.75 ± 0.0,0.769 ± 0.0,1.0 ± 0.0,0.5 ± 0.0,0.967 ± 0.0,0.382 ± 0.0
+"single view, gnn",0.636 ± 0.0,0.667 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.333 ± 0.0,0.667 ± 0.0,0.291 ± 0.0
+"single view, gnn (validation-tuned threshold)",0.636 ± 0.0,0.667 ± 0.0,0.714 ± 0.0,1.0 ± 0.0,0.333 ± 0.0,0.667 ± 0.0,0.291 ± 0.0
+"single view, hafm",0.636 ± 0.0,0.617 ± 0.0,0.5 ± 0.0,0.4 ± 0.0,0.833 ± 0.0,0.833 ± 0.0,0.21 ± 0.0
+"single view, hafm (validation-tuned threshold)",0.636 ± 0.0,0.617 ± 0.0,0.5 ± 0.0,0.4 ± 0.0,0.833 ± 0.0,0.833 ± 0.0,0.21 ± 0.0
+"late fusion (prob avg), identity view",0.727 ± 0.0,0.75 ± 0.0,0.769 ± 0.0,1.0 ± 0.0,0.5 ± 0.0,0.8 ± 0.0,0.292 ± 0.0
+"TTA mean-logit, hafm",0.727 ± 0.0,0.717 ± 0.0,0.667 ± 0.0,0.6 ± 0.0,0.833 ± 0.0,0.8 ± 0.0,0.211 ± 0.0
+"TTA mean-logit, hafm (validation-tuned threshold)",0.727 ± 0.0,0.717 ± 0.0,0.667 ± 0.0,0.6 ± 0.0,0.833 ± 0.0,0.8 ± 0.0,0.211 ± 0.0
+"TTA top-k confidence (old), hafm",0.636 ± 0.0,0.633 ± 0.0,0.6 ± 0.0,0.6 ± 0.0,0.667 ± 0.0,0.8 ± 0.0,0.222 ± 0.0
+"log-prob fusion, equal weights, no beam",0.818 ± 0.0,0.817 ± 0.0,0.8 ± 0.0,0.8 ± 0.0,0.833 ± 0.0,0.867 ± 0.0,0.301 ± 0.0
+weighted beam + log-prob fusion (untuned),0.818 ± 0.0,0.817 ± 0.0,0.8 ± 0.0,0.8 ± 0.0,0.833 ± 0.0,0.867 ± 0.0,0.297 ± 0.0
+weighted beam + log-prob fusion + random search,0.818 ± 0.0,0.817 ± 0.0,0.8 ± 0.0,0.8 ± 0.0,0.833 ± 0.0,0.9 ± 0.0,0.216 ± 0.0
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion,0.636 ± 0.0,0.65 ± 0.0,0.667 ± 0.0,0.8 ± 0.0,0.5 ± 0.0,0.767 ± 0.0,0.13 ± 0.0
+colour-statistics random forest (baseline),0.909 ± 0.0,0.9 ± 0.0,0.889 ± 0.0,0.8 ± 0.0,1.0 ± 0.0,0.967 ± 0.0,0.098 ± 0.0
+exposure iso flash random forest (shortcut),0.727 ± 0.0,0.733 ± 0.0,0.727 ± 0.0,0.8 ± 0.0,0.667 ± 0.0,0.933 ± 0.0,0.217 ± 0.0
+size file bpp random forest (shortcut),0.727 ± 0.0,0.75 ± 0.0,0.769 ± 0.0,1.0 ± 0.0,0.5 ± 0.0,0.833 ± 0.0,0.304 ± 0.0

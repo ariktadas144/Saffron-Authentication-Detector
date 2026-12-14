@@ -1,0 +1,145 @@
+perturbation,method,level,n,acc,f1_fake,recall_fake,specificity,auc
+clean,"single view, cnn",image,64,1.0,1.0,1.0,1.0,1.0
+clean,"single view, cnn",sample,12,1.0,1.0,1.0,1.0,1.0
+clean,"single view, gnn",image,64,1.0,1.0,1.0,1.0,1.0
+clean,"single view, gnn",sample,12,1.0,1.0,1.0,1.0,1.0
+clean,"single view, hafm",image,64,1.0,1.0,1.0,1.0,1.0
+clean,"single view, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+clean,"late fusion (prob avg), identity view",image,64,1.0,1.0,1.0,1.0,1.0
+clean,"late fusion (prob avg), identity view",sample,12,1.0,1.0,1.0,1.0,1.0
+clean,"TTA mean-logit, hafm",image,64,1.0,1.0,1.0,1.0,1.0
+clean,"TTA mean-logit, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+clean,"TTA top-k confidence (old), hafm",image,64,1.0,1.0,1.0,1.0,1.0
+clean,"TTA top-k confidence (old), hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+clean,"log-prob fusion, equal weights, no beam",image,64,1.0,1.0,1.0,1.0,1.0
+clean,"log-prob fusion, equal weights, no beam",sample,12,1.0,1.0,1.0,1.0,1.0
+clean,weighted beam + log-prob fusion (untuned),image,64,1.0,1.0,1.0,1.0,1.0
+clean,weighted beam + log-prob fusion (untuned),sample,12,1.0,1.0,1.0,1.0,1.0
+clean,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,1.0,1.0,1.0,1.0,1.0
+clean,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,12,1.0,1.0,1.0,1.0,1.0
+blur,"single view, cnn",image,64,0.90625,0.9,0.9,0.9117647058823529,0.9892156862745098
+blur,"single view, cnn",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+blur,"single view, gnn",image,64,0.90625,0.9032258064516129,0.9333333333333333,0.8823529411764706,0.9892156862745098
+blur,"single view, gnn",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+blur,"single view, hafm",image,64,0.921875,0.9180327868852459,0.9333333333333333,0.9117647058823529,0.9892156862745098
+blur,"single view, hafm",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,0.9722222222222223
+blur,"late fusion (prob avg), identity view",image,64,0.90625,0.9032258064516129,0.9333333333333333,0.8823529411764706,0.9892156862745098
+blur,"late fusion (prob avg), identity view",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+blur,"TTA mean-logit, hafm",image,64,0.890625,0.8852459016393444,0.9,0.8823529411764706,0.988235294117647
+blur,"TTA mean-logit, hafm",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,0.9722222222222223
+blur,"TTA top-k confidence (old), hafm",image,64,0.890625,0.8852459016393444,0.9,0.8823529411764706,0.988235294117647
+blur,"TTA top-k confidence (old), hafm",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,0.9722222222222223
+blur,"log-prob fusion, equal weights, no beam",image,64,0.890625,0.8852459016393444,0.9,0.8823529411764706,0.988235294117647
+blur,"log-prob fusion, equal weights, no beam",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+blur,weighted beam + log-prob fusion (untuned),image,64,0.890625,0.8852459016393444,0.9,0.8823529411764706,0.988235294117647
+blur,weighted beam + log-prob fusion (untuned),sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+blur,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,0.890625,0.8852459016393444,0.9,0.8823529411764706,0.9044117647058822
+blur,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,12,0.8333333333333334,0.8333333333333334,0.8333333333333334,0.8333333333333334,0.9722222222222223
+jpeg,"single view, cnn",image,64,0.9375,0.9375,1.0,0.8823529411764706,0.9990196078431373
+jpeg,"single view, cnn",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+jpeg,"single view, gnn",image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+jpeg,"single view, gnn",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+jpeg,"single view, hafm",image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+jpeg,"single view, hafm",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+jpeg,"late fusion (prob avg), identity view",image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+jpeg,"late fusion (prob avg), identity view",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+jpeg,"TTA mean-logit, hafm",image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+jpeg,"TTA mean-logit, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+jpeg,"TTA top-k confidence (old), hafm",image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+jpeg,"TTA top-k confidence (old), hafm",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+jpeg,"log-prob fusion, equal weights, no beam",image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+jpeg,"log-prob fusion, equal weights, no beam",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+jpeg,weighted beam + log-prob fusion (untuned),image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+jpeg,weighted beam + log-prob fusion (untuned),sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+jpeg,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,0.9558823529411764
+jpeg,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+noise,"single view, cnn",image,64,0.984375,0.9836065573770492,1.0,0.9705882352941176,1.0
+noise,"single view, cnn",sample,12,1.0,1.0,1.0,1.0,1.0
+noise,"single view, gnn",image,64,0.984375,0.9836065573770492,1.0,0.9705882352941176,1.0
+noise,"single view, gnn",sample,12,1.0,1.0,1.0,1.0,1.0
+noise,"single view, hafm",image,64,1.0,1.0,1.0,1.0,1.0
+noise,"single view, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+noise,"late fusion (prob avg), identity view",image,64,0.984375,0.9836065573770492,1.0,0.9705882352941176,1.0
+noise,"late fusion (prob avg), identity view",sample,12,1.0,1.0,1.0,1.0,1.0
+noise,"TTA mean-logit, hafm",image,64,1.0,1.0,1.0,1.0,1.0
+noise,"TTA mean-logit, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+noise,"TTA top-k confidence (old), hafm",image,64,1.0,1.0,1.0,1.0,1.0
+noise,"TTA top-k confidence (old), hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+noise,"log-prob fusion, equal weights, no beam",image,64,1.0,1.0,1.0,1.0,1.0
+noise,"log-prob fusion, equal weights, no beam",sample,12,1.0,1.0,1.0,1.0,1.0
+noise,weighted beam + log-prob fusion (untuned),image,64,1.0,1.0,1.0,1.0,1.0
+noise,weighted beam + log-prob fusion (untuned),sample,12,1.0,1.0,1.0,1.0,1.0
+noise,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,1.0,1.0,1.0,1.0,1.0
+noise,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,12,1.0,1.0,1.0,1.0,1.0
+lowres,"single view, cnn",image,64,0.9375,0.9375,1.0,0.8823529411764706,0.9941176470588236
+lowres,"single view, cnn",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+lowres,"single view, gnn",image,64,0.953125,0.9508196721311476,0.9666666666666667,0.9411764705882353,0.9950980392156863
+lowres,"single view, gnn",sample,12,1.0,1.0,1.0,1.0,1.0
+lowres,"single view, hafm",image,64,0.953125,0.9491525423728815,0.9333333333333333,0.9705882352941176,0.9950980392156863
+lowres,"single view, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+lowres,"late fusion (prob avg), identity view",image,64,0.953125,0.9508196721311476,0.9666666666666667,0.9411764705882353,0.9950980392156863
+lowres,"late fusion (prob avg), identity view",sample,12,1.0,1.0,1.0,1.0,1.0
+lowres,"TTA mean-logit, hafm",image,64,1.0,1.0,1.0,1.0,1.0
+lowres,"TTA mean-logit, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+lowres,"TTA top-k confidence (old), hafm",image,64,1.0,1.0,1.0,1.0,1.0
+lowres,"TTA top-k confidence (old), hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+lowres,"log-prob fusion, equal weights, no beam",image,64,0.96875,0.967741935483871,1.0,0.9411764705882353,1.0
+lowres,"log-prob fusion, equal weights, no beam",sample,12,1.0,1.0,1.0,1.0,1.0
+lowres,weighted beam + log-prob fusion (untuned),image,64,0.96875,0.967741935483871,1.0,0.9411764705882353,1.0
+lowres,weighted beam + log-prob fusion (untuned),sample,12,1.0,1.0,1.0,1.0,1.0
+lowres,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,0.96875,0.967741935483871,1.0,0.9411764705882353,1.0
+lowres,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,12,1.0,1.0,1.0,1.0,1.0
+gray,"single view, cnn",image,64,1.0,1.0,1.0,1.0,1.0
+gray,"single view, cnn",sample,12,1.0,1.0,1.0,1.0,1.0
+gray,"single view, gnn",image,64,0.984375,0.983050847457627,0.9666666666666667,1.0,1.0
+gray,"single view, gnn",sample,12,1.0,1.0,1.0,1.0,1.0
+gray,"single view, hafm",image,64,0.953125,0.9473684210526316,0.9,1.0,1.0
+gray,"single view, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+gray,"late fusion (prob avg), identity view",image,64,0.984375,0.983050847457627,0.9666666666666667,1.0,1.0
+gray,"late fusion (prob avg), identity view",sample,12,1.0,1.0,1.0,1.0,1.0
+gray,"TTA mean-logit, hafm",image,64,0.96875,0.9655172413793104,0.9333333333333333,1.0,1.0
+gray,"TTA mean-logit, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+gray,"TTA top-k confidence (old), hafm",image,64,0.96875,0.9655172413793104,0.9333333333333333,1.0,1.0
+gray,"TTA top-k confidence (old), hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+gray,"log-prob fusion, equal weights, no beam",image,64,0.984375,0.983050847457627,0.9666666666666667,1.0,1.0
+gray,"log-prob fusion, equal weights, no beam",sample,12,1.0,1.0,1.0,1.0,1.0
+gray,weighted beam + log-prob fusion (untuned),image,64,0.984375,0.983050847457627,0.9666666666666667,1.0,1.0
+gray,weighted beam + log-prob fusion (untuned),sample,12,1.0,1.0,1.0,1.0,1.0
+gray,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,0.96875,0.9655172413793104,0.9333333333333333,1.0,0.9833333333333334
+gray,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,12,1.0,1.0,1.0,1.0,1.0
+hue,"single view, cnn",image,64,0.890625,0.8955223880597014,1.0,0.7941176470588235,1.0
+hue,"single view, cnn",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+hue,"single view, gnn",image,64,0.9375,0.9375,1.0,0.8823529411764706,1.0
+hue,"single view, gnn",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+hue,"single view, hafm",image,64,0.96875,0.967741935483871,1.0,0.9411764705882353,1.0
+hue,"single view, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+hue,"late fusion (prob avg), identity view",image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+hue,"late fusion (prob avg), identity view",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+hue,"TTA mean-logit, hafm",image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+hue,"TTA mean-logit, hafm",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+hue,"TTA top-k confidence (old), hafm",image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+hue,"TTA top-k confidence (old), hafm",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+hue,"log-prob fusion, equal weights, no beam",image,64,0.9375,0.9375,1.0,0.8823529411764706,1.0
+hue,"log-prob fusion, equal weights, no beam",sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+hue,weighted beam + log-prob fusion (untuned),image,64,0.9375,0.9375,1.0,0.8823529411764706,1.0
+hue,weighted beam + log-prob fusion (untuned),sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+hue,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,0.953125,0.9523809523809523,1.0,0.9117647058823529,1.0
+hue,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,12,0.9166666666666666,0.923076923076923,1.0,0.8333333333333334,1.0
+dark,"single view, cnn",image,64,1.0,1.0,1.0,1.0,1.0
+dark,"single view, cnn",sample,12,1.0,1.0,1.0,1.0,1.0
+dark,"single view, gnn",image,64,1.0,1.0,1.0,1.0,1.0
+dark,"single view, gnn",sample,12,1.0,1.0,1.0,1.0,1.0
+dark,"single view, hafm",image,64,1.0,1.0,1.0,1.0,1.0
+dark,"single view, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+dark,"late fusion (prob avg), identity view",image,64,1.0,1.0,1.0,1.0,1.0
+dark,"late fusion (prob avg), identity view",sample,12,1.0,1.0,1.0,1.0,1.0
+dark,"TTA mean-logit, hafm",image,64,1.0,1.0,1.0,1.0,1.0
+dark,"TTA mean-logit, hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+dark,"TTA top-k confidence (old), hafm",image,64,1.0,1.0,1.0,1.0,1.0
+dark,"TTA top-k confidence (old), hafm",sample,12,1.0,1.0,1.0,1.0,1.0
+dark,"log-prob fusion, equal weights, no beam",image,64,1.0,1.0,1.0,1.0,1.0
+dark,"log-prob fusion, equal weights, no beam",sample,12,1.0,1.0,1.0,1.0,1.0
+dark,weighted beam + log-prob fusion (untuned),image,64,1.0,1.0,1.0,1.0,1.0
+dark,weighted beam + log-prob fusion (untuned),sample,12,1.0,1.0,1.0,1.0,1.0
+dark,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,image,64,1.0,1.0,1.0,1.0,1.0
+dark,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,sample,12,1.0,1.0,1.0,1.0,1.0

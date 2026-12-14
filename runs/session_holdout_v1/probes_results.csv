@@ -1,0 +1,15 @@
+direction,method,auc_sample,n_test_real,n_test_fake
+2021-04-05_to_2021-04-06,frozen probe (StandardScaler + LR),0.85,12,5
+2021-04-05_to_2021-04-06,colour-statistics random forest (baseline),1.0,12,5
+2021-04-05_to_2021-04-06,colour mean only random forest (RGB+HSV means),0.9333333333333332,12,5
+2021-04-05_to_2021-04-06,exposure iso flash random forest (shortcut),0.5,12,5
+2021-04-05_to_2021-04-06,"frozen probe, group-label shuffle seed 101",0.6166666666666666,12,5
+2021-04-05_to_2021-04-06,"frozen probe, group-label shuffle seed 202",0.033333333333333326,12,5
+2021-04-05_to_2021-04-06,"frozen probe, group-label shuffle seed 303",0.8,12,5
+2021-04-06_to_2021-04-05,frozen probe (StandardScaler + LR),0.8,5,3
+2021-04-06_to_2021-04-05,colour-statistics random forest (baseline),1.0,5,3
+2021-04-06_to_2021-04-05,colour mean only random forest (RGB+HSV means),1.0,5,3
+2021-04-06_to_2021-04-05,exposure iso flash random forest (shortcut),0.5,5,3
+2021-04-06_to_2021-04-05,"frozen probe, group-label shuffle seed 101",0.3333333333333333,5,3
+2021-04-06_to_2021-04-05,"frozen probe, group-label shuffle seed 202",0.0,5,3
+2021-04-06_to_2021-04-05,"frozen probe, group-label shuffle seed 303",1.0,5,3

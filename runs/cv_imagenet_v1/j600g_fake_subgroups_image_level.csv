@@ -1,0 +1,69 @@
+level,subgroup,method,n_fake_images,n_fake_groups,recall_fake,recall_fake_lower_95,recall_fake_upper_95
+image,flash_off,"single view, cnn",35.0,7,1.0,1.0,1.0
+image,flash_off,"single view, cnn (validation-tuned threshold)",35.0,7,1.0,1.0,1.0
+image,flash_off,"single view, gnn",35.0,7,1.0,1.0,1.0
+image,flash_off,"single view, gnn (validation-tuned threshold)",35.0,7,1.0,1.0,1.0
+image,flash_off,"single view, hafm",35.0,7,1.0,1.0,1.0
+image,flash_off,"single view, hafm (validation-tuned threshold)",35.0,7,1.0,1.0,1.0
+image,flash_off,"late fusion (prob avg), identity view",35.0,7,1.0,1.0,1.0
+image,flash_off,"TTA mean-logit, hafm",35.0,7,1.0,1.0,1.0
+image,flash_off,"TTA mean-logit, hafm (validation-tuned threshold)",35.0,7,1.0,1.0,1.0
+image,flash_off,"TTA top-k confidence (old), hafm",35.0,7,1.0,1.0,1.0
+image,flash_off,"log-prob fusion, equal weights, no beam",35.0,7,1.0,1.0,1.0
+image,flash_off,weighted beam + log-prob fusion (untuned),35.0,7,1.0,1.0,1.0
+image,flash_off,weighted beam + log-prob fusion + random search,35.0,7,1.0,1.0,1.0
+image,flash_off,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,35.0,7,1.0,1.0,1.0
+image,flash_off,colour-statistics random forest (baseline),35.0,7,0.7714285714285715,0.4857142857142857,1.0
+image,flash_off,exposure iso flash random forest (shortcut),35.0,7,1.0,1.0,1.0
+image,flash_off,size file bpp random forest (shortcut),35.0,7,0.2571428571428571,0.02857142857142857,0.5428571428571428
+image,flash_on,"single view, cnn",65.0,13,1.0,1.0,1.0
+image,flash_on,"single view, cnn (validation-tuned threshold)",65.0,13,1.0,1.0,1.0
+image,flash_on,"single view, gnn",65.0,13,1.0,1.0,1.0
+image,flash_on,"single view, gnn (validation-tuned threshold)",65.0,13,1.0,1.0,1.0
+image,flash_on,"single view, hafm",65.0,13,1.0,1.0,1.0
+image,flash_on,"single view, hafm (validation-tuned threshold)",65.0,13,1.0,1.0,1.0
+image,flash_on,"late fusion (prob avg), identity view",65.0,13,1.0,1.0,1.0
+image,flash_on,"TTA mean-logit, hafm",65.0,13,1.0,1.0,1.0
+image,flash_on,"TTA mean-logit, hafm (validation-tuned threshold)",65.0,13,1.0,1.0,1.0
+image,flash_on,"TTA top-k confidence (old), hafm",65.0,13,1.0,1.0,1.0
+image,flash_on,"log-prob fusion, equal weights, no beam",65.0,13,1.0,1.0,1.0
+image,flash_on,weighted beam + log-prob fusion (untuned),65.0,13,1.0,1.0,1.0
+image,flash_on,weighted beam + log-prob fusion + random search,65.0,13,1.0,1.0,1.0
+image,flash_on,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,65.0,13,1.0,1.0,1.0
+image,flash_on,colour-statistics random forest (baseline),65.0,13,0.8769230769230769,0.691923076923077,1.0
+image,flash_on,exposure iso flash random forest (shortcut),65.0,13,1.0,1.0,1.0
+image,flash_on,size file bpp random forest (shortcut),65.0,13,0.9230769230769231,0.7692307692307693,1.0
+image,iso_le_100,"single view, cnn",100.0,20,1.0,1.0,1.0
+image,iso_le_100,"single view, cnn (validation-tuned threshold)",100.0,20,1.0,1.0,1.0
+image,iso_le_100,"single view, gnn",100.0,20,1.0,1.0,1.0
+image,iso_le_100,"single view, gnn (validation-tuned threshold)",100.0,20,1.0,1.0,1.0
+image,iso_le_100,"single view, hafm",100.0,20,1.0,1.0,1.0
+image,iso_le_100,"single view, hafm (validation-tuned threshold)",100.0,20,1.0,1.0,1.0
+image,iso_le_100,"late fusion (prob avg), identity view",100.0,20,1.0,1.0,1.0
+image,iso_le_100,"TTA mean-logit, hafm",100.0,20,1.0,1.0,1.0
+image,iso_le_100,"TTA mean-logit, hafm (validation-tuned threshold)",100.0,20,1.0,1.0,1.0
+image,iso_le_100,"TTA top-k confidence (old), hafm",100.0,20,1.0,1.0,1.0
+image,iso_le_100,"log-prob fusion, equal weights, no beam",100.0,20,1.0,1.0,1.0
+image,iso_le_100,weighted beam + log-prob fusion (untuned),100.0,20,1.0,1.0,1.0
+image,iso_le_100,weighted beam + log-prob fusion + random search,100.0,20,1.0,1.0,1.0
+image,iso_le_100,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,100.0,20,1.0,1.0,1.0
+image,iso_le_100,colour-statistics random forest (baseline),100.0,20,0.84,0.6797500000000001,0.97
+image,iso_le_100,exposure iso flash random forest (shortcut),100.0,20,1.0,1.0,1.0
+image,iso_le_100,size file bpp random forest (shortcut),100.0,20,0.69,0.48,0.88
+image,iso_gt_100_or_missing,"single view, cnn",0.0,0,,,
+image,iso_gt_100_or_missing,"single view, cnn (validation-tuned threshold)",0.0,0,,,
+image,iso_gt_100_or_missing,"single view, gnn",0.0,0,,,
+image,iso_gt_100_or_missing,"single view, gnn (validation-tuned threshold)",0.0,0,,,
+image,iso_gt_100_or_missing,"single view, hafm",0.0,0,,,
+image,iso_gt_100_or_missing,"single view, hafm (validation-tuned threshold)",0.0,0,,,
+image,iso_gt_100_or_missing,"late fusion (prob avg), identity view",0.0,0,,,
+image,iso_gt_100_or_missing,"TTA mean-logit, hafm",0.0,0,,,
+image,iso_gt_100_or_missing,"TTA mean-logit, hafm (validation-tuned threshold)",0.0,0,,,
+image,iso_gt_100_or_missing,"TTA top-k confidence (old), hafm",0.0,0,,,
+image,iso_gt_100_or_missing,"log-prob fusion, equal weights, no beam",0.0,0,,,
+image,iso_gt_100_or_missing,weighted beam + log-prob fusion (untuned),0.0,0,,,
+image,iso_gt_100_or_missing,weighted beam + log-prob fusion + random search,0.0,0,,,
+image,iso_gt_100_or_missing,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,0.0,0,,,
+image,iso_gt_100_or_missing,colour-statistics random forest (baseline),0.0,0,,,
+image,iso_gt_100_or_missing,exposure iso flash random forest (shortcut),0.0,0,,,
+image,iso_gt_100_or_missing,size file bpp random forest (shortcut),0.0,0,,,

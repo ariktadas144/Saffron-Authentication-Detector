@@ -1,0 +1,267 @@
+
+================ aggregate over 5 fold(s): ['fold0', 'fold1', 'fold2', 'fold3', 'fold4'] ================
+
+--- IMAGE level: mean ± std over folds (test folds) ---
+                                                                 acc        bal_acc        f1_fake    recall_fake    specificity            auc            ece
+single view, cnn                                       0.997 ± 0.006  0.997 ± 0.007  0.997 ± 0.007  0.993 ± 0.013      1.0 ± 0.0      1.0 ± 0.0   0.01 ± 0.011
+single view, cnn (validation-tuned threshold)          0.997 ± 0.006  0.997 ± 0.007  0.997 ± 0.007  0.993 ± 0.013      1.0 ± 0.0      1.0 ± 0.0   0.01 ± 0.011
+single view, gnn                                       0.997 ± 0.006  0.997 ± 0.007  0.997 ± 0.007  0.993 ± 0.013      1.0 ± 0.0      1.0 ± 0.0  0.005 ± 0.008
+single view, gnn (validation-tuned threshold)              1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.005 ± 0.008
+single view, hafm                                      0.997 ± 0.006  0.997 ± 0.007  0.997 ± 0.007  0.993 ± 0.013      1.0 ± 0.0      1.0 ± 0.0  0.004 ± 0.007
+single view, hafm (validation-tuned threshold)         0.997 ± 0.006  0.997 ± 0.007  0.997 ± 0.007  0.993 ± 0.013      1.0 ± 0.0      1.0 ± 0.0  0.004 ± 0.007
+late fusion (prob avg), identity view                  0.997 ± 0.006  0.997 ± 0.007  0.997 ± 0.007  0.993 ± 0.013      1.0 ± 0.0      1.0 ± 0.0   0.007 ± 0.01
+TTA mean-logit, hafm                                   0.991 ± 0.018    0.99 ± 0.02  0.989 ± 0.021    0.98 ± 0.04      1.0 ± 0.0      1.0 ± 0.0  0.008 ± 0.015
+TTA mean-logit, hafm (validation-tuned threshold)          1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.008 ± 0.015
+TTA top-k confidence (old), hafm                       0.997 ± 0.006  0.997 ± 0.007  0.997 ± 0.007  0.993 ± 0.013      1.0 ± 0.0      1.0 ± 0.0  0.007 ± 0.014
+log-prob fusion, equal weights, no beam                0.991 ± 0.018    0.99 ± 0.02  0.989 ± 0.021    0.98 ± 0.04      1.0 ± 0.0      1.0 ± 0.0  0.009 ± 0.016
+weighted beam + log-prob fusion (untuned)              0.991 ± 0.018    0.99 ± 0.02  0.989 ± 0.021    0.98 ± 0.04      1.0 ± 0.0      1.0 ± 0.0   0.01 ± 0.016
+weighted beam + log-prob fusion + random search        0.991 ± 0.018    0.99 ± 0.02  0.989 ± 0.021    0.98 ± 0.04      1.0 ± 0.0      1.0 ± 0.0  0.009 ± 0.019
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.991 ± 0.018    0.99 ± 0.02  0.989 ± 0.021    0.98 ± 0.04      1.0 ± 0.0      1.0 ± 0.0  0.009 ± 0.018
+colour-statistics random forest (baseline)             0.814 ± 0.028  0.817 ± 0.028  0.803 ± 0.033  0.849 ± 0.089  0.784 ± 0.082   0.93 ± 0.064  0.167 ± 0.037
+exposure iso flash random forest (shortcut)            0.853 ± 0.095  0.861 ± 0.093    0.851 ± 0.1   0.927 ± 0.09  0.796 ± 0.116  0.945 ± 0.033  0.138 ± 0.067
+size file bpp random forest (shortcut)                  0.71 ± 0.063  0.706 ± 0.055  0.673 ± 0.057  0.677 ± 0.176  0.735 ± 0.233  0.857 ± 0.076  0.223 ± 0.053
+
+--- SAMPLE level (all shots of a sample fused): mean ± std over folds (test folds) ---
+                                                                 acc        bal_acc        f1_fake    recall_fake    specificity            auc            ece
+single view, cnn                                           1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.011 ± 0.014
+single view, cnn (validation-tuned threshold)              1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.011 ± 0.014
+single view, gnn                                           1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.004 ± 0.006
+single view, gnn (validation-tuned threshold)              1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.004 ± 0.006
+single view, hafm                                          1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.003 ± 0.005
+single view, hafm (validation-tuned threshold)             1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.003 ± 0.005
+late fusion (prob avg), identity view                      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.006 ± 0.009
+TTA mean-logit, hafm                                       1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.008 ± 0.014
+TTA mean-logit, hafm (validation-tuned threshold)          1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.008 ± 0.014
+TTA top-k confidence (old), hafm                           1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.007 ± 0.014
+log-prob fusion, equal weights, no beam                    1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.009 ± 0.016
+weighted beam + log-prob fusion (untuned)                  1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0      1.0 ± 0.0  0.009 ± 0.016
+weighted beam + log-prob fusion + random search        0.985 ± 0.031  0.983 ± 0.033  0.982 ± 0.036  0.967 ± 0.067      1.0 ± 0.0      1.0 ± 0.0  0.014 ± 0.028
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.985 ± 0.031  0.983 ± 0.033  0.982 ± 0.036  0.967 ± 0.067      1.0 ± 0.0      1.0 ± 0.0  0.014 ± 0.027
+colour-statistics random forest (baseline)             0.797 ± 0.066  0.796 ± 0.065  0.797 ± 0.027   0.82 ± 0.107  0.771 ± 0.228  0.927 ± 0.066  0.199 ± 0.055
+exposure iso flash random forest (shortcut)            0.848 ± 0.098  0.851 ± 0.097  0.848 ± 0.098  0.893 ± 0.088   0.81 ± 0.116  0.939 ± 0.037   0.145 ± 0.07
+size file bpp random forest (shortcut)                 0.763 ± 0.082  0.757 ± 0.081   0.71 ± 0.119  0.647 ± 0.178  0.867 ± 0.194  0.907 ± 0.056  0.251 ± 0.045
+
+--- pooled out-of-fold, SAMPLE level, threshold 0.5 (every sample is tested exactly once) ---
+                                                         acc  bal_acc  f1_fake  recall_fake  specificity    auc
+single view, cnn                                       1.000    1.000    1.000        1.000        1.000  1.000
+single view, cnn (validation-tuned threshold)          1.000    1.000    1.000        1.000        1.000  1.000
+single view, gnn                                       1.000    1.000    1.000        1.000        1.000  1.000
+single view, gnn (validation-tuned threshold)          1.000    1.000    1.000        1.000        1.000  1.000
+single view, hafm                                      1.000    1.000    1.000        1.000        1.000  1.000
+single view, hafm (validation-tuned threshold)         1.000    1.000    1.000        1.000        1.000  1.000
+late fusion (prob avg), identity view                  1.000    1.000    1.000        1.000        1.000  1.000
+TTA mean-logit, hafm                                   1.000    1.000    1.000        1.000        1.000  1.000
+TTA mean-logit, hafm (validation-tuned threshold)      1.000    1.000    1.000        1.000        1.000  1.000
+TTA top-k confidence (old), hafm                       1.000    1.000    1.000        1.000        1.000  1.000
+log-prob fusion, equal weights, no beam                1.000    1.000    1.000        1.000        1.000  1.000
+weighted beam + log-prob fusion (untuned)              1.000    1.000    1.000        1.000        1.000  1.000
+weighted beam + log-prob fusion + random search        0.983    0.982    0.982        0.964        1.000  1.000
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.983    0.982    0.982        0.964        1.000  1.000
+colour-statistics random forest (baseline)             0.797    0.798    0.793        0.821        0.774  0.901
+exposure iso flash random forest (shortcut)            0.847    0.850    0.847        0.893        0.806  0.933
+size file bpp random forest (shortcut)                 0.763    0.757    0.720        0.643        0.871  0.879
+
+--- camera x class counts across held-out test folds ---
+          camera  y  n_images  n_groups
+samsung SM-G973F  0       101        17
+samsung SM-G973F  1        40         8
+samsung SM-J600G  0        60        12
+samsung SM-J600G  1       100        20
+         unknown  0        10         2
+
+--- camera: pooled test images (threshold adjusted using validation) ---
+                                                                          acc  bal_acc  recall_fake  specificity    auc  n_groups
+camera           method                                                                                                          
+samsung SM-G973F PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.979    0.962        0.925        1.000  0.952        25
+                 TTA mean-logit, hafm                                   0.979    0.962        0.925        1.000  1.000        25
+                 TTA mean-logit, hafm (validation-tuned threshold)      1.000    1.000        1.000        1.000  1.000        25
+                 TTA top-k confidence (old), hafm                       0.993    0.988        0.975        1.000  1.000        25
+                 colour-statistics random forest (baseline)             0.915    0.941        1.000        0.881  0.986        25
+                 exposure iso flash random forest (shortcut)            0.681    0.702        0.750        0.653  0.802        25
+                 late fusion (prob avg), identity view                  0.993    0.988        0.975        1.000  1.000        25
+                 log-prob fusion, equal weights, no beam                0.979    0.962        0.925        1.000  1.000        25
+                 single view, cnn                                       0.993    0.988        0.975        1.000  0.999        25
+                 single view, cnn (validation-tuned threshold)          0.993    0.988        0.975        1.000  1.000        25
+                 single view, gnn                                       0.993    0.988        0.975        1.000  1.000        25
+                 single view, gnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        25
+                 single view, hafm                                      0.993    0.988        0.975        1.000  1.000        25
+                 single view, hafm (validation-tuned threshold)         0.993    0.988        0.975        1.000  1.000        25
+                 size file bpp random forest (shortcut)                 0.624    0.655        0.725        0.584  0.727        25
+                 weighted beam + log-prob fusion (untuned)              0.979    0.962        0.925        1.000  1.000        25
+                 weighted beam + log-prob fusion + random search        0.979    0.962        0.925        1.000  1.000        25
+samsung SM-J600G PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000    1.000        1.000        1.000  1.000        32
+                 TTA mean-logit, hafm                                   1.000    1.000        1.000        1.000  1.000        32
+                 TTA mean-logit, hafm (validation-tuned threshold)      1.000    1.000        1.000        1.000  1.000        32
+                 TTA top-k confidence (old), hafm                       1.000    1.000        1.000        1.000  1.000        32
+                 colour-statistics random forest (baseline)             0.744    0.728        0.790        0.667  0.878        32
+                 exposure iso flash random forest (shortcut)            1.000    1.000        1.000        1.000  1.000        32
+                 late fusion (prob avg), identity view                  1.000    1.000        1.000        1.000  1.000        32
+                 log-prob fusion, equal weights, no beam                1.000    1.000        1.000        1.000  1.000        32
+                 single view, cnn                                       1.000    1.000        1.000        1.000  1.000        32
+                 single view, cnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        32
+                 single view, gnn                                       1.000    1.000        1.000        1.000  1.000        32
+                 single view, gnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        32
+                 single view, hafm                                      1.000    1.000        1.000        1.000  1.000        32
+                 single view, hafm (validation-tuned threshold)         1.000    1.000        1.000        1.000  1.000        32
+                 size file bpp random forest (shortcut)                 0.788    0.830        0.660        1.000  0.982        32
+                 weighted beam + log-prob fusion (untuned)              1.000    1.000        1.000        1.000  1.000        32
+                 weighted beam + log-prob fusion + random search        1.000    1.000        1.000        1.000  1.000        32
+unknown          PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000    0.500        0.000        1.000    NaN         2
+                 TTA mean-logit, hafm                                   1.000    0.500        0.000        1.000    NaN         2
+                 TTA mean-logit, hafm (validation-tuned threshold)      1.000    0.500        0.000        1.000    NaN         2
+                 TTA top-k confidence (old), hafm                       1.000    0.500        0.000        1.000    NaN         2
+                 colour-statistics random forest (baseline)             0.500    0.250        0.000        0.500    NaN         2
+                 exposure iso flash random forest (shortcut)            1.000    0.500        0.000        1.000    NaN         2
+                 late fusion (prob avg), identity view                  1.000    0.500        0.000        1.000    NaN         2
+                 log-prob fusion, equal weights, no beam                1.000    0.500        0.000        1.000    NaN         2
+                 single view, cnn                                       1.000    0.500        0.000        1.000    NaN         2
+                 single view, cnn (validation-tuned threshold)          1.000    0.500        0.000        1.000    NaN         2
+                 single view, gnn                                       1.000    0.500        0.000        1.000    NaN         2
+                 single view, gnn (validation-tuned threshold)          1.000    0.500        0.000        1.000    NaN         2
+                 single view, hafm                                      1.000    0.500        0.000        1.000    NaN         2
+                 single view, hafm (validation-tuned threshold)         1.000    0.500        0.000        1.000    NaN         2
+                 size file bpp random forest (shortcut)                 0.700    0.350        0.000        0.700    NaN         2
+                 weighted beam + log-prob fusion (untuned)              1.000    0.500        0.000        1.000    NaN         2
+                 weighted beam + log-prob fusion + random search        1.000    0.500        0.000        1.000    NaN         2
+
+--- camera: pooled test samples (threshold adjusted using validation) ---
+                                                                          acc  bal_acc  recall_fake  specificity    auc  n_groups
+camera           method                                                                                                          
+samsung SM-G973F PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.960    0.938        0.875        1.000  1.000        25
+                 TTA mean-logit, hafm                                   1.000    1.000        1.000        1.000  1.000        25
+                 TTA mean-logit, hafm (validation-tuned threshold)      1.000    1.000        1.000        1.000  1.000        25
+                 TTA top-k confidence (old), hafm                       1.000    1.000        1.000        1.000  1.000        25
+                 colour-statistics random forest (baseline)             0.960    0.971        1.000        0.941  1.000        25
+                 exposure iso flash random forest (shortcut)            0.640    0.636        0.625        0.647  0.750        25
+                 late fusion (prob avg), identity view                  1.000    1.000        1.000        1.000  1.000        25
+                 log-prob fusion, equal weights, no beam                1.000    1.000        1.000        1.000  1.000        25
+                 single view, cnn                                       1.000    1.000        1.000        1.000  1.000        25
+                 single view, cnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        25
+                 single view, gnn                                       1.000    1.000        1.000        1.000  1.000        25
+                 single view, gnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        25
+                 single view, hafm                                      1.000    1.000        1.000        1.000  1.000        25
+                 single view, hafm (validation-tuned threshold)         1.000    1.000        1.000        1.000  1.000        25
+                 size file bpp random forest (shortcut)                 0.760    0.724        0.625        0.824  0.801        25
+                 weighted beam + log-prob fusion (untuned)              1.000    1.000        1.000        1.000  1.000        25
+                 weighted beam + log-prob fusion + random search        0.960    0.938        0.875        1.000  1.000        25
+samsung SM-J600G PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000    1.000        1.000        1.000  1.000        32
+                 TTA mean-logit, hafm                                   1.000    1.000        1.000        1.000  1.000        32
+                 TTA mean-logit, hafm (validation-tuned threshold)      1.000    1.000        1.000        1.000  1.000        32
+                 TTA top-k confidence (old), hafm                       1.000    1.000        1.000        1.000  1.000        32
+                 colour-statistics random forest (baseline)             0.719    0.708        0.750        0.667  0.837        32
+                 exposure iso flash random forest (shortcut)            1.000    1.000        1.000        1.000  1.000        32
+                 late fusion (prob avg), identity view                  1.000    1.000        1.000        1.000  1.000        32
+                 log-prob fusion, equal weights, no beam                1.000    1.000        1.000        1.000  1.000        32
+                 single view, cnn                                       1.000    1.000        1.000        1.000  1.000        32
+                 single view, cnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        32
+                 single view, gnn                                       1.000    1.000        1.000        1.000  1.000        32
+                 single view, gnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        32
+                 single view, hafm                                      1.000    1.000        1.000        1.000  1.000        32
+                 single view, hafm (validation-tuned threshold)         1.000    1.000        1.000        1.000  1.000        32
+                 size file bpp random forest (shortcut)                 0.781    0.825        0.650        1.000  0.954        32
+                 weighted beam + log-prob fusion (untuned)              1.000    1.000        1.000        1.000  1.000        32
+                 weighted beam + log-prob fusion + random search        1.000    1.000        1.000        1.000  1.000        32
+unknown          PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000    0.500        0.000        1.000    NaN         2
+                 TTA mean-logit, hafm                                   1.000    0.500        0.000        1.000    NaN         2
+                 TTA mean-logit, hafm (validation-tuned threshold)      1.000    0.500        0.000        1.000    NaN         2
+                 TTA top-k confidence (old), hafm                       1.000    0.500        0.000        1.000    NaN         2
+                 colour-statistics random forest (baseline)             0.000    0.000        0.000        0.000    NaN         2
+                 exposure iso flash random forest (shortcut)            1.000    0.500        0.000        1.000    NaN         2
+                 late fusion (prob avg), identity view                  1.000    0.500        0.000        1.000    NaN         2
+                 log-prob fusion, equal weights, no beam                1.000    0.500        0.000        1.000    NaN         2
+                 single view, cnn                                       1.000    0.500        0.000        1.000    NaN         2
+                 single view, cnn (validation-tuned threshold)          1.000    0.500        0.000        1.000    NaN         2
+                 single view, gnn                                       1.000    0.500        0.000        1.000    NaN         2
+                 single view, gnn (validation-tuned threshold)          1.000    0.500        0.000        1.000    NaN         2
+                 single view, hafm                                      1.000    0.500        0.000        1.000    NaN         2
+                 single view, hafm (validation-tuned threshold)         1.000    0.500        0.000        1.000    NaN         2
+                 size file bpp random forest (shortcut)                 0.500    0.250        0.000        0.500    NaN         2
+                 weighted beam + log-prob fusion (untuned)              1.000    0.500        0.000        1.000    NaN         2
+                 weighted beam + log-prob fusion + random search        1.000    0.500        0.000        1.000    NaN         2
+
+--- J600G flash: pooled test images (threshold adjusted using validation) ---
+                                                                     acc  bal_acc  recall_fake  specificity    auc  n_groups
+J600G flash method                                                                                                          
+off         PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000    1.000        1.000        1.000  1.000        19
+            TTA mean-logit, hafm                                   1.000    1.000        1.000        1.000  1.000        19
+            TTA mean-logit, hafm (validation-tuned threshold)      1.000    1.000        1.000        1.000  1.000        19
+            TTA top-k confidence (old), hafm                       1.000    1.000        1.000        1.000  1.000        19
+            colour-statistics random forest (baseline)             0.653    0.648        0.629        0.667  0.846        19
+            exposure iso flash random forest (shortcut)            1.000    1.000        1.000        1.000  1.000        19
+            late fusion (prob avg), identity view                  1.000    1.000        1.000        1.000  1.000        19
+            log-prob fusion, equal weights, no beam                1.000    1.000        1.000        1.000  1.000        19
+            single view, cnn                                       1.000    1.000        1.000        1.000  1.000        19
+            single view, cnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        19
+            single view, gnn                                       1.000    1.000        1.000        1.000  1.000        19
+            single view, gnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        19
+            single view, hafm                                      1.000    1.000        1.000        1.000  1.000        19
+            single view, hafm (validation-tuned threshold)         1.000    1.000        1.000        1.000  1.000        19
+            size file bpp random forest (shortcut)                 0.684    0.571        0.143        1.000  0.948        19
+            weighted beam + log-prob fusion (untuned)              1.000    1.000        1.000        1.000  1.000        19
+            weighted beam + log-prob fusion + random search        1.000    1.000        1.000        1.000  1.000        19
+on          PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000    0.500        1.000        0.000    NaN        13
+            TTA mean-logit, hafm                                   1.000    0.500        1.000        0.000    NaN        13
+            TTA mean-logit, hafm (validation-tuned threshold)      1.000    0.500        1.000        0.000    NaN        13
+            TTA top-k confidence (old), hafm                       1.000    0.500        1.000        0.000    NaN        13
+            colour-statistics random forest (baseline)             0.877    0.438        0.877        0.000    NaN        13
+            exposure iso flash random forest (shortcut)            1.000    0.500        1.000        0.000    NaN        13
+            late fusion (prob avg), identity view                  1.000    0.500        1.000        0.000    NaN        13
+            log-prob fusion, equal weights, no beam                1.000    0.500        1.000        0.000    NaN        13
+            single view, cnn                                       1.000    0.500        1.000        0.000    NaN        13
+            single view, cnn (validation-tuned threshold)          1.000    0.500        1.000        0.000    NaN        13
+            single view, gnn                                       1.000    0.500        1.000        0.000    NaN        13
+            single view, gnn (validation-tuned threshold)          1.000    0.500        1.000        0.000    NaN        13
+            single view, hafm                                      1.000    0.500        1.000        0.000    NaN        13
+            single view, hafm (validation-tuned threshold)         1.000    0.500        1.000        0.000    NaN        13
+            size file bpp random forest (shortcut)                 0.938    0.469        0.938        0.000    NaN        13
+            weighted beam + log-prob fusion (untuned)              1.000    0.500        1.000        0.000    NaN        13
+            weighted beam + log-prob fusion + random search        1.000    0.500        1.000        0.000    NaN        13
+
+--- J600G flash: pooled test samples (threshold adjusted using validation) ---
+                                                                     acc  bal_acc  recall_fake  specificity    auc  n_groups
+J600G flash method                                                                                                          
+off         PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000    1.000        1.000        1.000  1.000        19
+            TTA mean-logit, hafm                                   1.000    1.000        1.000        1.000  1.000        19
+            TTA mean-logit, hafm (validation-tuned threshold)      1.000    1.000        1.000        1.000  1.000        19
+            TTA top-k confidence (old), hafm                       1.000    1.000        1.000        1.000  1.000        19
+            colour-statistics random forest (baseline)             0.632    0.619        0.571        0.667  0.750        19
+            exposure iso flash random forest (shortcut)            1.000    1.000        1.000        1.000  1.000        19
+            late fusion (prob avg), identity view                  1.000    1.000        1.000        1.000  1.000        19
+            log-prob fusion, equal weights, no beam                1.000    1.000        1.000        1.000  1.000        19
+            single view, cnn                                       1.000    1.000        1.000        1.000  1.000        19
+            single view, cnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        19
+            single view, gnn                                       1.000    1.000        1.000        1.000  1.000        19
+            single view, gnn (validation-tuned threshold)          1.000    1.000        1.000        1.000  1.000        19
+            single view, hafm                                      1.000    1.000        1.000        1.000  1.000        19
+            single view, hafm (validation-tuned threshold)         1.000    1.000        1.000        1.000  1.000        19
+            size file bpp random forest (shortcut)                 0.842    0.786        0.571        1.000  0.952        19
+            weighted beam + log-prob fusion (untuned)              1.000    1.000        1.000        1.000  1.000        19
+            weighted beam + log-prob fusion + random search        1.000    1.000        1.000        1.000  1.000        19
+on          PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000    0.500        1.000        0.000    NaN        13
+            TTA mean-logit, hafm                                   1.000    0.500        1.000        0.000    NaN        13
+            TTA mean-logit, hafm (validation-tuned threshold)      1.000    0.500        1.000        0.000    NaN        13
+            TTA top-k confidence (old), hafm                       1.000    0.500        1.000        0.000    NaN        13
+            colour-statistics random forest (baseline)             0.846    0.423        0.846        0.000    NaN        13
+            exposure iso flash random forest (shortcut)            1.000    0.500        1.000        0.000    NaN        13
+            late fusion (prob avg), identity view                  1.000    0.500        1.000        0.000    NaN        13
+            log-prob fusion, equal weights, no beam                1.000    0.500        1.000        0.000    NaN        13
+            single view, cnn                                       1.000    0.500        1.000        0.000    NaN        13
+            single view, cnn (validation-tuned threshold)          1.000    0.500        1.000        0.000    NaN        13
+            single view, gnn                                       1.000    0.500        1.000        0.000    NaN        13
+            single view, gnn (validation-tuned threshold)          1.000    0.500        1.000        0.000    NaN        13
+            single view, hafm                                      1.000    0.500        1.000        0.000    NaN        13
+            single view, hafm (validation-tuned threshold)         1.000    0.500        1.000        0.000    NaN        13
+            size file bpp random forest (shortcut)                 0.692    0.346        0.692        0.000    NaN        13
+            weighted beam + log-prob fusion (untuned)              1.000    0.500        1.000        0.000    NaN        13
+            weighted beam + log-prob fusion + random search        1.000    0.500        1.000        0.000    NaN        13
+
+--- SM-J600G fake-only pooled test recall by image and sample ---
+ level              subgroup                                                method  n_fake_images  n_fake_groups  recall_fake  recall_fake_lower_95  recall_fake_upper_95
+ image             flash_off PROPOSED: Wombat-OA + weighted beam + log-prob fusion           35.0              7          1.0                   1.0                   1.0
+sample             flash_off PROPOSED: Wombat-OA + weighted beam + log-prob fusion            NaN              7          1.0                   1.0                   1.0
+ image              flash_on PROPOSED: Wombat-OA + weighted beam + log-prob fusion           65.0             13          1.0                   1.0                   1.0
+sample              flash_on PROPOSED: Wombat-OA + weighted beam + log-prob fusion            NaN             13          1.0                   1.0                   1.0
+ image            iso_le_100 PROPOSED: Wombat-OA + weighted beam + log-prob fusion          100.0             20          1.0                   1.0                   1.0
+sample            iso_le_100 PROPOSED: Wombat-OA + weighted beam + log-prob fusion            NaN             20          1.0                   1.0                   1.0
+ image iso_gt_100_or_missing PROPOSED: Wombat-OA + weighted beam + log-prob fusion            0.0              0          NaN                   NaN                   NaN
+sample iso_gt_100_or_missing PROPOSED: Wombat-OA + weighted beam + log-prob fusion            NaN              0          NaN                   NaN                   NaN

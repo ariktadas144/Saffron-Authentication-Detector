@@ -1,0 +1,82 @@
+scope,method,n_samples,n_images,n_fake,n_real,status,auc,accuracy,auc_lower_95,auc_upper_95,accuracy_lower_95,accuracy_upper_95,setup,run
+"SM-G973F ISO 100/125/160, flash off",Proposed,16,80,8,8,ok,1.0,1.0,1.0,1.0,1.0,1.0,ours_only,cv_imagenet_v1
+"SM-G973F ISO 100/125/160, flash off",Colour baseline,16,80,8,8,ok,0.984375,0.9375,0.9047619047619048,1.0,0.8125,1.0,ours_only,cv_imagenet_v1
+"SM-G973F ISO 100/125/160, flash off",EXIF-only baseline,16,80,8,8,ok,0.703125,0.625,0.380952380952381,0.968266369047619,0.375,0.875,ours_only,cv_imagenet_v1
+camera=samsung SM-G973F,Proposed,25,141,8,17,ok,1.0,1.0,0.9999999999999999,1.0,1.0,1.0,ours_only,cv_imagenet_v1
+camera=samsung SM-G973F,Colour baseline,25,141,8,17,ok,0.9926470588235294,0.92,0.9558823529411764,1.0,0.8,1.0,ours_only,cv_imagenet_v1
+camera=samsung SM-G973F,EXIF-only baseline,25,141,8,17,ok,0.7389705882352942,0.68,0.5277777777777778,0.9206349206349206,0.48,0.84,ours_only,cv_imagenet_v1
+camera=samsung SM-J600G,Proposed,32,160,20,12,ok,1.0,1.0,1.0,1.0,1.0,1.0,ours_only,cv_imagenet_v1
+camera=samsung SM-J600G,Colour baseline,32,160,20,12,ok,0.85,0.78125,0.7031063988095239,0.9635627530364371,0.625,0.90625,ours_only,cv_imagenet_v1
+camera=samsung SM-J600G,EXIF-only baseline,32,160,20,12,ok,1.0,0.96875,0.9999999999999999,1.0,0.90625,1.0,ours_only,cv_imagenet_v1
+camera=unknown,Proposed,2,10,0,2,one class only; metrics not estimable,,,,,,,ours_only,cv_imagenet_v1
+camera=unknown,Colour baseline,2,10,0,2,one class only; metrics not estimable,,,,,,,ours_only,cv_imagenet_v1
+camera=unknown,EXIF-only baseline,2,10,0,2,one class only; metrics not estimable,,,,,,,ours_only,cv_imagenet_v1
+capture_date=2021:03:10,Proposed,1,5,0,1,one class only; metrics not estimable,,,,,,,ours_only,cv_imagenet_v1
+capture_date=2021:03:10,Colour baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,ours_only,cv_imagenet_v1
+capture_date=2021:03:10,EXIF-only baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,ours_only,cv_imagenet_v1
+capture_date=2021:03:11,Proposed,1,5,0,1,one class only; metrics not estimable,,,,,,,ours_only,cv_imagenet_v1
+capture_date=2021:03:11,Colour baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,ours_only,cv_imagenet_v1
+capture_date=2021:03:11,EXIF-only baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,ours_only,cv_imagenet_v1
+capture_date=2021:04:05,Proposed,8,56,3,5,ok,1.0,1.0,1.0,1.0,1.0,1.0,ours_only,cv_imagenet_v1
+capture_date=2021:04:05,Colour baseline,8,56,3,5,ok,1.0,1.0,1.0,1.0,1.0,1.0,ours_only,cv_imagenet_v1
+capture_date=2021:04:05,EXIF-only baseline,8,56,3,5,ok,0.8666666666666667,0.75,0.5,1.0,0.375,1.0,ours_only,cv_imagenet_v1
+capture_date=2021:04:06,Proposed,17,85,5,12,ok,1.0,1.0,1.0,1.0,1.0,1.0,ours_only,cv_imagenet_v1
+capture_date=2021:04:06,Colour baseline,17,85,5,12,ok,0.9833333333333333,0.8823529411764706,0.9047619047619048,1.0,0.7058823529411765,1.0,ours_only,cv_imagenet_v1
+capture_date=2021:04:06,EXIF-only baseline,17,85,5,12,ok,0.725,0.6470588235294118,0.46153846153846156,0.9457070707070707,0.4117647058823529,0.8823529411764706,ours_only,cv_imagenet_v1
+capture_date=2021:04:14,Proposed,32,160,20,12,ok,1.0,1.0,1.0,1.0,1.0,1.0,ours_only,cv_imagenet_v1
+capture_date=2021:04:14,Colour baseline,32,160,20,12,ok,0.85,0.78125,0.7031063988095239,0.9635627530364371,0.625,0.90625,ours_only,cv_imagenet_v1
+capture_date=2021:04:14,EXIF-only baseline,32,160,20,12,ok,1.0,0.96875,0.9999999999999999,1.0,0.90625,1.0,ours_only,cv_imagenet_v1
+"SM-G973F ISO 100/125/160, flash off",Proposed,16,80,8,8,ok,1.0,0.9375,1.0,1.0,0.8125,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+"SM-G973F ISO 100/125/160, flash off",Colour baseline,16,80,8,8,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+"SM-G973F ISO 100/125/160, flash off",EXIF-only baseline,16,80,8,8,ok,0.640625,0.5625,0.31744047619047616,0.9206659226190472,0.3125,0.8125,sdb_trainonly,cv_sdb_trainonly_v1
+camera=samsung SM-G973F,Proposed,25,141,8,17,ok,1.0,0.96,1.0,1.0,0.88,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+camera=samsung SM-G973F,Colour baseline,25,141,8,17,ok,1.0,0.96,1.0,1.0,0.88,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+camera=samsung SM-G973F,EXIF-only baseline,25,141,8,17,ok,0.75,0.64,0.5438405797101449,0.9285714285714286,0.44,0.84,sdb_trainonly,cv_sdb_trainonly_v1
+camera=samsung SM-J600G,Proposed,32,160,20,12,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+camera=samsung SM-J600G,Colour baseline,32,160,20,12,ok,0.8374999999999999,0.71875,0.6833134920634921,0.9570638020833329,0.5625,0.875,sdb_trainonly,cv_sdb_trainonly_v1
+camera=samsung SM-J600G,EXIF-only baseline,32,160,20,12,ok,1.0,1.0,0.9999999999999999,1.0,1.0,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+camera=unknown,Proposed,2,10,0,2,one class only; metrics not estimable,,,,,,,sdb_trainonly,cv_sdb_trainonly_v1
+camera=unknown,Colour baseline,2,10,0,2,one class only; metrics not estimable,,,,,,,sdb_trainonly,cv_sdb_trainonly_v1
+camera=unknown,EXIF-only baseline,2,10,0,2,one class only; metrics not estimable,,,,,,,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:03:10,Proposed,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:03:10,Colour baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:03:10,EXIF-only baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:03:11,Proposed,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:03:11,Colour baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:03:11,EXIF-only baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:04:05,Proposed,8,56,3,5,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:04:05,Colour baseline,8,56,3,5,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:04:05,EXIF-only baseline,8,56,3,5,ok,1.0,0.875,1.0,1.0,0.625,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:04:06,Proposed,17,85,5,12,ok,1.0,0.9411764705882353,1.0,1.0,0.8235294117647058,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:04:06,Colour baseline,17,85,5,12,ok,1.0,0.9411764705882353,0.9999999999999999,1.0,0.8235294117647058,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:04:06,EXIF-only baseline,17,85,5,12,ok,0.7166666666666667,0.5294117647058824,0.43333333333333335,0.9444444444444445,0.29411764705882354,0.7647058823529411,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:04:14,Proposed,32,160,20,12,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:04:14,Colour baseline,32,160,20,12,ok,0.8374999999999999,0.71875,0.6833134920634921,0.9570638020833329,0.5625,0.875,sdb_trainonly,cv_sdb_trainonly_v1
+capture_date=2021:04:14,EXIF-only baseline,32,160,20,12,ok,1.0,1.0,0.9999999999999999,1.0,1.0,1.0,sdb_trainonly,cv_sdb_trainonly_v1
+"SM-G973F ISO 100/125/160, flash off",Proposed,16,80,8,8,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+"SM-G973F ISO 100/125/160, flash off",Colour baseline,16,80,8,8,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+"SM-G973F ISO 100/125/160, flash off",EXIF-only baseline,16,80,8,8,ok,0.640625,0.625,0.31746031746031744,0.9206349206349206,0.375,0.875,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+camera=samsung SM-G973F,Proposed,25,141,8,17,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+camera=samsung SM-G973F,Colour baseline,25,141,8,17,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+camera=samsung SM-G973F,EXIF-only baseline,25,141,8,17,ok,0.6801470588235294,0.6,0.45999999999999996,0.875,0.4,0.8,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+camera=samsung SM-J600G,Proposed,32,160,20,12,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+camera=samsung SM-J600G,Colour baseline,32,160,20,12,ok,0.8416666666666667,0.71875,0.6908212560386474,0.9583333333333333,0.5625,0.875,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+camera=samsung SM-J600G,EXIF-only baseline,32,160,20,12,ok,1.0,0.96875,0.9999999999999999,1.0,0.90625,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+camera=unknown,Proposed,2,10,0,2,one class only; metrics not estimable,,,,,,,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+camera=unknown,Colour baseline,2,10,0,2,one class only; metrics not estimable,,,,,,,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+camera=unknown,EXIF-only baseline,2,10,0,2,one class only; metrics not estimable,,,,,,,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:03:10,Proposed,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:03:10,Colour baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:03:10,EXIF-only baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:03:11,Proposed,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:03:11,Colour baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:03:11,EXIF-only baseline,1,5,0,1,one class only; metrics not estimable,,,,,,,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:04:05,Proposed,8,56,3,5,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:04:05,Colour baseline,8,56,3,5,ok,1.0,1.0,0.9999999999999999,1.0,1.0,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:04:05,EXIF-only baseline,8,56,3,5,ok,0.8,0.75,0.4,1.0,0.375,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:04:06,Proposed,17,85,5,12,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:04:06,Colour baseline,17,85,5,12,ok,1.0,1.0,0.9999999999999999,1.0,1.0,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:04:06,EXIF-only baseline,17,85,5,12,ok,0.6583333333333333,0.5294117647058824,0.3666666666666667,0.9230769230769231,0.29411764705882354,0.7647058823529411,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:04:14,Proposed,32,160,20,12,ok,1.0,1.0,1.0,1.0,1.0,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:04:14,Colour baseline,32,160,20,12,ok,0.8416666666666667,0.71875,0.6908212560386474,0.9583333333333333,0.5625,0.875,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1
+capture_date=2021:04:14,EXIF-only baseline,32,160,20,12,ok,1.0,0.96875,0.9999999999999999,1.0,0.90625,1.0,sdb_loro_taliouine,cv_sdb_loro_taliouine_v1

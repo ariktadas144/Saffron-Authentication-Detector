@@ -1,0 +1,73 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795276534.977335   13212 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795276543.359178   13212 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\arpit\Downloads\Saffron_project\.venv\Lib\site-packages\keras\src\backend\tensorflow\core.py:233: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+
+fold 2: 65 test images / 13 samples, weights final.weights.h5
+WARNING:tensorflow:5 out of the last 5 calls to <function conv.<locals>._conv_xla at 0x0000022FD364A160> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function conv.<locals>._conv_xla at 0x0000022FD364A160> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+   clean   done
+   blur    done
+   jpeg    done
+   noise   done
+   lowres  done
+   gray    done
+   hue     done
+   dark    done
+
+=== ACC by perturbation, SAMPLE level, pooled over folds [2] (rows = methods) ===
+perturbation                                           clean  blur  jpeg  noise  lowres   gray    hue   dark
+method                                                                                                      
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion    1.0   1.0   1.0  1.000   0.769  0.615  0.462  1.000
+TTA mean-logit, hafm                                     1.0   1.0   1.0  1.000   0.846  0.615  0.462  1.000
+TTA top-k confidence (old), hafm                         1.0   1.0   1.0  1.000   0.846  0.615  0.462  1.000
+late fusion (prob avg), identity view                    1.0   1.0   1.0  1.000   0.923  0.615  0.462  1.000
+log-prob fusion, equal weights, no beam                  1.0   1.0   1.0  1.000   0.923  0.615  0.462  1.000
+single view, cnn                                         1.0   1.0   1.0  1.000   1.000  0.615  0.538  1.000
+single view, gnn                                         1.0   1.0   1.0  0.923   0.923  0.615  0.462  0.923
+single view, hafm                                        1.0   1.0   1.0  1.000   0.923  0.615  0.462  1.000
+weighted beam + log-prob fusion (untuned)                1.0   1.0   1.0  1.000   0.923  0.615  0.462  1.000
+
+=== AUC by perturbation, SAMPLE level, pooled over folds [2] (rows = methods) ===
+perturbation                                           clean  blur  jpeg  noise  lowres   gray    hue  dark
+method                                                                                                     
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion    1.0   1.0   1.0    1.0   1.000  0.643  0.500   1.0
+TTA mean-logit, hafm                                     1.0   1.0   1.0    1.0   1.000  1.000  0.786   1.0
+TTA top-k confidence (old), hafm                         1.0   1.0   1.0    1.0   1.000  1.000  0.786   1.0
+late fusion (prob avg), identity view                    1.0   1.0   1.0    1.0   1.000  1.000  0.881   1.0
+log-prob fusion, equal weights, no beam                  1.0   1.0   1.0    1.0   1.000  1.000  0.833   1.0
+single view, cnn                                         1.0   1.0   1.0    1.0   1.000  0.976  0.905   1.0
+single view, gnn                                         1.0   1.0   1.0    1.0   0.976  1.000  0.952   1.0
+single view, hafm                                        1.0   1.0   1.0    1.0   1.000  1.000  0.786   1.0
+weighted beam + log-prob fusion (untuned)                1.0   1.0   1.0    1.0   1.000  1.000  0.833   1.0
+
+=== ACC by perturbation, IMAGE level, pooled over folds [2] (rows = methods) ===
+perturbation                                           clean  blur   jpeg  noise  lowres   gray    hue   dark
+method                                                                                                       
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion  0.985   1.0  0.985  0.985   0.846  0.600  0.462  0.969
+TTA mean-logit, hafm                                   0.985   1.0  1.000  1.000   0.815  0.600  0.462  1.000
+TTA top-k confidence (old), hafm                       0.985   1.0  1.000  1.000   0.862  0.600  0.462  1.000
+late fusion (prob avg), identity view                  0.985   1.0  0.969  0.985   0.862  0.646  0.462  0.969
+log-prob fusion, equal weights, no beam                0.969   1.0  0.969  1.000   0.877  0.615  0.462  0.985
+single view, cnn                                       0.985   1.0  0.938  1.000   0.892  0.708  0.492  0.969
+single view, gnn                                       0.969   1.0  0.969  0.954   0.877  0.646  0.462  0.938
+single view, hafm                                      0.985   1.0  0.985  1.000   0.831  0.646  0.462  0.969
+weighted beam + log-prob fusion (untuned)              0.969   1.0  0.985  0.985   0.862  0.600  0.462  0.985
+
+=== AUC by perturbation, IMAGE level, pooled over folds [2] (rows = methods) ===
+perturbation                                           clean  blur   jpeg  noise  lowres   gray    hue   dark
+method                                                                                                       
+PROPOSED: Wombat-OA + weighted beam + log-prob fusion  1.000   1.0  0.998  0.986   0.882  0.643  0.500  1.000
+TTA mean-logit, hafm                                   1.000   1.0  1.000  1.000   0.990  0.999  0.783  1.000
+TTA top-k confidence (old), hafm                       1.000   1.0  1.000  1.000   0.992  0.996  0.783  1.000
+late fusion (prob avg), identity view                  0.999   1.0  0.999  1.000   0.983  0.992  0.887  0.992
+log-prob fusion, equal weights, no beam                1.000   1.0  0.999  1.000   0.983  0.997  0.837  1.000
+single view, cnn                                       0.997   1.0  0.999  1.000   0.982  0.979  0.881  0.993
+single view, gnn                                       0.999   1.0  0.996  0.998   0.971  0.996  0.912  0.991
+single view, hafm                                      0.998   1.0  1.000  1.000   0.989  0.997  0.792  0.994
+weighted beam + log-prob fusion (untuned)              1.000   1.0  0.999  1.000   0.979  0.995  0.832  1.000
+
+saved runs/cv_imagenet_v1/stress_results.csv
