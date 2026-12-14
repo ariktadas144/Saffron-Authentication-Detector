@@ -24,6 +24,7 @@ from manifest_paths import normalize_manifest_paths, normalize_manifest_path
 
 CLASS_NAMES = ["real", "fake"]          # index 0 = real, index 1 = fake (positive)
 HEADS = ["cnn", "gnn", "hafm"]
+ARCHS = ("cnn", "gnn", "full")
 VIEWS = ["id", "hflip", "vflip", "rot90", "rot180", "rot270", "crop90", "crop80"]   # all colour-preserving
 
 
@@ -45,7 +46,19 @@ class Config:
     imagenet: bool = True
     seed: int = 42
     capture_invariant: bool = False
+    arch: str = "full"              # "cnn" | "gnn" | "full"
     loss_weights: dict = field(default_factory=lambda: {"cnn": 0.5, "gnn": 0.5, "hafm": 1.0})
+
+
+def active_heads(cfg: Config) -> list[str]:
+    """Return active prediction head names for the configured architecture."""
+    if cfg.arch not in ARCHS:
+        raise ValueError(f"Unsupported arch {cfg.arch!r}; expected one of {ARCHS}")
+    if cfg.arch == "cnn":
+        return ["cnn"]
+    if cfg.arch == "gnn":
+        return ["gnn"]
+    return list(HEADS)
 
 
 # =====================================================================================
@@ -77,15 +90,17 @@ def make_datasets(root, cfg: Config):
         layers.RandomBrightness(0.05, value_range=(0, 255)),        # mild lighting variation only
     ], name="augment")
 
+    heads = active_heads(cfg)
+
     def _train_map(x, y):
         x = aug(x, training=True)
         x = x + tf.random.normal(tf.shape(x), 0.0, 4.0)             # sensor noise, std 4 on the 0-255 scale
         x = tf.clip_by_value(x, 0.0, 255.0)
         sw = tf.where(y[:, 0] > 0.5, w_fake, w_real)
-        return x, {h: y for h in HEADS}, sw
+        return x, {h: y for h in heads}, sw
 
     def _eval_map(x, y):
-        return x, {h: y for h in HEADS}
+        return x, {h: y for h in heads}
 
     AUTO = tf.data.AUTOTUNE
     train = train_raw.map(_train_map, num_parallel_calls=AUTO).prefetch(AUTO)
@@ -193,6 +208,8 @@ def make_datasets_from_manifest(train_df, val_df, test_df, cfg: Config):
         if train: ds = ds.shuffle(len(df), seed=cfg.seed, reshuffle_each_iteration=True)
         return ds.map(lambda p, l: (_load_image(p, S, train), l[None]), num_parallel_calls=AUTO).batch(cfg.batch)
 
+    heads = active_heads(cfg)
+
     def _train_map(x, y):
         x = aug(x, training=True)
         if cfg.capture_invariant:
@@ -200,11 +217,11 @@ def make_datasets_from_manifest(train_df, val_df, test_df, cfg: Config):
         else:
             x = x + tf.random.normal(tf.shape(x), 0.0, 4.0)
         x = tf.clip_by_value(x, 0.0, 255.0)
-        return x, {h: y for h in HEADS}, tf.where(y[:, 0] > 0.5, w_fake, w_real)
+        return x, {h: y for h in heads}, tf.where(y[:, 0] > 0.5, w_fake, w_real)
 
     train = raw(train_df, True).map(_train_map, num_parallel_calls=AUTO).prefetch(AUTO)
     val_raw, test_raw = raw(val_df, False).cache().prefetch(AUTO), raw(test_df, False).cache().prefetch(AUTO)
-    val = val_raw.map(lambda x, y: (x, {h: y for h in HEADS}), num_parallel_calls=AUTO).prefetch(AUTO)
+    val = val_raw.map(lambda x, y: (x, {h: y for h in heads}), num_parallel_calls=AUTO).prefetch(AUTO)
     return train, val, val_raw, test_raw
 
 
@@ -240,6 +257,18 @@ class GridGraphAttention(layers.Layer):
         adj = (np.abs(ys[:, None] - ys[None, :]) <= 1) & (np.abs(xs[:, None] - xs[None, :]) <= 1)
         self.adj_bias = np.where(adj, 0.0, -1e9).astype("float32")      # (N,N) additive mask
         super().build(input_shape)
+
+    def compute_attention(self, x):
+        """Return deterministic (B, N, N, heads) graph attention weights for interpretability."""
+        Hh, Ww = self.grid
+        N = Hh * Ww
+        B = tf.shape(x)[0]
+        h = tf.reshape(self.W(x), (B, N, self.heads, self.d))
+        e_src = tf.einsum("bnhd,hd->bnh", h, self.a_src)
+        e_dst = tf.einsum("bnhd,hd->bnh", h, self.a_dst)
+        e = tf.nn.leaky_relu(e_src[:, :, None, :] + e_dst[:, None, :, :], 0.2)
+        e = e + tf.constant(self.adj_bias)[None, :, :, None]
+        return tf.nn.softmax(e, axis=2)
 
     def call(self, x, training=None):
         Hh, Ww = self.grid
@@ -305,35 +334,56 @@ def _make_head(name, in_dim, cfg: Config):
 
 
 def build_models(cfg: Config):
+    active = active_heads(cfg)
     S = cfg.img_size
     inp = keras.Input((S, S, 3), name="image")                      # raw 0-255 pixels (ConvNeXt normalises internally)
     base = keras.applications.ConvNeXtTiny(include_top=False, include_preprocessing=True,
                                            weights="imagenet" if cfg.imagenet else None, input_shape=(S, S, 3))
     fmap = base(inp)
     h, w, c = fmap.shape[1:]
-    f_cnn = layers.GlobalAveragePooling2D(name="gap")(fmap)
-    g = layers.Reshape((h * w, c), name="to_nodes")(fmap)
-    for i in range(cfg.gnn_layers):
-        g = GridGraphAttention(cfg.gnn_dim, (h, w), heads=cfg.gnn_heads, name=f"gat_{i}")(g)
-    f_gnn = layers.GlobalAveragePooling1D(name="gnn_pool")(g)
-    f_hafm, attn = HybridAttentionFusion(cfg.fusion_dim, name="hafm")([f_cnn, g])
+    feats = {}
+    heads = {}
+    attn_model = None
 
-    heads = {"cnn": _make_head("cnn", c, cfg), "gnn": _make_head("gnn", cfg.gnn_dim, cfg),
-             "hafm": _make_head("hafm", cfg.fusion_dim, cfg)}
-    feats = {"cnn": f_cnn, "gnn": f_gnn, "hafm": f_hafm}
-    model = keras.Model(inp, {k: heads[k](feats[k]) for k in HEADS}, name="saffron_cnn_gnn_hafm")
+    if cfg.arch == "cnn":
+        f_cnn = layers.GlobalAveragePooling2D(name="gap")(fmap)
+        feats["cnn"] = f_cnn
+        heads["cnn"] = _make_head("cnn", c, cfg)
+        model_name = "saffron_cnn"
+    elif cfg.arch == "gnn":
+        g = layers.Reshape((h * w, c), name="to_nodes")(fmap)
+        for i in range(cfg.gnn_layers):
+            g = GridGraphAttention(cfg.gnn_dim, (h, w), heads=cfg.gnn_heads, name=f"gat_{i}")(g)
+        f_gnn = layers.GlobalAveragePooling1D(name="gnn_pool")(g)
+        feats["gnn"] = f_gnn
+        heads["gnn"] = _make_head("gnn", cfg.gnn_dim, cfg)
+        model_name = "saffron_gnn"
+    else:
+        f_cnn = layers.GlobalAveragePooling2D(name="gap")(fmap)
+        g = layers.Reshape((h * w, c), name="to_nodes")(fmap)
+        for i in range(cfg.gnn_layers):
+            g = GridGraphAttention(cfg.gnn_dim, (h, w), heads=cfg.gnn_heads, name=f"gat_{i}")(g)
+        f_gnn = layers.GlobalAveragePooling1D(name="gnn_pool")(g)
+        f_hafm, attn = HybridAttentionFusion(cfg.fusion_dim, name="hafm")([f_cnn, g])
+        heads = {"cnn": _make_head("cnn", c, cfg), "gnn": _make_head("gnn", cfg.gnn_dim, cfg),
+                 "hafm": _make_head("hafm", cfg.fusion_dim, cfg)}
+        feats = {"cnn": f_cnn, "gnn": f_gnn, "hafm": f_hafm}
+        attn_model = keras.Model(inp, attn, name="hafm_attention")       # for explainability maps (h x w grid)
+        model_name = "saffron_cnn_gnn_hafm"
+
+    model = keras.Model(inp, {k: heads[k](feats[k]) for k in active}, name=model_name)
     trunk = keras.Model(inp, feats, name="trunk")                    # shares ALL layers with `model`
-    attn_model = keras.Model(inp, attn, name="hafm_attention")       # for explainability maps (h x w grid)
     return dict(model=model, trunk=trunk, heads=heads, base=base, attn_model=attn_model, grid=(h, w))
 
 
 def _compile(model, lr, cfg):
+    active = active_heads(cfg)
     model.compile(
         optimizer=keras.optimizers.Adam(lr),
-        loss={k: keras.losses.BinaryCrossentropy(from_logits=True) for k in HEADS},
-        loss_weights=cfg.loss_weights,
+        loss={k: keras.losses.BinaryCrossentropy(from_logits=True) for k in active},
+        loss_weights={k: cfg.loss_weights[k] for k in active},
         metrics={k: [keras.metrics.BinaryAccuracy(threshold=0.0, name="acc"),
-                     keras.metrics.AUC(from_logits=True, name="auc")] for k in HEADS})
+                     keras.metrics.AUC(from_logits=True, name="auc")] for k in active})
 
 
 def train(M, train_ds, val_ds, cfg: Config, ckpt="saffron_best.weights.h5"):
@@ -371,6 +421,8 @@ def extract_cache(M, raw_ds, cfg: Config, views=VIEWS, T=None, groups=None, path
     Only the small heads are re-sampled T times (trunk runs once per view, deterministic)."""
     from wombat_beam import Cache
     T = T or cfg.mc_samples
+    active = active_heads(cfg)
+    sim_key = "cnn" if "cnn" in active else active[0]
     trunk, heads, S = M["trunk"], M["heads"], cfg.img_size
     Zs, Us, Ss, Ys = [], [], [], []
     for x, y in raw_ds:
@@ -378,24 +430,26 @@ def extract_cache(M, raw_ds, cfg: Config, views=VIEWS, T=None, groups=None, path
         for v in views:
             f = trunk(apply_view(x, v, S), training=False)
             per_head = []
-            for hname in HEADS:
+            for hname in active:
                 s = tf.stack([heads[hname](f[hname], training=True)[:, 0] for _ in range(T)], 0)   # (T,B)
                 per_head.append(s)
             zs = tf.stack(per_head, -1)                                                          # (T,B,H)
             Zv.append(tf.reduce_mean(zs, 0)); Uv.append(tf.math.reduce_std(zs, 0))
-            Ev.append(tf.math.l2_normalize(f["cnn"], axis=-1))
+            Ev.append(tf.math.l2_normalize(f[sim_key], axis=-1))
         E = tf.stack(Ev, 1)                                                                      # (B,V,D)
         Ss.append(tf.clip_by_value(tf.einsum("bvd,bwd->bvw", E, E), 0.0, 1.0).numpy())
         Zs.append(tf.stack(Zv, 1).numpy()); Us.append(tf.stack(Uv, 1).numpy())
         Ys.append(y.numpy()[:, 0].astype(int))
     return Cache(np.concatenate(Zs), np.concatenate(Us), np.concatenate(Ss), np.concatenate(Ys),
-                 list(views), list(HEADS),
+                 list(views), list(active),
                  None if groups is None else np.asarray(groups).astype(str),
                  None if paths is None else np.asarray(paths).astype(str))
 
 
 def save_ood_reference(M, train_df, cfg: Config, out: str, percentile: float = 99.0):
-    """Persist a per-fold CNN embedding centroid and train-distance cutoff."""
+    """Persist a per-fold embedding centroid and train-distance cutoff."""
+    active = active_heads(cfg)
+    embed_key = "cnn" if "cnn" in active else active[0]
     paths = np.asarray(
         [normalize_manifest_path(value) for value in train_df.path], dtype=str
     )
@@ -406,7 +460,7 @@ def save_ood_reference(M, train_df, cfg: Config, out: str, percentile: float = 9
     ).batch(cfg.batch)
     batches = []
     for images in ds:
-        features = M["trunk"](images, training=False)["cnn"]
+        features = M["trunk"](images, training=False)[embed_key]
         batches.append(features.numpy())
     embeddings = np.concatenate(batches, axis=0).astype(np.float32)
     center = embeddings.mean(axis=0)
@@ -439,6 +493,7 @@ def run_fold(manifest, fold, n_folds, cfg: Config, out):
     M = build_models(cfg)
     h1, h2 = train(M, train_ds, val_ds, cfg, ckpt=f"{out}/best.weights.h5")
     M["model"].save_weights(f"{out}/final.weights.h5")
+    pd.DataFrame(h1.history).to_csv(f"{out}/history_warmup.csv", index=False)
     pd.DataFrame(h2.history).to_csv(f"{out}/history_finetune.csv", index=False)
     extract_cache(
         M, val_raw, cfg, groups=val_df.group.values, paths=val_df.path.values
