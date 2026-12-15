@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 RUN = "journal_split_v1"
 cells: list[dict] = []
@@ -177,11 +178,20 @@ files.download('/content/{RUN}_partial.zip')
 md("""
 ## 10. After all three architectures finish: weight analysis, publication figures & tables
 
+Figures use train and validation only. The primary reference is Amin et al. (2023), SaffNet, doi:10.1007/s11042-023-14934-9. Figures 14 and 15 adapt their preprocessing and distribution plots. Frozen CNN stage and support curves are supplementary. Four literature rows provide context across different protocols. For each model, features_* uses training group means before PCA, weights_* covers tensor statistics and filters_* compares output channels in the largest 2D or 4D kernel with 3 to 512 outputs and at least four coefficients per output. Kernel paths accompany the figures. Heatmaps show up to 18 varying dimensions with highest standard deviations ordered by average linkage on 1 minus Pearson correlation. Full matrices include constant dimensions as missing values. Linear CKA uses centered group means. All correlations are descriptive.
+
 Run this in the **same session** as the training: `analyze_weights.py` reads the saved model weights (`*.weights.h5`),
 which exist only on the Colab disk.
 """)
+# Pin the figure code even when Colab checks out an older branch.
+for filename in ("journal_stages.py", "analyze_weights.py", "journal_correlations.py", "make_journal_figures.py"):
+    script = Path(__file__).resolve().parents[1] / filename
+    code(f"#@title Install bundled {filename} for this session\n"
+         f"from pathlib import Path\nPath('scripts/{filename}').write_text("
+         f"{script.read_text(encoding='utf-8-sig')!r}, encoding='utf-8')")
 code(f"""
 !TF_CPP_MIN_LOG_LEVEL=2 python scripts/analyze_weights.py --run runs/{RUN}
+!python scripts/journal_stages.py --run runs/{RUN}
 !python scripts/make_journal_figures.py --run runs/{RUN} --out-dir paper/figures/journal_v1 --tables-dir paper/tables/journal_v1
 !cp {RUN}.log runs/{RUN}/run_log.txt
 !pip freeze > runs/{RUN}/pip_freeze.txt
@@ -189,8 +199,6 @@ code(f"""
 import pandas as pd
 print('=== Validation (sample level) ===')
 print(pd.read_csv('runs/{RUN}/journal_comparison_validation.csv').to_string(index=False))
-print('\\n=== Locked Test (sample level) ===')
-print(pd.read_csv('runs/{RUN}/journal_comparison_sample.csv').to_string(index=False))
 !ls -lh paper/figures/journal_v1 paper/tables/journal_v1
 """)
 

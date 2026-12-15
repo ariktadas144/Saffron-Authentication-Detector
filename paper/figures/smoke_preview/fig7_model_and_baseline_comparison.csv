@@ -1,0 +1,7 @@
+model,method,groups,images,threshold,TN,FP,FN,TP,Accuracy,Recall,Precision,F1,AUC
+CNN,"single view, cnn",7,9,0.2770004990487021,4,1,0,2,0.8571428571428571,1.0,0.6666666666666666,0.8,0.9
+GNN,"single view, gnn",7,9,0.8192213588322316,4,1,0,2,0.8571428571428571,1.0,0.6666666666666666,0.8,0.8
+FULL,PROPOSED: Wombat-OA + weighted beam + log-prob fusion,7,9,0.48509277525868105,4,1,0,2,0.8571428571428571,1.0,0.6666666666666666,0.8,0.8
+Colour RF,colour-statistics random forest (baseline),7,9,0.3840139038788988,4,1,0,2,0.8571428571428571,1.0,0.6666666666666666,0.8,0.8
+EXIF RF,exposure iso flash random forest (shortcut),7,9,0.7082668565889076,5,0,0,2,1.0,1.0,1.0,1.0,1.0
+Size RF,size file bpp random forest (shortcut),7,9,0.4344815106228189,5,0,0,2,1.0,1.0,1.0,1.0,1.0
