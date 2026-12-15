@@ -1,0 +1,19 @@
+group,path,model,actual,p_fake,prediction
+G030,data\images\real\G030__12_4.jpg,CNN,0,0.25429446499999997,0
+G030,data\images\real\G030__12_4.jpg,GNN,0,0.86462047,1
+G030,data\images\real\G030__12_4.jpg,FULL,0,0.5201372857905634,1
+G034,data\images\real\G034__16_4.jpg,CNN,0,0.37338108,1
+G034,data\images\real\G034__16_4.jpg,GNN,0,0.7967334,0
+G034,data\images\real\G034__16_4.jpg,FULL,0,0.4785869480448881,0
+SDB109,external_data\saffron_db_768\MEKNES\_CSC0105.jpg,CNN,0,0.08010199,0
+SDB109,external_data\saffron_db_768\MEKNES\_CSC0105.jpg,GNN,0,0.08399947,0
+SDB109,external_data\saffron_db_768\MEKNES\_CSC0105.jpg,FULL,0,0.19599921289419248,0
+SDB115,external_data\saffron_db_768\MEKNES\_DSC0005.jpg,CNN,0,0.09722144,0
+SDB115,external_data\saffron_db_768\MEKNES\_DSC0005.jpg,GNN,0,0.15398608,0
+SDB115,external_data\saffron_db_768\MEKNES\_DSC0005.jpg,FULL,0,0.19752436291341408,0
+G003,data\images\fake\G003__12_4.jpg,CNN,1,0.309179415,1
+G003,data\images\fake\G003__12_4.jpg,GNN,1,0.84124413,1
+G003,data\images\fake\G003__12_4.jpg,FULL,1,0.5146300662001981,1
+G016,data\images\fake\G016__17 C_4.jpg,CNN,1,0.41675493,1
+G016,data\images\fake\G016__17 C_4.jpg,GNN,1,0.8397219,1
+G016,data\images\fake\G016__17 C_4.jpg,FULL,1,0.4916036585699647,1

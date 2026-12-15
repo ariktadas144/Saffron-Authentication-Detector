@@ -1,0 +1,4 @@
+stratum,path,threshold,bright_regions
+Original Real,data/images/real/G028__10_4.jpg,69,495
+Saffron-DB Real,external_data/saffron_db_768/MEKNES/_CSC0104.jpg,111,6
+Original Fake,data/images/fake/G002__11_4.jpg,53,644

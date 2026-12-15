@@ -1,0 +1,12 @@
+study,Accuracy,Recall,Precision,F1
+Validation · CNN,85.71428571428571,100.0,66.66666666666666,80.0
+Validation · GNN,85.71428571428571,100.0,66.66666666666666,80.0
+Validation · FULL,85.71428571428571,100.0,66.66666666666666,80.0
+[1] Husaini 2022 · microscopy,99.5,,99.3,
+[2] Elaraby 2023 · RGB,99.0,99.0,97.0,98.0
+[3] Alighaleh 2023 · RGB RBF,99.52,,,
+[5] Momeny 2023 · six classes,99.5,,,
+[9] Alighaleh 2022 · S5,99.8,,,
+[10] Amin 2023 · SaffNet (80/20),98.0,97.0,97.0,96.0
+[11] Bukhari 2026 · ensemble,98.61,98.65,98.03,98.17
+[12] Manzoor 2026 · SIPSNet,98.97,,,99.3
