@@ -1,7 +1,7 @@
-"""Analyze trained model weights, learned representations, and spatial attention on Train/Val data.
+"""Analyze trained model weights, learned representations, and spatial attention on Train data.
 
 Produces quantitative weight diagnostics and interpretability artifacts strictly from
-trained checkpoints (best.weights.h5 / final.weights.h5) and Training/Validation splits
+trained checkpoints (final.weights.h5) and training images
 (never using the locked test set):
 
     python scripts/analyze_weights.py --run runs/journal_split_v1
@@ -9,12 +9,12 @@ trained checkpoints (best.weights.h5 / final.weights.h5) and Training/Validation
 Outputs in <run>/weight_analysis/:
     weight_layer_stats.csv
     convnext_weight_delta.csv
-    hafm_and_wombat_params.csv
+    hafm_params.csv
     weight_distributions_sample.npz
     stem_filters.npz
-    train_val_embeddings.npz
+    training_embeddings.npz
     spatial_interpretability.npz
-    attention_stats_trainval.csv
+    attention_stats_train.csv
 """
 from __future__ import annotations
 
@@ -88,9 +88,7 @@ def _load_cfg_and_model(arch_dir: Path, arch: str, sg, keras):
     cfg.arch = arch
     keras.utils.set_random_seed(cfg.seed)
     models = sg.build_models(cfg)
-    ckpt = arch_dir / "best.weights.h5"
-    if not ckpt.exists():
-        ckpt = arch_dir / "final.weights.h5"
+    ckpt = arch_dir / "final.weights.h5"
     models["model"].load_weights(str(ckpt))
     return cfg, models, ckpt
 
@@ -144,7 +142,7 @@ def _compute_gnn_attention(models, image_batch, cfg, tf) -> tuple[np.ndarray, np
 
 
 def _select_stratified_samples(tv_df: pd.DataFrame, n_per_stratum: int = 2) -> pd.DataFrame:
-    """Pick representative Train/Val samples from (Original Real, Saffron-DB Real, Original Fake)."""
+    """Pick representative Train samples from (Original Real, Saffron-DB Real, Original Fake)."""
     strata = [
         ("Original Real", (tv_df["source"] == "original") & (tv_df["label"] == 0)),
         ("Saffron-DB Real", (tv_df["source"] == "saffron_db") & (tv_df["label"] == 0)),
@@ -152,9 +150,8 @@ def _select_stratified_samples(tv_df: pd.DataFrame, n_per_stratum: int = 2) -> p
     ]
     chosen = []
     for sname, mask in strata:
-        sub = tv_df[mask].sort_values(["fold", "group", "path"])
-        # Prefer validation samples first, then train, one per group
-        dedup = sub.drop_duplicates("group").head(n_per_stratum).copy()
+        sub = tv_df[mask].sort_values(["path"])
+        dedup = sub.head(n_per_stratum).copy()
         dedup["stratum"] = sname
         chosen.append(dedup)
     return pd.concat(chosen, ignore_index=True)
@@ -186,8 +183,10 @@ def main() -> None:
         inv_roles = {v: k for k, v in ROLES.items()}
         man["split"] = man["fold"].map(inv_roles)
 
-    tv_df = man[man["fold"].isin([ROLES["train"], ROLES["val"]])].reset_index(drop=True)
-    out_dir = run_dir / "weight_analysis"
+    tv_df = man[man["fold"].eq(ROLES["train"])].reset_index(drop=True)
+    if not tv_df["split"].eq("train").all() or tv_df.path.duplicated().any():
+        raise ValueError("Expected unique training images")
+    out_dir = run_dir / "training_image_analysis"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     archs = [arch for arch in exp_cfg.get("archs", ["cnn", "gnn", "full"]) if (run_dir / arch).is_dir()]
@@ -218,7 +217,7 @@ def main() -> None:
 
     rng = np.random.default_rng(42)
 
-    # Prepare train/val tf.data loader once (for embeddings & attention stats)
+    # Prepare training tf.data loader once (for embeddings & attention stats)
     S = int(first_arch_cfg["img_size"])
     tv_paths = np.asarray([normalize_manifest_path(p) for p in tv_df["path"]], dtype=str)
     tv_ds = (
@@ -233,7 +232,7 @@ def main() -> None:
         for p in sample_df["path"]
     ], axis=0)
 
-    # Stratified subset for train/val attention entropy statistics
+    # Stratified subset for training attention entropy statistics
     attn_sub = (
         tv_df.groupby(["source", "label"], sort=True)
         .head(max(1, a.max_attn_samples // 3))
@@ -315,9 +314,6 @@ def main() -> None:
                 "relative_delta": tot_d / max(tot_i, 1e-12),
             })
 
-        # 3. HAFM & Wombat learned parameters
-        wombat_p = arch_dir / "wombat_params.json"
-        wombat = json.loads(wombat_p.read_text(encoding="utf-8")) if wombat_p.exists() else {}
         if arch == "full":
             hafm_layer = model.get_layer("hafm")
             alpha_raw = float(hafm_layer.alpha_raw.numpy())
@@ -329,16 +325,6 @@ def main() -> None:
                 "hafm_alpha_cnn_weight": alpha_val,
                 "hafm_gnn_weight": 1.0 - alpha_val,
                 "hafm_gate_l2": float(np.linalg.norm(gate_k)),
-                "wombat_a_cnn": float(wombat["a"][0]) if "a" in wombat else np.nan,
-                "wombat_a_gnn": float(wombat["a"][1]) if "a" in wombat else np.nan,
-                "wombat_a_hafm": float(wombat["a"][2]) if "a" in wombat else np.nan,
-                "wombat_tau_cnn": float(wombat["tau"][0]) if "tau" in wombat else np.nan,
-                "wombat_tau_gnn": float(wombat["tau"][1]) if "tau" in wombat else np.nan,
-                "wombat_tau_hafm": float(wombat["tau"][2]) if "tau" in wombat else np.nan,
-                "wombat_beta": float(wombat.get("beta", np.nan)),
-                "wombat_gamma": float(wombat.get("gamma", np.nan)),
-                "wombat_kappa": float(wombat.get("kappa", np.nan)),
-                "wombat_theta": float(wombat.get("theta", np.nan)),
             })
         else:
             hafm_rows.append({
@@ -347,24 +333,20 @@ def main() -> None:
                 "hafm_alpha_cnn_weight": np.nan,
                 "hafm_gnn_weight": np.nan,
                 "hafm_gate_l2": np.nan,
-                "wombat_a_cnn": float(wombat["a"][0]) if arch == "cnn" and "a" in wombat else np.nan,
-                "wombat_a_gnn": float(wombat["a"][0]) if arch == "gnn" and "a" in wombat else np.nan,
-                "wombat_a_hafm": np.nan,
-                "wombat_tau_cnn": float(wombat["tau"][0]) if arch == "cnn" and "tau" in wombat else np.nan,
-                "wombat_tau_gnn": float(wombat["tau"][0]) if arch == "gnn" and "tau" in wombat else np.nan,
-                "wombat_tau_hafm": np.nan,
-                "wombat_beta": float(wombat.get("beta", np.nan)),
-                "wombat_gamma": float(wombat.get("gamma", np.nan)),
-                "wombat_kappa": float(wombat.get("kappa", np.nan)),
-                "wombat_theta": float(wombat.get("theta", np.nan)),
             })
 
-        # 4. Fine-tuned Train+Val Embeddings + Train-fitted 2D PCA
+        # 4. Fine-tuned Train Embeddings + Train-fitted 2D PCA
         feats_batches = []
         primary_key = "hafm" if arch == "full" else arch
+        probabilities = []
         for batch_x in tv_ds:
             out_f = models["trunk"](batch_x, training=False)
+            logits = models["heads"][primary_key](out_f[primary_key], training=False)
+            probabilities.append(tf.sigmoid(logits).numpy().reshape(-1))
             feats_batches.append(out_f[primary_key].numpy())
+        pd.DataFrame(dict(path=tv_df.path, source=tv_df.source, y=tv_df.label,
+                          split=tv_df.split, p_fake=np.concatenate(probabilities))).to_csv(
+                              out_dir / f"{arch}_training_images.csv", index=False)
         emb = np.concatenate(feats_batches, axis=0).astype(np.float32)
         embeddings_out[f"{arch}_features"] = emb
         train_mask = tv_df["split"].to_numpy() == "train"
@@ -374,7 +356,7 @@ def main() -> None:
         embeddings_out[f"{arch}_pca2d"] = xy
         embeddings_out[f"{arch}_explained_var"] = pca.explained_variance_ratio_.astype(np.float32)
 
-        # 5. Spatial & Graph Interpretability on stratified train/val samples
+        # 5. Spatial & Graph Interpretability on stratified training samples
         if arch == "cnn":
             interp_arrays["cnn_gradcam"] = _compute_gradcam_cnn(models, sample_imgs, tf).astype(np.float32)
         elif arch == "gnn":
@@ -394,7 +376,6 @@ def main() -> None:
                     "source": row["source"],
                     "label": int(row["label"]),
                     "split": row["split"],
-                    "group": row["group"],
                 })
         elif arch == "full":
             h_grid, w_grid = models["grid"]
@@ -412,7 +393,6 @@ def main() -> None:
                     "source": row["source"],
                     "label": int(row["label"]),
                     "split": row["split"],
-                    "group": row["group"],
                 })
                 attn_stat_rows.append({
                     "arch": "full",
@@ -421,7 +401,6 @@ def main() -> None:
                     "source": row["source"],
                     "label": int(row["label"]),
                     "split": row["split"],
-                    "group": row["group"],
                 })
 
         keras.backend.clear_session()
@@ -429,16 +408,15 @@ def main() -> None:
     embeddings_out["labels"] = tv_df["label"].to_numpy(dtype=int)
     embeddings_out["sources"] = tv_df["source"].to_numpy(dtype=str)
     embeddings_out["splits"] = tv_df["split"].to_numpy(dtype=str)
-    embeddings_out["groups"] = tv_df["group"].to_numpy(dtype=str)
     embeddings_out["paths"] = tv_df["path"].to_numpy(dtype=str)
 
     pd.DataFrame(layer_rows).to_csv(out_dir / "weight_layer_stats.csv", index=False)
     pd.DataFrame(delta_rows).to_csv(out_dir / "convnext_weight_delta.csv", index=False)
-    pd.DataFrame(hafm_rows).to_csv(out_dir / "hafm_and_wombat_params.csv", index=False)
-    pd.DataFrame(attn_stat_rows).to_csv(out_dir / "attention_stats_trainval.csv", index=False)
+    pd.DataFrame(hafm_rows).to_csv(out_dir / "hafm_params.csv", index=False)
+    pd.DataFrame(attn_stat_rows).to_csv(out_dir / "attention_stats_train.csv", index=False)
     np.savez_compressed(out_dir / "weight_distributions_sample.npz", **dist_samples)
     np.savez_compressed(out_dir / "stem_filters.npz", **stem_filters)
-    np.savez_compressed(out_dir / "train_val_embeddings.npz", **embeddings_out)
+    np.savez_compressed(out_dir / "training_embeddings.npz", **embeddings_out)
     np.savez_compressed(out_dir / "spatial_interpretability.npz", **interp_arrays)
     print(f"Saved weight and training-representation analysis to {out_dir}")
 

@@ -1,29 +1,28 @@
-﻿"""Regression checks for group-level development figures."""
-import json
-from pathlib import Path
+"""Training-only image figure checks."""
 import sys
+from pathlib import Path
 
 import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.make_journal_figures import development_scores
+from scripts.make_journal_figures import training_scores
 
 
-def test_validation_group_means_and_saved_cutoff(tmp_path):
-    folder = tmp_path / "cnn"
+def test_training_images_count_separately(tmp_path):
+    folder = tmp_path / "training_image_analysis"
     folder.mkdir()
-    col = "single view, cnn"
-    data = pd.DataFrame(dict(path=["a", "b", "c"], group=["g", "g", "h"],
-                             source=["original"]*3, y=[0, 0, 1]))
-    data[col] = [.4, .8, .75]
-    (folder / "sample_thresholds.json").write_text(json.dumps({col: .7}))
-    data.to_csv(folder / "preds_val.csv", index=False)
-    table, scores, _ = development_scores(tmp_path, ["cnn"])
-    assert table.loc["CNN", "groups"] == 2
-    assert table.loc["CNN", "Accuracy"] == 1
-    assert scores.loc["g", "CNN"] == pytest.approx(.6)
-    data.loc[0, "y"] = 1
-    data.to_csv(folder / "preds_val.csv", index=False)
-    with pytest.raises(ValueError, match="group labels"):
-        development_scores(tmp_path, ["cnn"])
+    path = folder / "cnn_training_images.csv"
+    df = pd.DataFrame(dict(path=["a", "b", "c"], group=["g","g","h"],
+                           source="original", split="train", y=[0,0,1], p_fake=[.1,.6,.5]))
+    df.to_csv(path,index=False)
+    table, scores, _ = training_scores(tmp_path, ["cnn"])
+    assert len(scores) == table.loc["CNN","images"] == 3
+    assert table.loc["CNN","Accuracy"] == pytest.approx(2/3)
+    for split in ["val","test"]:
+        df.assign(split=split).to_csv(path,index=False)
+        with pytest.raises(ValueError):
+            training_scores(tmp_path, ["cnn"])
+    df.assign(path=["a","a","c"]).to_csv(path,index=False)
+    with pytest.raises(ValueError):
+        training_scores(tmp_path, ["cnn"])

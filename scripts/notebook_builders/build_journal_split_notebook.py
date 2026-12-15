@@ -41,7 +41,7 @@ Restructured group-level Train / Validation / Test split combining the original 
 
 Trains and evaluates **three separate architectures** (`cnn`, `gnn`, `full`) at 256 px, seed 42, 3 warmup + 25 fine-tuning epochs,
 plus colour/EXIF/size shortcut baselines, then runs **training- and weight-based interpretability analysis** and builds
-publication figures (`paper/figures/journal_v1/`) and tables (`paper/tables/journal_v1/`).
+publication figures (`paper/figures/training_images/`) and tables (`paper/tables/training_images/`).
 
 **Before you start**
 - Runtime: `Runtime -> Change runtime type -> T4 GPU`.
@@ -178,36 +178,35 @@ files.download('/content/{RUN}_partial.zip')
 md("""
 ## 10. After all three architectures finish: weight analysis, publication figures & tables
 
-Figures use train and validation only. The primary reference is Amin et al. (2023), SaffNet, doi:10.1007/s11042-023-14934-9. Figures 14 and 15 adapt their preprocessing and distribution plots. Frozen CNN stage and support curves are supplementary. Four literature rows provide context across different protocols. For each model, features_* uses training group means before PCA, weights_* covers tensor statistics and filters_* compares output channels in the largest 2D or 4D kernel with 3 to 512 outputs and at least four coefficients per output. Kernel paths accompany the figures. Heatmaps show up to 18 varying dimensions with highest standard deviations ordered by average linkage on 1 minus Pearson correlation. Full matrices include constant dimensions as missing values. Linear CKA uses centered group means. All correlations are descriptive.
+All plots use individual training images, training histories or final checkpoint weights. FULL uses the HAFM head. Predictions use a single unaugmented view with a fixed threshold of 0.50. Training metrics describe fit, not generalization. Each image contributes separately to feature correlations and linear CKA. Heatmaps show up to 18 varying dimensions with highest standard deviations ordered by average linkage on 1 minus Pearson correlation. Full matrices include constant dimensions as missing values. All correlations are descriptive.
 
 Run this in the **same session** as the training: `analyze_weights.py` reads the saved model weights (`*.weights.h5`),
 which exist only on the Colab disk.
 """)
 # Pin the figure code even when Colab checks out an older branch.
-for filename in ("journal_stages.py", "analyze_weights.py", "journal_correlations.py", "make_journal_figures.py"):
+for filename in ("analyze_weights.py", "journal_correlations.py", "make_journal_figures.py"):
     script = Path(__file__).resolve().parents[1] / filename
     code(f"#@title Install bundled {filename} for this session\n"
          f"from pathlib import Path\nPath('scripts/{filename}').write_text("
          f"{script.read_text(encoding='utf-8-sig')!r}, encoding='utf-8')")
 code(f"""
 !TF_CPP_MIN_LOG_LEVEL=2 python scripts/analyze_weights.py --run runs/{RUN}
-!python scripts/journal_stages.py --run runs/{RUN}
-!python scripts/make_journal_figures.py --run runs/{RUN} --out-dir paper/figures/journal_v1 --tables-dir paper/tables/journal_v1
+!python scripts/make_journal_figures.py --run runs/{RUN} --out-dir paper/figures/training_images --tables-dir paper/tables/training_images
 !cp {RUN}.log runs/{RUN}/run_log.txt
 !pip freeze > runs/{RUN}/pip_freeze.txt
 !git rev-parse HEAD > runs/{RUN}/git_commit.txt
 import pandas as pd
-print('=== Validation (sample level) ===')
-print(pd.read_csv('runs/{RUN}/journal_comparison_validation.csv').to_string(index=False))
-!ls -lh paper/figures/journal_v1 paper/tables/journal_v1
+print('=== Training images only ===')
+print(pd.read_csv('paper/tables/training_images/fig7_training_models.csv').to_string(index=False))
+!ls -lh paper/figures/training_images paper/tables/training_images
 """)
 
-md("## 11. Download the results (figures, tables, and run outputs without weights)")
+md("## 11. Download training image figures and tables")
 code(f"""
-!zip -rq /content/{RUN}.zip runs/{RUN} paper/figures/journal_v1 paper/tables/journal_v1 external_data/manifests/manifest_journal_split.csv external_data/manifests/journal_split_summary.csv -x "*.h5"
-!ls -la /content/{RUN}.zip
+!zip -rq /content/{RUN}_training_images.zip paper/figures/training_images paper/tables/training_images
+!ls -la /content/{RUN}_training_images.zip
 from google.colab import files
-files.download('/content/{RUN}.zip')
+files.download('/content/{RUN}_training_images.zip')
 """)
 
 nb = {

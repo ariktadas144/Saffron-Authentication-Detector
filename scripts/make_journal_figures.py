@@ -1,7 +1,7 @@
-"""Generate publication-ready figures and tables from trained weights, training logs, and split evaluations.
+"""Generate publication-ready figures and tables from trained weights, training logs, and individual training images.
 
 Each figure is saved as PNG (300 dpi) and vector PDF alongside a CSV of its exact plotted numbers:
-    python scripts/make_journal_figures.py --run runs/journal_split_v1 --out-dir paper/figures/journal_v1 --tables-dir paper/tables/journal_v1
+    python scripts/make_journal_figures.py --run runs/journal_split_v1 --out-dir paper/figures/training_images --tables-dir paper/tables/training_images
 """
 from __future__ import annotations
 
@@ -70,8 +70,8 @@ def _save(fig: plt.Figure, out: Path, name: str, data: pd.DataFrame | None = Non
     plt.close(fig)
 
 
-def _extract_metric(df: pd.DataFrame, arch: str, metric: str, val: bool = False) -> pd.Series | None:
-    prefix = "val_" if val else ""
+def _extract_metric(df: pd.DataFrame, arch: str, metric: str) -> pd.Series | None:
+    prefix = ""
     candidates = (
         [f"{prefix}{metric}"]
         if metric == "loss"
@@ -87,9 +87,8 @@ def _extract_metric(df: pd.DataFrame, arch: str, metric: str, val: bool = False)
 
 
 def fig_training_curves(run_dir: Path, archs: list[str], out: Path) -> None:
-    fig, axes = plt.subplots(2, 2, figsize=(10.2, 6.8), sharex=True)
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4), layout="constrained")
     rows = []
-    warm_end = 0
     for arch in archs:
         label, colour, ls = ARCH_STYLE[arch]
         hw_p = run_dir / arch / "history_warmup.csv"
@@ -97,7 +96,6 @@ def fig_training_curves(run_dir: Path, archs: list[str], out: Path) -> None:
         parts = []
         if hw_p.exists():
             hw = pd.read_csv(hw_p).assign(stage="warmup")
-            warm_end = max(warm_end, len(hw))
             parts.append(hw)
         if hf_p.exists():
             parts.append(pd.read_csv(hf_p).assign(stage="finetune"))
@@ -106,55 +104,25 @@ def fig_training_curves(run_dir: Path, archs: list[str], out: Path) -> None:
         hist = pd.concat(parts, ignore_index=True)
         epochs = np.arange(1, len(hist) + 1)
 
-        tr_loss = _extract_metric(hist, arch, "loss", val=False)
-        va_loss = _extract_metric(hist, arch, "loss", val=True)
-        tr_auc = _extract_metric(hist, arch, "auc", val=False)
-        va_auc = _extract_metric(hist, arch, "auc", val=True)
-        tr_acc = _extract_metric(hist, arch, "acc", val=False)
-        va_acc = _extract_metric(hist, arch, "acc", val=True)
-
-        if tr_loss is not None and va_loss is not None:
-            axes[0, 0].plot(epochs, tr_loss, color=colour, ls=":", alpha=0.75, label=f"{label} (train)")
-            axes[0, 0].plot(epochs, va_loss, color=colour, ls="-", lw=2.1, label=f"{label} (val)")
-            axes[1, 1].plot(epochs, va_loss - tr_loss, color=colour, ls=ls, label=label)
-        if tr_auc is not None and va_auc is not None:
-            axes[0, 1].plot(epochs, tr_auc, color=colour, ls=":", alpha=0.75)
-            axes[0, 1].plot(epochs, va_auc, color=colour, ls="-", lw=2.1, label=label)
-        if tr_acc is not None and va_acc is not None:
-            axes[1, 0].plot(epochs, tr_acc, color=colour, ls=":", alpha=0.75)
-            axes[1, 0].plot(epochs, va_acc, color=colour, ls="-", lw=2.1, label=label)
-
-        for i, ep in enumerate(epochs):
-            rows.append({
-                "arch": arch,
-                "epoch": int(ep),
-                "stage": hist.loc[i, "stage"],
-                "train_loss": float(tr_loss.iloc[i]) if tr_loss is not None else np.nan,
-                "val_loss": float(va_loss.iloc[i]) if va_loss is not None else np.nan,
-                "train_auc": float(tr_auc.iloc[i]) if tr_auc is not None else np.nan,
-                "val_auc": float(va_auc.iloc[i]) if va_auc is not None else np.nan,
-                "train_acc": float(tr_acc.iloc[i]) if tr_acc is not None else np.nan,
-                "val_acc": float(va_acc.iloc[i]) if va_acc is not None else np.nan,
-            })
-
-    for ax in axes.flat:
-        if warm_end > 0:
-            ax.axvline(warm_end + 0.5, color=INK2, lw=1.0, ls="--", alpha=0.7)
-    axes[0, 0].set(title="Loss (dotted = train, solid = val)", ylabel="Total loss")
-    axes[0, 1].set(title="Validation ROC-AUC (dotted = train)", ylabel="AUC", ylim=(0.0, 1.05))
-    axes[1, 0].set(title="Validation Accuracy (dotted = train)", xlabel="Epoch", ylabel="Accuracy", ylim=(0.0, 1.05))
-    axes[1, 1].set(title="Generalization Gap (val_loss - train_loss)", xlabel="Epoch", ylabel="Loss gap")
-    axes[1, 1].axhline(0.0, color=INK2, lw=0.8, ls=":")
-    axes[0, 0].legend(fontsize=7, ncol=1, loc="upper right")
-    axes[0, 1].legend(fontsize=7.5, loc="lower right")
-    fig.suptitle("Training & Validation Dynamics Across Separate Architectures (Warmup -> Fine-Tuning)", y=1.01)
+        for metric, ax in zip(["loss", "auc", "acc"], axes.flat):
+            values = _extract_metric(hist, arch, metric)
+            if values is None:
+                raise ValueError(f"Missing training {metric} for {arch}")
+            ax.plot(epochs, values, ls, color=colour, label=label)
+            ax.set(xlabel="Epoch", ylabel=metric.upper())
+        for i, epoch in enumerate(epochs):
+            rows.append(dict(arch=arch, epoch=epoch, stage=hist.stage.iloc[i],
+                             **{m: float(_extract_metric(hist,arch,m).iloc[i])
+                                for m in ("loss","auc","acc")}))
+    axes.flat[0].legend()
+    fig.suptitle("Training history | image batches | FULL uses HAFM metrics and total loss")
     _save(fig, out, "fig1_training_curves", pd.DataFrame(rows))
 
 
 def fig_weight_distributions_and_norms(wa_dir: Path, archs: list[str], out: Path) -> None:
     stats = pd.read_csv(wa_dir / "weight_layer_stats.csv")
     dist = np.load(wa_dir / "weight_distributions_sample.npz")
-    hafm = pd.read_csv(wa_dir / "hafm_and_wombat_params.csv")
+    hafm = pd.read_csv(wa_dir / "hafm_params.csv")
 
     fig, axes = plt.subplots(1, 3, figsize=(13.8, 4.1))
     fig.subplots_adjust(wspace=0.34)
@@ -193,18 +161,15 @@ def fig_weight_distributions_and_norms(wa_dir: Path, archs: list[str], out: Path
     axes[1].set(title="Mean Spectral Effective Rank by Module", ylabel="Effective rank (exp(H))")
     axes[1].legend(fontsize=7.5)
 
-    # Panel C: Learned HAFM fusion alpha & Wombat-OA head weights
+    # Panel C: Learned HAFM fusion alpha
     if "full" in set(hafm["arch"]):
         row = hafm[hafm["arch"] == "full"].iloc[0]
-        names_p = ["HAFM alpha\n(CNN)", "HAFM 1-alpha\n(GNN)", "Wombat\na_cnn", "Wombat\na_gnn", "Wombat\na_hafm"]
-        vals_p = [
-            row["hafm_alpha_cnn_weight"], row["hafm_gnn_weight"],
-            row["wombat_a_cnn"], row["wombat_a_gnn"], row["wombat_a_hafm"],
-        ]
-        cols_p = ["#2a78d6", "#eb6834", "#2a78d6", "#eb6834", "#1baf7a"]
+        names_p = ["CNN", "GNN"]
+        vals_p = [row["hafm_alpha_cnn_weight"], row["hafm_gnn_weight"]]
+        cols_p = ["#2a78d6", "#eb6834"]
         axes[2].bar(range(len(names_p)), vals_p, color=cols_p, alpha=0.88)
         axes[2].set_xticks(range(len(names_p)), names_p, rotation=25, ha="right")
-        axes[2].set(ylim=(0, 1.05), title="Learned Fusion & Wombat-OA Head Weights", ylabel="Weight / Share")
+        axes[2].set(ylim=(0, 1.05), title="Learned HAFM shares", ylabel="Weight / Share")
     else:
         axes[2].text(0.5, 0.5, "Full model not present", ha="center", va="center")
     fig.suptitle("Trained Model Weight Spectrum, Effective Rank & Learned Fusion Parameters", y=1.03)
@@ -247,8 +212,8 @@ def fig_convnext_adaptation_and_filters(wa_dir: Path, archs: list[str], out: Pat
     _save(fig, out, "fig3_convnext_weight_adaptation_and_filters", delta)
 
 
-def fig_trainval_embeddings(wa_dir: Path, archs: list[str], out: Path) -> None:
-    z = np.load(wa_dir / "train_val_embeddings.npz", allow_pickle=False)
+def fig_train_embeddings(wa_dir: Path, archs: list[str], out: Path) -> None:
+    z = np.load(wa_dir / "training_embeddings.npz", allow_pickle=False)
     labels = z["labels"]
     sources = z["sources"]
     splits = z["splits"]
@@ -259,7 +224,7 @@ def fig_trainval_embeddings(wa_dir: Path, archs: list[str], out: Path) -> None:
         xy = z[f"{arch}_pca2d"]
         ev = z[f"{arch}_explained_var"] * 100
         for (src, lbl), (sname, colour, _) in STRATUM_STYLE.items():
-            for sp, fill, alpha, size in (("train", True, 0.72, 24), ("val", False, 0.95, 42)):
+            for sp, fill, alpha, size in (("train", True, 0.72, 24),):
                 m = (sources == src) & (labels == lbl) & (splits == sp)
                 if not m.any():
                     continue
@@ -284,8 +249,8 @@ def fig_trainval_embeddings(wa_dir: Path, archs: list[str], out: Path) -> None:
             title=ARCH_STYLE[arch][0],
         )
     axes[0, 0].legend(loc="upper left", bbox_to_anchor=(-0.02, -0.18), ncol=3, fontsize=7.5)
-    fig.suptitle("Fine-Tuned Train & Validation Feature Manifold (PCA Fitted on Train Weights)", y=1.02)
-    _save(fig, out, "fig4_trainval_embedding_manifold", pd.DataFrame(rows))
+    fig.suptitle("Fine-Tuned Training Feature Manifold (PCA Fitted on Train Weights)", y=1.02)
+    _save(fig, out, "fig4_train_embedding_manifold", pd.DataFrame(rows))
 
 
 def fig_spatial_interpretability(wa_dir: Path, out: Path) -> None:
@@ -334,13 +299,13 @@ def fig_spatial_interpretability(wa_dir: Path, out: Path) -> None:
                 ax.set_ylabel(f"{strata[idx]}\n({splits[idx]})", fontsize=8.5)
             ax.set_xticks([]); ax.set_yticks([])
             ax.grid(False)
-    fig.suptitle("Trained-Weight Spatial & Graph Interpretability on Train/Validation Samples", y=1.02)
+    fig.suptitle("Trained-Weight Spatial & Graph Interpretability on Training Images", y=1.02)
     _save(fig, out, "fig5_spatial_interpretability_weights", pd.DataFrame(rows))
 
 
 def fig_gnn_topology_and_entropy(wa_dir: Path, out: Path) -> None:
     z = np.load(wa_dir / "spatial_interpretability.npz", allow_pickle=False)
-    stat_p = wa_dir / "attention_stats_trainval.csv"
+    stat_p = wa_dir / "attention_stats_train.csv"
     stats = pd.read_csv(stat_p) if stat_p.exists() else pd.DataFrame()
 
     fig, axes = plt.subplots(1, 3, figsize=(12.8, 3.9))
@@ -394,52 +359,38 @@ def fig_gnn_topology_and_entropy(wa_dir: Path, out: Path) -> None:
             for patch, col in zip(bp["boxes"], ["#2a78d6", "#1baf7a", "#eb6834"]):
                 patch.set_facecolor(col)
                 patch.set_alpha(0.75)
-            axes[2].set(title=f"Train/Val {sub['metric'].iloc[0].replace('_', ' ').title().replace('Hafm', 'HAFM').replace('Gat1', 'GAT-1')}", ylabel="Shannon entropy (nats)")
+            axes[2].set(title=f"Training {sub['metric'].iloc[0].replace('_', ' ').title().replace('Hafm', 'HAFM').replace('Gat1', 'GAT-1')}", ylabel="Shannon entropy (nats)")
     fig.suptitle("Learned Grid-GAT Spatial Graph Topology & Attention Concentration", y=1.03)
     _save(fig, out, "fig6_gnn_graph_attention_and_entropy", stats)
 
 
 METRICS = ["Accuracy", "Recall", "Precision", "F1"]
-FUSION = "PROPOSED: Wombat-OA + weighted beam + log-prob fusion"
 
 
-def development_scores(run, archs):
+def training_scores(run, archs):
     from sklearn.metrics import accuracy_score, recall_score, precision_score, f1_score
     scores, rows = {}, []
     reference = None
     for arch in archs:
-        folder = run / arch
-        df = pd.read_csv(folder / "preds_val.csv")
-        ids = df[["path", "group", "y", "source"]].sort_values("path").reset_index(drop=True)
-        if reference is not None and not ids.equals(reference):
-            raise ValueError("Validation rows differ between architectures")
-        reference = ids
-        grouped = df.groupby("group")
-        if df.path.duplicated().any() or ids.isna().any().any() or grouped.y.nunique().max() != 1:
-            raise ValueError("Invalid group labels or repeated validation paths")
-        y = grouped.y.first()
-        if set(y) != {0, 1}:
-            raise ValueError("Both validation classes are required")
-        methods = {arch.upper(): FUSION if arch == "full" else f"single view, {arch}"}
-        if arch == archs[-1]:
-            for prefix, name in [("colour-", "Colour RF"), ("exposure ", "EXIF RF"), ("size ", "Size RF")]:
-                for col in df:
-                    if col.startswith(prefix):
-                        methods[name] = col
-        thresholds = json.loads((folder / "sample_thresholds.json").read_text())
-        for name, col in methods.items():
-            p = grouped[col].mean()
-            if not df[col].between(0, 1).all():
-                raise ValueError(f"Invalid scores in {col}")
-            scores[name] = p
-            threshold = thresholds.get(col, 0.5)
-            pred = (p >= threshold).astype(int)
-            tn, fp, fn, tp = confusion_matrix(y, pred).ravel()
-            rows.append(dict(model=name, method=col, groups=len(y), images=len(df),
-                             threshold=threshold, TN=tn, FP=fp, FN=fn, TP=tp,
-                             Accuracy=accuracy_score(y, pred), Recall=recall_score(y, pred),
-                             Precision=precision_score(y, pred, zero_division=0),
-                             F1=f1_score(y, pred), AUC=roc_auc_score(y, p)))
+        df = pd.read_csv(run / "training_image_analysis" / f"{arch}_training_images.csv")
+        if not df.split.eq("train").all() or df.path.duplicated().any() or df.isna().any().any():
+            raise ValueError("Expected one row per training image")
+        df = df.set_index("path").sort_index()
+        if reference is not None and not df[["source","y"]].equals(reference):
+            raise ValueError("Training images differ between architectures")
+        reference = df[["source","y"]]
+        y, p = df.y, df.p_fake
+        if set(y) != {0,1} or not p.between(0,1).all():
+            raise ValueError("Invalid training scores or labels")
+        name = arch.upper()
+        scores[name] = p
+        pred = (p >= .5).astype(int)
+        tn, fp, fn, tp = confusion_matrix(y, pred).ravel()
+        rows.append(dict(model=name, method="hafm" if arch=="full" else arch,
+                         images=len(y), threshold=.5, TN=tn, FP=fp, FN=fn, TP=tp,
+                         Accuracy=accuracy_score(y,pred), Recall=recall_score(y,pred),
+                         Precision=precision_score(y,pred,zero_division=0),
+                         F1=f1_score(y,pred), AUC=roc_auc_score(y,p)))
     return pd.DataFrame(rows).set_index("model"), pd.DataFrame(scores), y
 
 
@@ -455,9 +406,9 @@ def heat(ax, frame, cmap="Blues", low=0, high=1, fmt=".2f"):
 
 
 def fig_model_comparison_and_eval(run, archs, out):
-    table, scores, y = development_scores(run, archs)
+    table, scores, y = training_scores(run, archs)
     names = [a.upper() for a in archs]
-    note = f"Validation • {len(y)} physical samples ({sum(y)} fake) • validation-tuned thresholds"
+    note = f"Training only | {len(y)} images ({sum(y)} fake) | threshold 0.50"
     fig, axes = plt.subplots(1, 3, figsize=(13, 3.6), layout="constrained")
     for name in names:
         fpr, tpr, _ = roc_curve(y, scores[name])
@@ -466,15 +417,15 @@ def fig_model_comparison_and_eval(run, archs, out):
     axes[0].set(title="ROC curves", xlabel="False positive rate", ylabel="True positive rate")
     axes[0].legend(loc="lower right")
     heat(axes[1], table[["AUC", "Recall", "F1"]])
-    axes[1].set_title("Models and shortcuts")
+    axes[1].set_title("Training metrics")
     row = table.loc[names[-1]]
     labels = ["Real", "Fake"]
     cm = pd.DataFrame([[row.TN, row.FP], [row.FN, row.TP]], index=labels, columns=labels)
     heat(axes[2], cm, high=cm.values.max(), fmt=".0f")
     axes[2].set(title=f"{names[-1]} confusion matrix", xlabel="Predicted", ylabel="Actual")
     fig.suptitle(note)
-    _save(fig, out, "fig7_model_and_baseline_comparison", table.reset_index())
-    scores.assign(y=y).to_csv(out / "validation_group_scores.csv")
+    _save(fig, out, "fig7_training_models", table.reset_index())
+    scores.assign(y=y).to_csv(out / "training_image_scores.csv")
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
     frames = []
@@ -484,7 +435,7 @@ def fig_model_comparison_and_eval(run, archs, out):
         ax.tick_params(axis="x", labelrotation=35)
         ax.set_title(method.title())
         frames.append(corr.rename_axis("model").reset_index().assign(method=method))
-    fig.suptitle(f"Validation • correlations of mean fake probabilities across {len(y)} groups")
+    fig.suptitle(f"Training | fake probabilities across {len(y)} individual images")
     _save(fig, out, "fig8_prediction_correlations", pd.concat(frames))
 
     metrics = table.loc[names, METRICS] * 100
@@ -494,36 +445,30 @@ def fig_model_comparison_and_eval(run, archs, out):
         ax.bar_label(bars, fmt="%.1f", fontsize=8, padding=2)
     ax.set(ylim=(0, 112), ylabel="Score (%)", title=note)
     ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(.5, -.09))
-    fig.text(.5, -.06, "Fake is positive. FULL includes Wombat-OA fusion.", ha="center")
+    fig.text(.5, -.06, "Fake is positive. FULL = HAFM head. In-sample scores only.", ha="center")
     _save(fig, out, "fig9_architecture_metrics", metrics.reset_index())
 
-    # Selected authentication/adulteration studies, numbered as in the supplied review.
-    literature = pd.DataFrame.from_dict({
-        "[2] Elaraby 2023 · RGB": [99, 99, 97, 98],
-        "[3] Alighaleh 2023 · RGB RBF": [99.52, None, None, None],
-        "[10] Amin 2023 · SaffNet (80/20)": [98, 97, 97, 96],
-        "[11] Bukhari 2026 · ensemble": [98.61, 98.65, 98.03, 98.17],
-    }, orient="index", columns=METRICS)
-    comparison = pd.concat([metrics.add_prefix("Validation · ", axis=0), literature])
-    fig, ax = plt.subplots(figsize=(8.5, 5))
-    heat(ax, comparison, high=100)
-    ax.axhline(len(names)-.5, color=INK, lw=2)
-    ax.set_title("Validation and reported literature scores (%)", pad=14)
-    fig.text(.5, .02, "[10] Amin et al., Table 4, gradient boosting. Dashes = unreported. Protocols differ.", ha="center")
-    _save(fig, out, "fig10_literature_context", comparison.rename_axis("study").reset_index())
+    fig, axes = plt.subplots(1,len(names),figsize=(11,3.5),squeeze=False,layout="constrained")
+    for ax,name in zip(axes.flat,names):
+        row = table.loc[name]
+        mat = pd.DataFrame([[row.TN,row.FP],[row.FN,row.TP]],index=labels,columns=labels)
+        heat(ax,mat,high=len(y),fmt=".0f")
+        ax.set(title=name,xlabel="Predicted",ylabel="Actual")
+    fig.suptitle(note)
+    _save(fig,out,"fig10_training_confusion",table.reset_index())
 
 
 def fig_saffnet_training(wa, out):
     """Adapt Amin et al. (2023), Figs. 6-8, using only training images."""
     from PIL import Image
     from scipy.ndimage import label
-    z = np.load(wa / "train_val_embeddings.npz")
+    z = np.load(wa / "training_embeddings.npz")
     train = z["splits"] == "train"
     fig, axes = plt.subplots(3, 4, figsize=(9, 7), layout="constrained")
     stats, counts = [], []
     for r, ((source, target), (name, color, _)) in enumerate(STRATUM_STYLE.items()):
         mask = train & (z["sources"] == source) & (z["labels"] == target)
-        counts.append(dict(stratum=name, images=mask.sum(), groups=len(set(z["groups"][mask]))))
+        counts.append(dict(stratum=name, images=mask.sum()))
         for ax in axes[r]:
             ax.grid(False)
             ax.set_xticks([])
@@ -565,13 +510,13 @@ def fig_saffnet_training(wa, out):
 
 
 def fig_training_correlations(wa, archs, out):
-    z = np.load(wa / "train_val_embeddings.npz")
+    z = np.load(wa / "training_embeddings.npz")
     mask = z["splits"] == "train"
     values = {"SDB": (z["sources"][mask] == "saffron_db").astype(int),
               "Fake": z["labels"][mask]}
     for arch in archs:
         values[arch.upper()] = z[f"{arch}_pca2d"][mask, 0]
-    frame = pd.DataFrame(values).groupby(z["groups"][mask]).mean()
+    frame = pd.DataFrame(values)
     fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
     frames = []
     for ax, method in zip(axes, ("pearson", "spearman")):
@@ -579,71 +524,25 @@ def fig_training_correlations(wa, archs, out):
         heat(ax, corr, "RdBu_r", -1, 1)
         ax.set_title(method.title())
         frames.append(corr.rename_axis("variable").reset_index().assign(method=method))
-    fig.suptitle(f"Training only | source, class and first principal component | {len(frame)} groups")
-    fig.text(.5, -.05, "SDB = Saffron-DB source. Model columns are group means of PC1. Component signs are arbitrary.", ha="center")
+    fig.suptitle(f"Training only | source, class and first principal component | {len(frame)} images")
+    fig.text(.5, -.05, "SDB = Saffron-DB source. Model columns are per-image PC1. Component signs are arbitrary.", ha="center")
     _save(fig, out, "fig13_training_source_correlations", pd.concat(frames))
-
-
-def fig_stage_probes(wa, out):
-    from sklearn.metrics import balanced_accuracy_score
-    from sklearn.preprocessing import StandardScaler
-    z = np.load(wa / "train_val_embeddings.npz")
-    feat = np.load(wa / "cnn_stages.npz")
-    if not np.array_equal(z["paths"], feat["paths"]):
-        raise ValueError("Stage features do not match this run")
-    meta = pd.DataFrame({k: z[k] for k in ("groups", "labels", "splits", "sources")})
-    if meta.groupby("groups").nunique().max().max() > 1:
-        raise ValueError("Mixed group or split leakage")
-    groups = meta.groupby("groups").first()
-    train = groups.splits.eq("train").to_numpy()
-    val = groups.splits.eq("val").to_numpy()
-    y = groups.labels.to_numpy()
-    pools = [np.flatnonzero(train & (y == c)) for c in (0, 1)]
-    maximum = min(map(len, pools))
-    shots = sorted({min(k, maximum) for k in (1, 2, 4, 8, 16, maximum)})
-    rows = []
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
-    for i in range(4):
-        x = pd.DataFrame(feat[f"stage_{i}"]).groupby(meta.groups).mean().loc[groups.index].values
-        x = StandardScaler().fit(x[train]).transform(x)
-        rng = np.random.default_rng(42)
-        for repeat in range(50):
-            perm = [rng.permutation(p) for p in pools]
-            for k in shots:
-                centers = np.stack([x[p[:k]].mean(axis=0) for p in perm])
-                distances = np.linalg.norm(x[val, None] - centers, axis=-1)
-                score = balanced_accuracy_score(y[val], distances.argmin(axis=1))
-                rows.append(dict(stage=i, shots=k, repeat=repeat, balanced_accuracy=100*score))
-    data = pd.DataFrame(rows)
-    means = data.groupby(["shots", "stage"]).balanced_accuracy.mean().unstack()
-    means.plot(ax=axes[0], marker="o", xticks=shots)
-    axes[0].set(xlabel="Support groups per class", ylabel="Balanced accuracy (%)",
-                title="Support size", ylim=(0, 105))
-    axes[0].legend(title="Stage", ncol=2)
-    axes[1].plot(means.columns, means.iloc[-1], "o-", color="#12836a")
-    axes[1].set(xticks=range(4), xlabel="ConvNeXt stage", ylabel="Balanced accuracy (%)",
-                title=f"Feature depth at {maximum} groups per class", ylim=(0, 105))
-    fig.suptitle("Validation • nearest centroids on frozen CNN features • 50 support draws")
-    fig.text(.5, -.06, "CNN and scaling fitted on all training data. Only the centroid support changes.", ha="center")
-    _save(fig, out, "fig11_support_and_stage_probes", data)
 
 
 def fig_examples(wa, run, archs, out):
     z = np.load(wa / "spatial_interpretability.npz")
-    tv = np.load(wa / "train_val_embeddings.npz")
-    lookup = dict(zip(tv["paths"], tv["groups"]))
-    table, scores, y = development_scores(run, archs)
-    idx = np.flatnonzero(z["splits"] == "val")
+    table, scores, y = training_scores(run, archs)
+    idx = np.flatnonzero(z["splits"] == "train")
     if not len(idx):
         return
     fig, axes = plt.subplots(2, len(idx), figsize=(2.2*len(idx), 4.4), squeeze=False,
                              height_ratios=[2, 1], layout="constrained")
     rows = []
     for j, i in enumerate(idx):
-        g = lookup[z["paths"][i]]
+        g = z["paths"][i]
         axes[0,j].imshow(z["images_uint8"][i])
         axes[0,j].axis("off")
-        axes[0,j].set_title(f"{z['strata'][i]}\n{g}")
+        axes[0,j].set_title(f"{z['strata'][i]}\nImage {j+1}")
         ax = axes[1,j]
         ax.axis("off")
         for k, a in enumerate(archs):
@@ -652,9 +551,9 @@ def fig_examples(wa, run, archs, out):
             pred = int(p >= table.loc[name, "threshold"])
             ax.text(.5, .85-.32*k, f"{name}   {p:.2f}   {['Real','Fake'][pred]}",
                     ha="center", color="#097360" if pred == y[g] else "#b03f1f")
-            rows.append(dict(group=g, path=z["paths"][i], model=name, actual=y[g], p_fake=p, prediction=pred))
-    fig.suptitle("Validation examples • group mean P(fake) and tuned decision • errors in orange")
-    _save(fig, out, "fig12_validation_examples", pd.DataFrame(rows))
+            rows.append(dict(path=z["paths"][i], model=name, actual=y[g], p_fake=p, prediction=pred))
+    fig.suptitle("Training images | individual P(fake) at threshold 0.50 | errors in orange")
+    _save(fig, out, "fig12_training_examples", pd.DataFrame(rows))
 
 
 def main() -> None:
@@ -670,33 +569,28 @@ def main() -> None:
     out_dir = out_dir if out_dir.is_absolute() else ROOT / out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    wa_dir = run_dir / "weight_analysis"
+    wa_dir = run_dir / "training_image_analysis"
     exp_cfg = json.loads((run_dir / "experiment_config.json").read_text(encoding="utf-8"))
     archs = [arch for arch in exp_cfg.get("archs", ["cnn", "gnn", "full"]) if (run_dir / arch).is_dir()]
 
     global SMOKE
     SMOKE = exp_cfg.get("smoke", False)
-    if wa_dir.is_dir():
-        with np.load(wa_dir / "train_val_embeddings.npz") as z:
-            if set(z["splits"]) != {"train", "val"}:
-                raise ValueError("Only training and validation embeddings are allowed")
-            val = z["splits"] == "val"
-            if set(z["groups"][val]) & set(z["groups"][~val]):
-                raise ValueError("Train/validation group overlap")
-            expected = sorted(zip(z["groups"][val], z["labels"][val]))
-            for arch in archs:
-                pred = pd.read_csv(run_dir / arch / "preds_val.csv")
-                if sorted(zip(pred.group, pred.y)) != expected:
-                    raise ValueError("Validation groups disagree with embedding metadata")
+    with np.load(wa_dir / "training_embeddings.npz") as z:
+        if set(z["splits"]) != {"train"}:
+            raise ValueError("Training images only")
+        expected = sorted(zip(z["paths"], z["labels"]))
+        _, _, target = training_scores(run_dir, archs)
+        if expected != sorted(target.items()):
+            raise ValueError("Training paths or labels disagree")
         with np.load(wa_dir / "spatial_interpretability.npz") as maps:
-            if not set(maps["splits"]) <= {"train", "val"}:
-                raise ValueError("Unexpected spatial split")
+            if set(maps["splits"]) != {"train"} or not set(maps["paths"]) <= set(z["paths"]):
+                raise ValueError("Unexpected spatial images")
     _style()
     fig_training_curves(run_dir, archs, out_dir)
     if wa_dir.is_dir():
         fig_weight_distributions_and_norms(wa_dir, archs, out_dir)
         fig_convnext_adaptation_and_filters(wa_dir, archs, out_dir)
-        fig_trainval_embeddings(wa_dir, archs, out_dir)
+        fig_train_embeddings(wa_dir, archs, out_dir)
         if __package__:
             from .journal_correlations import diagnostics
         else:
@@ -708,8 +602,6 @@ def main() -> None:
         fig_gnn_topology_and_entropy(wa_dir, out_dir)
     if archs:
         fig_model_comparison_and_eval(run_dir, archs, out_dir)
-        if (wa_dir / "cnn_stages.npz").exists():
-            fig_stage_probes(wa_dir, out_dir)
         if wa_dir.is_dir():
             fig_examples(wa_dir, run_dir, archs, out_dir)
 
@@ -719,12 +611,12 @@ def main() -> None:
         tdir.mkdir(parents=True, exist_ok=True)
         for src in (
             out_dir / "fig9_architecture_metrics.csv",
-            out_dir / "fig10_literature_context.csv",
-            run_dir / "journal_comparison_validation.csv",
+            out_dir / "fig10_training_confusion.csv",
+            out_dir / "fig7_training_models.csv",
             wa_dir / "weight_layer_stats.csv",
             wa_dir / "convnext_weight_delta.csv",
-            wa_dir / "hafm_and_wombat_params.csv",
-            wa_dir / "attention_stats_trainval.csv",
+            wa_dir / "hafm_params.csv",
+            wa_dir / "attention_stats_train.csv",
         ):
             if src.exists():
                 (tdir / src.name).write_bytes(src.read_bytes())

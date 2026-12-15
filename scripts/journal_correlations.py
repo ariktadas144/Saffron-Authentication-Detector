@@ -1,4 +1,4 @@
-"""Group-level feature and parameter diagnostics for the journal pipeline."""
+"""Image-level feature and parameter diagnostics for the journal pipeline."""
 import h5py
 import numpy as np
 import pandas as pd
@@ -40,17 +40,17 @@ def paired(frame, title, stem, out, save, limit=18):
 def diagnostics(run, wa, archs, out, save):
     stats = pd.read_csv(wa / "weight_layer_stats.csv")
     grams = {}
-    with np.load(wa / "train_val_embeddings.npz") as z:
+    with np.load(wa / "training_embeddings.npz") as z:
         mask = z["splits"] == "train"
         for arch in archs:
             name = arch.upper()
             key = arch + "_features"
             if key not in z:
                 raise ValueError("Re-run analyze_weights.py to export pre-PCA features")
-            x = pd.DataFrame(z[key][mask]).groupby(z["groups"][mask]).mean().astype(float)
+            x = pd.DataFrame(z[key][mask]).astype(float)
             if len(x)<3 or not np.isfinite(x.values).all():
-                raise ValueError("Need finite embeddings for three or more training groups")
-            paired(x, f"{name} learned features | {len(x)} training groups",
+                raise ValueError("Need finite embeddings for three or more training images")
+            paired(x, f"{name} learned features | {len(x)} training images",
                    f"features_{arch}", out, save)
             centered = (x - x.mean()).values
             gram = centered @ centered.T
@@ -85,5 +85,5 @@ def diagnostics(run, wa, archs, out, save):
     for (i,j),v in np.ndenumerate(cka.values):
         ax.text(j,i,f"{v:.3f}",ha="center",va="center",color="white" if v>.6 else "black")
     fig.colorbar(im,ax=ax,shrink=.8)
-    ax.set_title(f"Linear CKA | {len(x)} shared training groups")
+    ax.set_title(f"Linear CKA | {len(x)} shared training images")
     save(fig,out,"representation_cka",cka.rename_axis("model").reset_index())
