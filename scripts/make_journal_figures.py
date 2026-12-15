@@ -23,6 +23,7 @@ for _p in (ROOT, ROOT / "src"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+SMOKE = False
 INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 ARCH_STYLE = {
     "cnn": ("CNN (ConvNeXt-Tiny)", "#2a78d6", "-"),
@@ -60,6 +61,8 @@ def _style() -> None:
 
 
 def _save(fig: plt.Figure, out: Path, name: str, data: pd.DataFrame | None = None) -> None:
+    if SMOKE:
+        fig.text(.99, -.115, "SMOKE RUN  /  pipeline verification only", ha="right", color="#994119")
     fig.savefig(out / f"{name}.png", dpi=300, bbox_inches="tight")
     fig.savefig(out / f"{name}.pdf", bbox_inches="tight")
     if data is not None:
@@ -222,7 +225,7 @@ def fig_convnext_adaptation_and_filters(wa_dir: Path, archs: list[str], out: Pat
         sub = delta[delta["arch"] == arch].set_index("module").reindex(mods)
         axes[0].bar(x + (idx - 1) * w_bar, sub["relative_delta"].fillna(0), width=w_bar, color=colour, label=label)
     axes[0].set_xticks(x, [m.replace("convnext_", "") for m in mods], rotation=25, ha="right")
-    axes[0].set(title="ConvNeXt-Tiny Weight Adaptation from Initialization", ylabel="Relative L2 drift ||W - W0|| / ||W0||")
+    axes[0].set(title="ConvNeXt-Tiny distance from rebuilt reference", ylabel="Relative L2 distance ||W - W0|| / ||W0||")
     axes[0].legend(fontsize=7.5)
 
     # Panel B: First 36 trained ConvNeXt stem 4x4 RGB filters from full (or last arch)
@@ -316,7 +319,11 @@ def fig_spatial_interpretability(wa_dir: Path, out: Path) -> None:
             if key is not None:
                 hm = z[key][idx]
                 hm_norm = (hm - hm.min()) / max(hm.max() - hm.min(), 1e-8)
-                ax.imshow(hm_norm, cmap="inferno", alpha=0.52, extent=(0, S, S, 0), interpolation="bilinear")
+                if np.ptp(hm) <= 1e-8:
+                    ax.text(.5, .5, "No spatial contrast", transform=ax.transAxes,
+                            ha="center", color="white", backgroundcolor=INK)
+                else:
+                    ax.imshow(hm_norm, cmap="inferno", alpha=0.52, extent=(0, S, S, 0), interpolation="bilinear")
                 rows.append({
                     "stratum": str(strata[idx]), "split": str(splits[idx]), "map": key,
                     "min": float(hm.min()), "max": float(hm.max()), "mean": float(hm.mean()),
@@ -392,72 +399,262 @@ def fig_gnn_topology_and_entropy(wa_dir: Path, out: Path) -> None:
     _save(fig, out, "fig6_gnn_graph_attention_and_entropy", stats)
 
 
-def fig_model_comparison_and_eval(run_dir: Path, archs: list[str], out: Path) -> None:
-    smp = pd.read_csv(run_dir / "journal_comparison_sample.csv")
-    val_smp = pd.read_csv(run_dir / "journal_comparison_validation.csv")
+METRICS = ["Accuracy", "Recall", "Precision", "F1"]
+FUSION = "PROPOSED: Wombat-OA + weighted beam + log-prob fusion"
 
-    fig, axes = plt.subplots(1, 3, figsize=(13.8, 4.1))
-    fig.subplots_adjust(wspace=0.38)
 
-    # Panel A: Grouped bar chart of Validation vs Locked Test AUC
-    methods_show = smp["method"].tolist()
-    short_names = [
-        m.replace("PROPOSED: Wombat-OA + weighted beam + log-prob fusion", "Full + Wombat-OA")
-        .replace("single view, cnn", "CNN (ConvNeXt)")
-        .replace("single view, gnn", "GNN (Grid-GAT)")
-        .replace("single view, hafm", "Full (HAFM)")
-        .replace("colour-statistics random forest (baseline)", "Colour RF")
-        .replace("exposure iso flash random forest (shortcut)", "EXIF RF")
-        .replace("size file bpp random forest (shortcut)", "Size RF")
-        for m in methods_show
-    ]
-    x = np.arange(len(methods_show))
-    w = 0.36
-    axes[0].bar(x - w / 2, val_smp["auc"].fillna(0), width=w, color="#2a78d6", label="Validation (orig+SDB)")
-    axes[0].bar(x + w / 2, smp["auc"].fillna(0), width=w, color="#eb6834", label="Locked Test (SDB real / Orig fake)")
-    axes[0].set_xticks(x, short_names, rotation=32, ha="right")
-    axes[0].set(ylim=(0.0, 1.08), ylabel="Sample-level ROC-AUC", title="Validation vs Locked Test AUC")
-    axes[0].legend(fontsize=7.5)
-
-    # Panel B: Sample-level ROC curves on Validation (unconfounded real sources) and Locked Test
-    roc_rows = []
+def development_scores(run, archs):
+    from sklearn.metrics import accuracy_score, recall_score, precision_score, f1_score
+    scores, rows = {}, []
+    reference = None
     for arch in archs:
-        label, colour, ls = ARCH_STYLE[arch]
-        pred_p = run_dir / arch / "preds_val.csv"
-        if not pred_p.exists():
-            continue
-        df = pd.read_csv(pred_p)
-        col = "single view, cnn" if arch == "cnn" else ("single view, gnn" if arch == "gnn" else "PROPOSED: Wombat-OA + weighted beam + log-prob fusion")
-        # Group aggregate
-        g_df = df.groupby("group", sort=True).agg(y=("y", "first"), p=(col, "mean")).reset_index()
-        if g_df["y"].nunique() == 2:
-            fpr, tpr, _ = roc_curve(g_df["y"], g_df["p"])
-            auc_v = roc_auc_score(g_df["y"], g_df["p"])
-            axes[1].plot(fpr, tpr, color=colour, ls=ls, label=f"{label} (AUC {auc_v:.3f})")
-            roc_rows += [{"split": "val", "arch": arch, "fpr": float(f), "tpr": float(t), "auc": float(auc_v)} for f, t in zip(fpr, tpr)]
-    axes[1].plot([0, 1], [0, 1], color=GRID, lw=1)
-    axes[1].set(title="Validation Sample ROC (Both Real Sources)", xlabel="FPR", ylabel="TPR")
-    axes[1].legend(loc="lower right", fontsize=7.5)
+        folder = run / arch
+        df = pd.read_csv(folder / "preds_val.csv")
+        ids = df[["path", "group", "y", "source"]].sort_values("path").reset_index(drop=True)
+        if reference is not None and not ids.equals(reference):
+            raise ValueError("Validation rows differ between architectures")
+        reference = ids
+        grouped = df.groupby("group")
+        if df.path.duplicated().any() or ids.isna().any().any() or grouped.y.nunique().max() != 1:
+            raise ValueError("Invalid group labels or repeated validation paths")
+        y = grouped.y.first()
+        if set(y) != {0, 1}:
+            raise ValueError("Both validation classes are required")
+        methods = {arch.upper(): FUSION if arch == "full" else f"single view, {arch}"}
+        if arch == archs[-1]:
+            for prefix, name in [("colour-", "Colour RF"), ("exposure ", "EXIF RF"), ("size ", "Size RF")]:
+                for col in df:
+                    if col.startswith(prefix):
+                        methods[name] = col
+        thresholds = json.loads((folder / "sample_thresholds.json").read_text())
+        for name, col in methods.items():
+            p = grouped[col].mean()
+            if not df[col].between(0, 1).all():
+                raise ValueError(f"Invalid scores in {col}")
+            scores[name] = p
+            threshold = thresholds.get(col, 0.5)
+            pred = (p >= threshold).astype(int)
+            tn, fp, fn, tp = confusion_matrix(y, pred).ravel()
+            rows.append(dict(model=name, method=col, groups=len(y), images=len(df),
+                             threshold=threshold, TN=tn, FP=fp, FN=fn, TP=tp,
+                             Accuracy=accuracy_score(y, pred), Recall=recall_score(y, pred),
+                             Precision=precision_score(y, pred, zero_division=0),
+                             F1=f1_score(y, pred), AUC=roc_auc_score(y, p)))
+    return pd.DataFrame(rows).set_index("model"), pd.DataFrame(scores), y
 
-    # Panel C: Confusion matrix for Full (or last arch) on Locked Test (sample level)
-    target_arch = "full" if "full" in archs else archs[-1]
-    te_p = run_dir / target_arch / "preds_test.csv"
-    thr_p = run_dir / target_arch / "sample_thresholds.json"
-    if te_p.exists() and thr_p.exists():
-        df_te = pd.read_csv(te_p)
-        thrs = json.loads(thr_p.read_text(encoding="utf-8"))
-        col = "PROPOSED: Wombat-OA + weighted beam + log-prob fusion" if target_arch == "full" else f"single view, {target_arch}"
-        thr = float(thrs.get(col, 0.5))
-        g_te = df_te.groupby("group", sort=True).agg(y=("y", "first"), p=(col, "mean")).reset_index()
-        cm = confusion_matrix(g_te["y"], (g_te["p"] >= thr).astype(int), labels=[0, 1])
-        axes[2].imshow(cm, cmap="Blues", vmin=0, vmax=max(1, cm.max()))
-        for (r, c), v in np.ndenumerate(cm):
-            axes[2].text(c, r, str(v), ha="center", va="center", fontsize=11, color=SURFACE if v > cm.max() * 0.55 else INK)
-        axes[2].set_xticks([0, 1], ["Real", "Fake"]); axes[2].set_yticks([0, 1], ["Real (SDB)", "Fake (Orig)"])
-        axes[2].set(title=f"Locked Test Confusion ({target_arch.upper()})", xlabel="Predicted", ylabel="True")
-        axes[2].grid(False)
-    fig.suptitle("Model Architecture & Shortcut Baseline Evaluation", y=1.03)
-    _save(fig, out, "fig7_model_and_baseline_comparison", smp)
+
+def heat(ax, frame, cmap="Blues", low=0, high=1, fmt=".2f"):
+    ax.grid(False)
+    ax.imshow(frame.values, cmap=cmap, aspect="auto", vmin=low, vmax=high)
+    ax.set_xticks(range(len(frame.columns)), frame.columns)
+    ax.set_yticks(range(len(frame)), frame.index)
+    for (i, j), v in np.ndenumerate(frame.values):
+        dark = v > high * .65 or (low < 0 and v < -.65)
+        ax.text(j, i, format(v, fmt) if np.isfinite(v) else "—", ha="center",
+                va="center", color="white" if dark else INK)
+
+
+def fig_model_comparison_and_eval(run, archs, out):
+    table, scores, y = development_scores(run, archs)
+    names = [a.upper() for a in archs]
+    note = f"Validation • {len(y)} physical samples ({sum(y)} fake) • validation-tuned thresholds"
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.6), layout="constrained")
+    for name in names:
+        fpr, tpr, _ = roc_curve(y, scores[name])
+        axes[0].plot(fpr, tpr, label=f"{name}  {table.loc[name, 'AUC']:.3f}")
+    axes[0].plot([0, 1], [0, 1], ":", color=INK2)
+    axes[0].set(title="ROC curves", xlabel="False positive rate", ylabel="True positive rate")
+    axes[0].legend(loc="lower right")
+    heat(axes[1], table[["AUC", "Recall", "F1"]])
+    axes[1].set_title("Models and shortcuts")
+    row = table.loc[names[-1]]
+    labels = ["Real", "Fake"]
+    cm = pd.DataFrame([[row.TN, row.FP], [row.FN, row.TP]], index=labels, columns=labels)
+    heat(axes[2], cm, high=cm.values.max(), fmt=".0f")
+    axes[2].set(title=f"{names[-1]} confusion matrix", xlabel="Predicted", ylabel="Actual")
+    fig.suptitle(note)
+    _save(fig, out, "fig7_model_and_baseline_comparison", table.reset_index())
+    scores.assign(y=y).to_csv(out / "validation_group_scores.csv")
+
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
+    frames = []
+    for ax, method in zip(axes, ["pearson", "spearman"]):
+        corr = scores.corr(method=method)
+        heat(ax, corr, "RdBu_r", -1, 1)
+        ax.tick_params(axis="x", labelrotation=35)
+        ax.set_title(method.title())
+        frames.append(corr.rename_axis("model").reset_index().assign(method=method))
+    fig.suptitle(f"Validation • correlations of mean fake probabilities across {len(y)} groups")
+    _save(fig, out, "fig8_prediction_correlations", pd.concat(frames))
+
+    metrics = table.loc[names, METRICS] * 100
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    metrics.T.plot.bar(ax=ax, color=[ARCH_STYLE[a][1] for a in archs], rot=0, width=.78)
+    for bars in ax.containers:
+        ax.bar_label(bars, fmt="%.1f", fontsize=8, padding=2)
+    ax.set(ylim=(0, 112), ylabel="Score (%)", title=note)
+    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(.5, -.09))
+    fig.text(.5, -.06, "Fake is positive. FULL includes Wombat-OA fusion.", ha="center")
+    _save(fig, out, "fig9_architecture_metrics", metrics.reset_index())
+
+    # Selected authentication/adulteration studies, numbered as in the supplied review.
+    literature = pd.DataFrame.from_dict({
+        "[2] Elaraby 2023 · RGB": [99, 99, 97, 98],
+        "[3] Alighaleh 2023 · RGB RBF": [99.52, None, None, None],
+        "[10] Amin 2023 · SaffNet (80/20)": [98, 97, 97, 96],
+        "[11] Bukhari 2026 · ensemble": [98.61, 98.65, 98.03, 98.17],
+    }, orient="index", columns=METRICS)
+    comparison = pd.concat([metrics.add_prefix("Validation · ", axis=0), literature])
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    heat(ax, comparison, high=100)
+    ax.axhline(len(names)-.5, color=INK, lw=2)
+    ax.set_title("Validation and reported literature scores (%)", pad=14)
+    fig.text(.5, .02, "[10] Amin et al., Table 4, gradient boosting. Dashes = unreported. Protocols differ.", ha="center")
+    _save(fig, out, "fig10_literature_context", comparison.rename_axis("study").reset_index())
+
+
+def fig_saffnet_training(wa, out):
+    """Adapt Amin et al. (2023), Figs. 6-8, using only training images."""
+    from PIL import Image
+    from scipy.ndimage import label
+    z = np.load(wa / "train_val_embeddings.npz")
+    train = z["splits"] == "train"
+    fig, axes = plt.subplots(3, 4, figsize=(9, 7), layout="constrained")
+    stats, counts = [], []
+    for r, ((source, target), (name, color, _)) in enumerate(STRATUM_STYLE.items()):
+        mask = train & (z["sources"] == source) & (z["labels"] == target)
+        counts.append(dict(stratum=name, images=mask.sum(), groups=len(set(z["groups"][mask]))))
+        for ax in axes[r]:
+            ax.grid(False)
+            ax.set_xticks([])
+            ax.set_yticks([])
+        axes[r, 0].set_ylabel(name)
+        if not mask.any():
+            continue
+        path = str(z["paths"][mask][0]).replace(chr(92), "/")
+        with Image.open(ROOT / path) as im:
+            rgb = im.convert("RGB")
+            rgb.thumbnail((512, 512))
+            gray = np.asarray(rgb.convert("L"))
+        hist = np.bincount(gray.ravel(), minlength=256) / gray.size
+        mass = hist.cumsum()
+        moment = (hist * np.arange(256)).cumsum()
+        variance = (moment[-1]*mass - moment)**2 / np.maximum(mass*(1-mass), 1e-15)
+        threshold = int(variance.argmax())
+        binary = gray > threshold
+        regions, n = label(binary, structure=np.ones((3, 3)))
+        axes[r, 0].imshow(rgb)
+        axes[r, 1].imshow(gray, cmap="gray", vmin=0, vmax=255)
+        axes[r, 2].imshow(binary, cmap="gray")
+        axes[r, 3].imshow(np.ma.masked_equal(regions, 0), cmap="turbo", interpolation="nearest")
+        stats.append(dict(stratum=name, path=path, threshold=threshold, bright_regions=n))
+    for ax, title in zip(axes[0], ["RGB", "Grayscale", "Otsu threshold", "Connected regions"]):
+        ax.set_title(title)
+    fig.suptitle("Training examples | SaffNet preprocessing demonstration")
+    fig.text(.5, -.04, "Bright regions may include background. These masks are not model inputs.", ha="center")
+    _save(fig, out, "fig14_saffnet_preprocessing", pd.DataFrame(stats))
+    frame = pd.DataFrame(counts).set_index("stratum")
+    fig, ax = plt.subplots(figsize=(8, 4))
+    frame.plot.bar(ax=ax, rot=0, color=["#28649b", "#b95b23"])
+    for bars in ax.containers:
+        ax.bar_label(bars, padding=3)
+    ax.set(title="Training distribution by dataset and class", xlabel="", ylabel="Count",
+           ylim=(0, frame.values.max()*1.25))
+    ax.legend(loc="upper right", ncol=2)
+    _save(fig, out, "fig15_training_distribution", frame.reset_index())
+
+
+def fig_training_correlations(wa, archs, out):
+    z = np.load(wa / "train_val_embeddings.npz")
+    mask = z["splits"] == "train"
+    values = {"SDB": (z["sources"][mask] == "saffron_db").astype(int),
+              "Fake": z["labels"][mask]}
+    for arch in archs:
+        values[arch.upper()] = z[f"{arch}_pca2d"][mask, 0]
+    frame = pd.DataFrame(values).groupby(z["groups"][mask]).mean()
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
+    frames = []
+    for ax, method in zip(axes, ("pearson", "spearman")):
+        corr = frame.corr(method=method)
+        heat(ax, corr, "RdBu_r", -1, 1)
+        ax.set_title(method.title())
+        frames.append(corr.rename_axis("variable").reset_index().assign(method=method))
+    fig.suptitle(f"Training only | source, class and first principal component | {len(frame)} groups")
+    fig.text(.5, -.05, "SDB = Saffron-DB source. Model columns are group means of PC1. Component signs are arbitrary.", ha="center")
+    _save(fig, out, "fig13_training_source_correlations", pd.concat(frames))
+
+
+def fig_stage_probes(wa, out):
+    from sklearn.metrics import balanced_accuracy_score
+    from sklearn.preprocessing import StandardScaler
+    z = np.load(wa / "train_val_embeddings.npz")
+    feat = np.load(wa / "cnn_stages.npz")
+    if not np.array_equal(z["paths"], feat["paths"]):
+        raise ValueError("Stage features do not match this run")
+    meta = pd.DataFrame({k: z[k] for k in ("groups", "labels", "splits", "sources")})
+    if meta.groupby("groups").nunique().max().max() > 1:
+        raise ValueError("Mixed group or split leakage")
+    groups = meta.groupby("groups").first()
+    train = groups.splits.eq("train").to_numpy()
+    val = groups.splits.eq("val").to_numpy()
+    y = groups.labels.to_numpy()
+    pools = [np.flatnonzero(train & (y == c)) for c in (0, 1)]
+    maximum = min(map(len, pools))
+    shots = sorted({min(k, maximum) for k in (1, 2, 4, 8, 16, maximum)})
+    rows = []
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
+    for i in range(4):
+        x = pd.DataFrame(feat[f"stage_{i}"]).groupby(meta.groups).mean().loc[groups.index].values
+        x = StandardScaler().fit(x[train]).transform(x)
+        rng = np.random.default_rng(42)
+        for repeat in range(50):
+            perm = [rng.permutation(p) for p in pools]
+            for k in shots:
+                centers = np.stack([x[p[:k]].mean(axis=0) for p in perm])
+                distances = np.linalg.norm(x[val, None] - centers, axis=-1)
+                score = balanced_accuracy_score(y[val], distances.argmin(axis=1))
+                rows.append(dict(stage=i, shots=k, repeat=repeat, balanced_accuracy=100*score))
+    data = pd.DataFrame(rows)
+    means = data.groupby(["shots", "stage"]).balanced_accuracy.mean().unstack()
+    means.plot(ax=axes[0], marker="o", xticks=shots)
+    axes[0].set(xlabel="Support groups per class", ylabel="Balanced accuracy (%)",
+                title="Support size", ylim=(0, 105))
+    axes[0].legend(title="Stage", ncol=2)
+    axes[1].plot(means.columns, means.iloc[-1], "o-", color="#12836a")
+    axes[1].set(xticks=range(4), xlabel="ConvNeXt stage", ylabel="Balanced accuracy (%)",
+                title=f"Feature depth at {maximum} groups per class", ylim=(0, 105))
+    fig.suptitle("Validation • nearest centroids on frozen CNN features • 50 support draws")
+    fig.text(.5, -.06, "CNN and scaling fitted on all training data. Only the centroid support changes.", ha="center")
+    _save(fig, out, "fig11_support_and_stage_probes", data)
+
+
+def fig_examples(wa, run, archs, out):
+    z = np.load(wa / "spatial_interpretability.npz")
+    tv = np.load(wa / "train_val_embeddings.npz")
+    lookup = dict(zip(tv["paths"], tv["groups"]))
+    table, scores, y = development_scores(run, archs)
+    idx = np.flatnonzero(z["splits"] == "val")
+    if not len(idx):
+        return
+    fig, axes = plt.subplots(2, len(idx), figsize=(2.2*len(idx), 4.4), squeeze=False,
+                             height_ratios=[2, 1], layout="constrained")
+    rows = []
+    for j, i in enumerate(idx):
+        g = lookup[z["paths"][i]]
+        axes[0,j].imshow(z["images_uint8"][i])
+        axes[0,j].axis("off")
+        axes[0,j].set_title(f"{z['strata'][i]}\n{g}")
+        ax = axes[1,j]
+        ax.axis("off")
+        for k, a in enumerate(archs):
+            name = a.upper()
+            p = scores.loc[g, name]
+            pred = int(p >= table.loc[name, "threshold"])
+            ax.text(.5, .85-.32*k, f"{name}   {p:.2f}   {['Real','Fake'][pred]}",
+                    ha="center", color="#097360" if pred == y[g] else "#b03f1f")
+            rows.append(dict(group=g, path=z["paths"][i], model=name, actual=y[g], p_fake=p, prediction=pred))
+    fig.suptitle("Validation examples • group mean P(fake) and tuned decision • errors in orange")
+    _save(fig, out, "fig12_validation_examples", pd.DataFrame(rows))
 
 
 def main() -> None:
@@ -477,24 +674,52 @@ def main() -> None:
     exp_cfg = json.loads((run_dir / "experiment_config.json").read_text(encoding="utf-8"))
     archs = [arch for arch in exp_cfg.get("archs", ["cnn", "gnn", "full"]) if (run_dir / arch).is_dir()]
 
+    global SMOKE
+    SMOKE = exp_cfg.get("smoke", False)
+    if wa_dir.is_dir():
+        with np.load(wa_dir / "train_val_embeddings.npz") as z:
+            if set(z["splits"]) != {"train", "val"}:
+                raise ValueError("Only training and validation embeddings are allowed")
+            val = z["splits"] == "val"
+            if set(z["groups"][val]) & set(z["groups"][~val]):
+                raise ValueError("Train/validation group overlap")
+            expected = sorted(zip(z["groups"][val], z["labels"][val]))
+            for arch in archs:
+                pred = pd.read_csv(run_dir / arch / "preds_val.csv")
+                if sorted(zip(pred.group, pred.y)) != expected:
+                    raise ValueError("Validation groups disagree with embedding metadata")
+        with np.load(wa_dir / "spatial_interpretability.npz") as maps:
+            if not set(maps["splits"]) <= {"train", "val"}:
+                raise ValueError("Unexpected spatial split")
     _style()
     fig_training_curves(run_dir, archs, out_dir)
     if wa_dir.is_dir():
         fig_weight_distributions_and_norms(wa_dir, archs, out_dir)
         fig_convnext_adaptation_and_filters(wa_dir, archs, out_dir)
         fig_trainval_embeddings(wa_dir, archs, out_dir)
+        if __package__:
+            from .journal_correlations import diagnostics
+        else:
+            from journal_correlations import diagnostics
+        diagnostics(run_dir, wa_dir, archs, out_dir, _save)
+        fig_training_correlations(wa_dir, archs, out_dir)
+        fig_saffnet_training(wa_dir, out_dir)
         fig_spatial_interpretability(wa_dir, out_dir)
         fig_gnn_topology_and_entropy(wa_dir, out_dir)
-    if (run_dir / "journal_comparison_sample.csv").exists():
+    if archs:
         fig_model_comparison_and_eval(run_dir, archs, out_dir)
+        if (wa_dir / "cnn_stages.npz").exists():
+            fig_stage_probes(wa_dir, out_dir)
+        if wa_dir.is_dir():
+            fig_examples(wa_dir, run_dir, archs, out_dir)
 
     if a.tables_dir:
         tdir = Path(a.tables_dir)
         tdir = tdir if tdir.is_absolute() else ROOT / tdir
         tdir.mkdir(parents=True, exist_ok=True)
         for src in (
-            run_dir / "journal_comparison_sample.csv",
-            run_dir / "journal_comparison_image.csv",
+            out_dir / "fig9_architecture_metrics.csv",
+            out_dir / "fig10_literature_context.csv",
             run_dir / "journal_comparison_validation.csv",
             wa_dir / "weight_layer_stats.csv",
             wa_dir / "convnext_weight_delta.csv",

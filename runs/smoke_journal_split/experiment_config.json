@@ -1,0 +1,20 @@
+{
+  "manifest": "external_data/manifests/manifest_journal_split.csv",
+  "audit": "external_data/manifests/audit_journal_split.csv",
+  "archs": [
+    "cnn",
+    "gnn",
+    "full"
+  ],
+  "img_size": 128,
+  "batch": 16,
+  "epochs_warm": 1,
+  "epochs_ft": 1,
+  "mc_samples": 4,
+  "seed": 42,
+  "imagenet": false,
+  "capture_invariant": false,
+  "pop": 8,
+  "iters": 4,
+  "smoke": true
+}

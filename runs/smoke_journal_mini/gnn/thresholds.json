@@ -1,0 +1,15 @@
+{
+  "single view, gnn": 0.5,
+  "single view, gnn (validation-tuned threshold)": 0.8039977164182149,
+  "late fusion (prob avg), identity view": 0.5,
+  "TTA mean-logit, gnn": 0.5,
+  "TTA mean-logit, gnn (validation-tuned threshold)": 0.8230475090599185,
+  "TTA top-k confidence (old), gnn": 0.5,
+  "log-prob fusion, equal weights, no beam": 0.5,
+  "weighted beam + log-prob fusion (untuned)": 0.5,
+  "weighted beam + log-prob fusion + random search": 0.5087776052698099,
+  "PROPOSED: Wombat-OA + weighted beam + log-prob fusion": 0.47900886570020695,
+  "colour-statistics random forest (baseline)": 0.5,
+  "exposure iso flash random forest (shortcut)": 0.5,
+  "size file bpp random forest (shortcut)": 0.5
+}

@@ -366,6 +366,7 @@ def main() -> None:
             out_f = models["trunk"](batch_x, training=False)
             feats_batches.append(out_f[primary_key].numpy())
         emb = np.concatenate(feats_batches, axis=0).astype(np.float32)
+        embeddings_out[f"{arch}_features"] = emb
         train_mask = tv_df["split"].to_numpy() == "train"
         scaler = StandardScaler().fit(emb[train_mask])
         pca = PCA(n_components=2, random_state=42).fit(scaler.transform(emb[train_mask]))
